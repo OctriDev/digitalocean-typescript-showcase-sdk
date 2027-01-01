@@ -41,8 +41,6 @@ import type { ApiTokenPricing } from "./agent-platform-api-api-token";
  */
 export interface ApiModelEvaluationEpochAttempt {
   /**
-   * Optional `string` value serialized in the `candidate_routed_task` wire field.
-   *
    * @example "Coding & brainstorming"
    */
   candidateRoutedTask?: string;
@@ -64,20 +62,14 @@ export interface ApiModelEvaluationEpochAttempt {
  */
 export interface ApiModelEvaluationResult {
   /**
-   * Optional `string` value serialized in the `candidate_model_name` wire field.
-   *
    * @example "example name"
    */
   candidateModelName?: string;
   /**
-   * Optional `string` value serialized in the `candidate_model_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   candidateModelUuid?: string;
   /**
-   * Optional `string` value serialized in the `candidate_routed_task` wire field.
-   *
    * @example "Coding & brainstorming"
    */
   candidateRoutedTask?: string;
@@ -102,8 +94,6 @@ export interface ApiModelEvaluationResult {
    */
   epochResults?: { [key: string]: ApiModelEvaluationEpochAttempt };
   /**
-   * Optional `string` value serialized in the `ground_truth` wire field.
-   *
    * @example "example string"
    */
   groundTruth?: string;
@@ -142,8 +132,6 @@ export interface ApiModelEvaluationRunDetail {
    */
   candidateInferenceConfig?: ApiCandidateInferenceConfig;
   /**
-   * Optional `string` value serialized in the `candidate_model_name` wire field.
-   *
    * @example "example name"
    */
   candidateModelName?: string;
@@ -161,20 +149,14 @@ export interface ApiModelEvaluationRunDetail {
    */
   candidateModelUuid?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `completed_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   completedAt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `string` value serialized in the `dataset_name` wire field.
-   *
    * @example "example name"
    */
   datasetName?: string;
@@ -198,14 +180,10 @@ export interface ApiModelEvaluationRunDetail {
    */
   errorDescription?: string;
   /**
-   * Optional `string` value serialized in the `eval_preset_name` wire field.
-   *
    * @example "example name"
    */
   evalPresetName?: string;
   /**
-   * Optional `string` value serialized in the `eval_preset_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   evalPresetUuid?: string;
@@ -216,8 +194,6 @@ export interface ApiModelEvaluationRunDetail {
    */
   evalRunUuid?: string;
   /**
-   * Optional `string` value serialized in the `judge_model_name` wire field.
-   *
    * @example "example name"
    */
   judgeModelName?: string;
@@ -248,13 +224,8 @@ export interface ApiModelEvaluationRunDetail {
    * Aggregated result summary for a completed model evaluation run.
    */
   resultSummary?: ApiModelEvaluationRunResultSummary;
-  /**
-   * Optional object value serialized in the `star_metric` wire field.
-   */
   starMetric?: ApiStarMetric;
   /**
-   * Optional `date-time`-formatted value serialized in the `started_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   startedAt?: string;
@@ -272,8 +243,6 @@ export interface ApiModelEvaluationRunDetail {
  */
 export interface ApiModelEvaluationRunResultSummary {
   /**
-   * Optional `date-time`-formatted value serialized in the `end_time` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   endTime?: string;
@@ -295,8 +264,6 @@ export interface ApiModelEvaluationRunResultSummary {
    */
   metricSummaries?: ApiMetricResultSummary[];
   /**
-   * Optional `double`-formatted value serialized in the `overall_score_percent` wire field.
-   *
    * @example 123
    */
   overallScorePercent?: number;

@@ -3,13 +3,7 @@
 
 import { type ResponseCheck, checkField, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `ListSessionsResponseResponse` API schema.
- */
 export interface ListSessionsResponseResponse {
-  /**
-   * Optional array value serialized in the `edges` wire field.
-   */
   edges?: {
     /**
      * An opaque cursor for pagination.
@@ -23,9 +17,6 @@ export interface ListSessionsResponseResponse {
     node?: Session2;
     [key: string]: any;
   }[];
-  /**
-   * Optional object value serialized in the `page_info` wire field.
-   */
   pageInfo?: {
     /**
      * Whether there are more results after this page.

@@ -44,29 +44,23 @@ export function dropletsListNeighbors(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/neighbors`,
         operationId: "dropletsListNeighbors",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNeighborDroplets),
+              checkResponse(response.data, checkNeighborDroplets),
               "NeighborDroplets",
             ) as NeighborDroplets,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

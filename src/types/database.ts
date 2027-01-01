@@ -8,9 +8,8 @@ import type {
   DatabaseConnection,
   DatabaseMaintenanceWindow,
   DatabaseServiceEndpoint,
+  DatabaseUser,
 } from "./databases-database-shared";
-
-import type { DatabaseUser } from "./databases-database-user";
 
 import type { DoSettings } from "./databases-do";
 
@@ -20,9 +19,6 @@ import type { OpensearchConnection } from "./databases-opensearch";
 
 import type { SchemaRegistryConnection } from "./databases-schema";
 
-/**
- * Typed representation of the `DatabaseCluster` API schema.
- */
 export interface DatabaseCluster {
   /**
    * A unique ID that can be used to identify and reference a database cluster.
@@ -126,29 +122,11 @@ export interface DatabaseCluster {
    * The connection details for Schema Registry.
    */
   schemaRegistryConnection?: SchemaRegistryConnection & unknown;
-  /**
-   * Optional API value serialized in the `connection` wire field.
-   */
   connection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `private_connection` wire field.
-   */
   privateConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `standby_connection` wire field.
-   */
   standbyConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `standby_private_connection` wire field.
-   */
   standbyPrivateConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional array value serialized in the `users` wire field.
-   */
   users?: DatabaseUser[] | null;
-  /**
-   * Optional API value serialized in the `maintenance_window` wire field.
-   */
   maintenanceWindow?: DatabaseMaintenanceWindow & unknown;
   /**
    * The ID of the project that the database cluster is assigned to. If excluded when creating a new
@@ -158,9 +136,6 @@ export interface DatabaseCluster {
    * @example "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
    */
   projectId?: string;
-  /**
-   * Optional array value serialized in the `rules` wire field.
-   */
   rules?: FirewallRule[];
   /**
    * A timestamp referring to the date when the particular version will no longer be supported. If null, the version does not have an end of life timeline.
@@ -198,9 +173,6 @@ export interface DatabaseCluster {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DatabaseKafkaSchemaCreate` API schema.
- */
 export interface DatabaseKafkaSchemaCreate {
   /**
    * The name of the schema subject.
@@ -224,9 +196,6 @@ export interface DatabaseKafkaSchemaCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DatabaseLayoutOptions` API schema.
- */
 export interface DatabaseLayoutOptions {
   /**
    * An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are
@@ -237,9 +206,6 @@ export interface DatabaseLayoutOptions {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DatabaseRegionOptions` API schema.
- */
 export interface DatabaseRegionOptions {
   /**
    * An array of strings containing the names of available regions
@@ -250,9 +216,6 @@ export interface DatabaseRegionOptions {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DatabaseReplica` API schema.
- */
 export interface DatabaseReplica {
   /**
    * A unique ID that can be used to identify and reference a database replica.
@@ -306,13 +269,7 @@ export interface DatabaseReplica {
    * @example "9423cbad-9211-442f-820b-ef6915e99b5f"
    */
   privateNetworkUuid?: string;
-  /**
-   * Optional API value serialized in the `connection` wire field.
-   */
   connection?: unknown & DatabaseConnection;
-  /**
-   * Optional API value serialized in the `private_connection` wire field.
-   */
   privateConnection?: unknown & DatabaseConnection;
   /**
    * Additional storage added to the cluster, in MiB. If null, no additional storage is added to the
@@ -329,9 +286,6 @@ export interface DatabaseReplica {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DatabaseVersionOptions` API schema.
- */
 export interface DatabaseVersionOptions {
   /**
    * An array of strings containing the names of available regions

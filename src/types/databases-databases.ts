@@ -7,13 +7,7 @@ import { type ResponseCheck, checkItems } from "../response-checks";
 
 import { checkDatabase } from "./databases-database-shared";
 
-/**
- * Typed representation of the `Databases` API schema.
- */
 export interface Databases {
-  /**
-   * Optional array value serialized in the `dbs` wire field.
-   */
   dbs?: Database[];
   [key: string]: any;
 }
@@ -23,9 +17,6 @@ export const checkDatabases: ResponseCheck = (value, path) => {
   checkItems(value, path, "dbs", checkDatabase);
 };
 
-/**
- * Typed representation of the `DatabasesBasicAuthCredentials` API schema.
- */
 export interface DatabasesBasicAuthCredentials {
   /**
    * basic authentication username for metrics HTTP endpoint

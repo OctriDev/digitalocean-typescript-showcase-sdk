@@ -68,14 +68,7 @@ export function connectionsCreate(
         method: "POST",
         path: `/v2/action-gateway/connections`,
         operationId: "connectionsCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -90,10 +83,13 @@ export function connectionsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ConnectionResponse") as ConnectionResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ConnectionResponse") as ConnectionResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -132,11 +128,11 @@ export function connectionsList(
 ): SdkPromise<SdkResource<ListConnectionsResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -144,13 +140,7 @@ export function connectionsList(
         method: "GET",
         path: `/v2/action-gateway/connections`,
         operationId: "connectionsList",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -165,13 +155,13 @@ export function connectionsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListConnectionsResponse") as ListConnectionsResponse,
+          response,
+          () => fromWire(response.data, "ListConnectionsResponse") as ListConnectionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -201,24 +191,18 @@ export function connectionsGet(
         method: "GET",
         path: `/v2/action-gateway/connections/${encodePathSegment(id, "id")}`,
         operationId: "connectionsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GetConnectionResponse") as GetConnectionResponse,
+          response,
+          () => fromWire(response.data, "GetConnectionResponse") as GetConnectionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -247,24 +231,18 @@ export function connectionsDelete(
         method: "DELETE",
         path: `/v2/action-gateway/connections/${encodePathSegment(id, "id")}`,
         operationId: "connectionsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "DeleteConnectionResponse") as DeleteConnectionResponse,
+          response,
+          () => fromWire(response.data, "DeleteConnectionResponse") as DeleteConnectionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

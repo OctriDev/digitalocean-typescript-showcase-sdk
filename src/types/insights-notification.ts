@@ -162,9 +162,6 @@ export interface NotificationChannelRequestRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `NotificationChannelResponse` API schema.
- */
 export interface NotificationChannelResponse {
   /**
    * A reusable Insights notification channel.

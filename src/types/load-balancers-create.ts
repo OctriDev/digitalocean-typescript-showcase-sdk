@@ -67,13 +67,7 @@ export type LoadBalancerCreateRequest =
         >
       >);
 
-/**
- * Typed representation of the `LoadBalancerCreateResponse` API schema.
- */
 export interface LoadBalancerCreateResponse {
-  /**
-   * Optional API value serialized in the `load_balancer` wire field.
-   */
   loadBalancer?: LoadBalancer;
   [key: string]: any;
 }
@@ -83,9 +77,6 @@ export const checkLoadBalancerCreateResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "load_balancer", checkLoadBalancer);
 };
 
-/**
- * Typed representation of the `LoadBalancerIp` API schema.
- */
 export interface LoadBalancerIp {
   /**
    * An optional IP address to assign to the load balancer from one of your Bring Your Own IP

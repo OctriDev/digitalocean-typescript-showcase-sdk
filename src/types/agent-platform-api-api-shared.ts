@@ -19,18 +19,17 @@ import type { ApiIndexedDataSource } from "./agent-platform-api-api-indexed";
 import type { ApiKnowledgeBase } from "./agent-platform-api-api-knowledge";
 
 import type {
-  ApiMcpServer,
   ApiPages,
   ApiRetrievalMethod,
   ApiSpanCommon,
   ApiTraceSpan,
   ApiWorkspace,
-} from "./agent-platform-api-api-llm-span";
+} from "./agent-platform-api-api-meta";
 
 import type {
   ApiModelProviderKeyInfo,
   ApiModelRouter,
-} from "./agent-platform-api-api-model-pricing";
+} from "./agent-platform-api-api-model-provider-key-info";
 
 import type { ApiModel } from "./agent-platform-api-api-model-shared";
 
@@ -86,17 +85,12 @@ export interface ApiAgent {
    * @example "example string"
    */
   description?: string;
-  /**
-   * Optional array value serialized in the `functions` wire field.
-   */
   functions?: ApiAgentFunction[];
   /**
    * The guardrails the agent is attached to
    */
   guardrails?: ApiAgentGuardrail[];
   /**
-   * Optional `string` value serialized in the `if_case` wire field.
-   *
    * @example "example string"
    */
   ifCase?: string;
@@ -110,8 +104,6 @@ export interface ApiAgent {
    */
   instruction?: string;
   /**
-   * Optional `int64`-formatted value serialized in the `k` wire field.
-   *
    * @example 123
    */
   k?: number;
@@ -119,13 +111,8 @@ export interface ApiAgent {
    * Knowledge bases
    */
   knowledgeBases?: ApiKnowledgeBase[];
-  /**
-   * Optional object value serialized in the `logging_config` wire field.
-   */
   loggingConfig?: ApiAgentLoggingConfig;
   /**
-   * Optional `int64`-formatted value serialized in the `max_tokens` wire field.
-   *
    * @example 123
    */
   maxTokens?: number;
@@ -137,9 +124,6 @@ export interface ApiAgent {
    * Description of a Model
    */
   model?: ApiModel;
-  /**
-   * Optional object value serialized in the `model_provider_key` wire field.
-   */
   modelProviderKey?: ApiModelProviderKeyInfo;
   /**
    * Model router
@@ -160,8 +144,6 @@ export interface ApiAgent {
    */
   parentAgents?: ApiAgent[];
   /**
-   * Optional `string` value serialized in the `project_id` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   projectId?: string;
@@ -200,8 +182,6 @@ export interface ApiAgent {
    */
   routeCreatedAt?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `route_created_by` wire field.
-   *
    * @example "12345"
    */
   routeCreatedBy?: string;
@@ -212,8 +192,6 @@ export interface ApiAgent {
    */
   routeName?: string;
   /**
-   * Optional `string` value serialized in the `route_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   routeUuid?: string;
@@ -224,8 +202,6 @@ export interface ApiAgent {
    */
   tags?: string[];
   /**
-   * Optional `float`-formatted value serialized in the `temperature` wire field.
-   *
    * @example 123
    */
   temperature?: number;
@@ -240,8 +216,6 @@ export interface ApiAgent {
    */
   thinkingTokenBudget?: number;
   /**
-   * Optional `float`-formatted value serialized in the `top_p` wire field.
-   *
    * @example 123
    */
   topP?: number;
@@ -282,8 +256,6 @@ export interface ApiAgent {
    */
   vpcEgressIps?: string[];
   /**
-   * Optional `string` value serialized in the `vpc_uuid` wire field.
-   *
    * @example "\"12345678-1234-1234-1234-123456789012\""
    */
   vpcUuid?: string;
@@ -299,16 +271,10 @@ export interface ApiAgent {
    * @example true
    */
   webSearchEnabled?: boolean;
-  /**
-   * Optional object value serialized in the `workspace` wire field.
-   */
   workspace?: ApiWorkspace;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiAgentSpan` API schema.
- */
 export interface ApiAgentSpan {
   /**
    * Agent span
@@ -321,14 +287,10 @@ export interface ApiAgentSpan {
    */
   common?: ApiSpanCommon;
   /**
-   * Optional `string` value serialized in the `redacted_input` wire field.
-   *
    * @example "example string"
    */
   redactedInput?: string;
   /**
-   * Optional `string` value serialized in the `redacted_output` wire field.
-   *
    * @example "example string"
    */
   redactedOutput?: string;
@@ -345,26 +307,18 @@ export interface ApiAgentSpan {
  */
 export interface ApiAgreement {
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "example string"
    */
   description?: string;
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "example name"
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `url` wire field.
-   *
    * @example "example string"
    */
   url?: string;
   /**
-   * Optional `string` value serialized in the `uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   uuid?: string;
@@ -450,20 +404,14 @@ export type ApiBatchJobPhase =
  */
 export interface ApiChatbot {
   /**
-   * Optional array value serialized in the `allowed_domains` wire field.
-   *
    * @example ["example string"]
    */
   allowedDomains?: string[];
   /**
-   * Optional `string` value serialized in the `button_background_color` wire field.
-   *
    * @example "example string"
    */
   buttonBackgroundColor?: string;
   /**
-   * Optional `string` value serialized in the `logo` wire field.
-   *
    * @example "example string"
    */
   logo?: string;
@@ -474,20 +422,14 @@ export interface ApiChatbot {
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `primary_color` wire field.
-   *
    * @example "example string"
    */
   primaryColor?: string;
   /**
-   * Optional `string` value serialized in the `secondary_color` wire field.
-   *
    * @example "example string"
    */
   secondaryColor?: string;
   /**
-   * Optional `string` value serialized in the `starting_message` wire field.
-   *
    * @example "example string"
    */
   startingMessage?: string;
@@ -531,14 +473,10 @@ export interface ApiIndexingJob {
    */
   dataSourceJobs?: ApiIndexedDataSource[];
   /**
-   * Optional array value serialized in the `data_source_uuids` wire field.
-   *
    * @example ["example string"]
    */
   dataSourceUuids?: string[];
   /**
-   * Optional `date-time`-formatted value serialized in the `finished_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   finishedAt?: string;
@@ -555,20 +493,14 @@ export interface ApiIndexingJob {
    */
   knowledgeBaseUuid?: string;
   /**
-   * Optional enumerated value serialized in the `phase` wire field.
-   *
    * @example "BATCH_JOB_PHASE_UNKNOWN"
    */
   phase?: ApiBatchJobPhase;
   /**
-   * Optional `date-time`-formatted value serialized in the `started_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   startedAt?: string;
   /**
-   * Optional enumerated value serialized in the `status` wire field.
-   *
    * @example "INDEX_JOB_STATUS_UNKNOWN"
    */
   status?: ApiIndexJobStatus;
@@ -624,5 +556,79 @@ export interface ApiLinks {
    * Information about how to reach other pages
    */
   pages?: ApiPages;
+  [key: string]: any;
+}
+
+/**
+ * LLM span
+ */
+export interface ApiLLMSpan {
+  /**
+   * Common optional fields shared by all span types
+   */
+  common?: ApiSpanCommon;
+  /**
+   * @example "example string"
+   */
+  model?: string;
+  /**
+   * @example 123
+   */
+  numInputTokens?: number;
+  /**
+   * @example 123
+   */
+  numOutputTokens?: number;
+  /**
+   * @example 123
+   */
+  temperature?: number;
+  /**
+   * @example "12345"
+   */
+  timeToFirstTokenNs?: string;
+  /**
+   * Tool definitions passed to the model
+   */
+  tools?: { [key: string]: unknown }[];
+  /**
+   * @example 123
+   */
+  totalTokens?: number;
+  [key: string]: any;
+}
+
+/**
+ * McpServer defines a remote MCP server configuration for an agent.
+ */
+export interface ApiMcpServer {
+  /**
+   * Optional list of allowed tool names to expose from this server
+   *
+   * @example ["example string"]
+   */
+  allowedTools?: string[];
+  /**
+   * Optional authorization header value for the MCP server
+   *
+   * @example "example string"
+   */
+  authorization?: string;
+  /**
+   * Optional additional headers to send to the MCP server
+   */
+  headers?: { [key: string]: string };
+  /**
+   * A label identifying this MCP server
+   *
+   * @example "example string"
+   */
+  serverLabel?: string;
+  /**
+   * The URL of the MCP server
+   *
+   * @example "example string"
+   */
+  serverUrl?: string;
   [key: string]: any;
 }

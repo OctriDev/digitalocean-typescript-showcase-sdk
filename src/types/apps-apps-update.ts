@@ -3,9 +3,6 @@
 
 import type { AppSpec, AppSpecRequest } from "./apps-app-spec";
 
-/**
- * Typed representation of the `AppsUpdateAppRequest` API schema.
- */
 export interface AppsUpdateAppRequest {
   /**
    * The desired configuration of an application.
@@ -23,9 +20,6 @@ export interface AppsUpdateAppRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsUpdateAppRequestRequest` API schema.
- */
 export interface AppsUpdateAppRequestRequest {
   /**
    * The desired configuration of an application.

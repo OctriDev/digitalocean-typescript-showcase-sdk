@@ -43,7 +43,7 @@ export function registryGetDockerCredentials(
 ): SdkPromise<SdkResource<DockerCredentials>> {
   return sdkPromise(
     async () => {
-      if (expirySeconds != null) {
+      if (expirySeconds !== undefined) {
         validateRange("expiry_seconds", expirySeconds, { min: 0 });
       }
 
@@ -51,7 +51,7 @@ export function registryGetDockerCredentials(
         method: "GET",
         path: `/v2/registry/docker-credentials`,
         operationId: "registryGetDockerCredentials",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -61,10 +61,13 @@ export function registryGetDockerCredentials(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "DockerCredentials") as DockerCredentials),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "DockerCredentials") as DockerCredentials,
+        ),
+        response.data,
       ),
   );
 }

@@ -90,10 +90,10 @@ export function insightsGetPromQuery(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromQueryResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromQueryResponse)),
+        response.data,
       ),
   );
 }
@@ -151,10 +151,10 @@ export function insightsPostPromQuery(
         contentType: "application/x-www-form-urlencoded",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromQueryResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromQueryResponse)),
+        response.data,
       ),
   );
 }
@@ -218,10 +218,10 @@ export function insightsGetPromQueryRange(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromQueryRangeResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromQueryRangeResponse)),
+        response.data,
       ),
   );
 }
@@ -285,10 +285,10 @@ export function insightsPostPromQueryRange(
         contentType: "application/x-www-form-urlencoded",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromQueryRangeResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromQueryRangeResponse)),
+        response.data,
       ),
   );
 }
@@ -344,10 +344,10 @@ export function insightsGetPromLabels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromStringListResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromStringListResponse)),
+        response.data,
       ),
   );
 }
@@ -403,10 +403,10 @@ export function insightsPostPromLabels(
         contentType: "application/x-www-form-urlencoded",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromStringListResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromStringListResponse)),
+        response.data,
       ),
   );
 }
@@ -464,10 +464,10 @@ export function insightsGetPromLabelValues(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromStringListResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromStringListResponse)),
+        response.data,
       ),
   );
 }
@@ -523,10 +523,10 @@ export function insightsGetPromSeries(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromSeriesResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromSeriesResponse)),
+        response.data,
       ),
   );
 }
@@ -582,10 +582,10 @@ export function insightsPostPromSeries(
         contentType: "application/x-www-form-urlencoded",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPromSeriesResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPromSeriesResponse)),
+        response.data,
       ),
   );
 }
@@ -622,15 +622,7 @@ export function insightsPostLogsSearch(
         method: "POST",
         path: `/v2/insights/query/${encodePathSegment(region, "region")}/logs/search`,
         operationId: "insightsPostLogsSearch",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -642,17 +634,17 @@ export function insightsPostLogsSearch(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkLogsSearchResponse),
+              checkResponse(response.data, checkLogsSearchResponse),
               "LogsSearchResponse",
             ) as LogsSearchResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -710,14 +702,7 @@ export function insightsPostTracesSearch(
         method: "POST",
         path: `/v2/insights/query/${encodePathSegment(region, "region")}/traces/search`,
         operationId: "insightsPostTracesSearch",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -728,10 +713,10 @@ export function insightsPostTracesSearch(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkTracesSearchResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkTracesSearchResponse)),
+        response.data,
       ),
   );
 }
@@ -787,14 +772,7 @@ export function insightsGetTrace(
         method: "GET",
         path: `/v2/insights/query/${encodePathSegment(region, "region")}/traces/${encodePathSegment(traceId, "trace_id")}`,
         operationId: "insightsGetTrace",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -803,10 +781,10 @@ export function insightsGetTrace(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkTracesTraceResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkTracesTraceResponse)),
+        response.data,
       ),
   );
 }
@@ -847,15 +825,7 @@ export function insightsPostSpansSearch(
         method: "POST",
         path: `/v2/insights/query/${encodePathSegment(region, "region")}/spans/search`,
         operationId: "insightsPostSpansSearch",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -867,6 +837,6 @@ export function insightsPostSpansSearch(
         },
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }

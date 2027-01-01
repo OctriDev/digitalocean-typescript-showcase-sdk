@@ -27,9 +27,6 @@ export const checkGetImageActionsResponse: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ImageActionBase` API schema.
- */
 export interface ImageActionBase {
   /**
    * The action to be taken on the image. Can be either `convert` or `transfer`.

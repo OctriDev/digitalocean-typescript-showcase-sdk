@@ -3,9 +3,6 @@
 
 import type { KafkaTopicConfig } from "./databases-kafka-shared";
 
-/**
- * Typed representation of the `KafkaTopicUpdate` API schema.
- */
 export interface KafkaTopicUpdate {
   /**
    * The number of nodes to replicate data across the cluster.
@@ -19,9 +16,6 @@ export interface KafkaTopicUpdate {
    * @example 3
    */
   partitionCount?: number;
-  /**
-   * Optional object value serialized in the `config` wire field.
-   */
   config?: KafkaTopicConfig;
   [key: string]: any;
 }

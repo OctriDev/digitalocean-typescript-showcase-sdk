@@ -13,25 +13,10 @@ export interface AssociatedResourceStatus {
    * An object containing additional information about resource related to a Droplet requested to be destroyed.
    */
   resources?: {
-    /**
-     * Optional array value serialized in the `reserved_ips` wire field.
-     */
     reservedIps?: DestroyedAssociatedResource[];
-    /**
-     * Optional array value serialized in the `floating_ips` wire field.
-     */
     floatingIps?: DestroyedAssociatedResource[];
-    /**
-     * Optional array value serialized in the `snapshots` wire field.
-     */
     snapshots?: DestroyedAssociatedResource[];
-    /**
-     * Optional array value serialized in the `volumes` wire field.
-     */
     volumes?: DestroyedAssociatedResource[];
-    /**
-     * Optional array value serialized in the `volume_snapshots` wire field.
-     */
     volumeSnapshots?: DestroyedAssociatedResource[];
     [key: string]: any;
   };

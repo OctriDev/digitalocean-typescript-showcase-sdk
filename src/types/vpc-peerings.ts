@@ -12,8 +12,6 @@ import { type ResponseCheck } from "../response-checks";
 import { checkMeta } from "./shared-meta";
 
 /**
- * Typed representation of the `ActiveVpcPeering` API schema.
- *
  * @example {
  *   "vpc_peering": {
  *     "id": "5a4981aa-9653-4bd1-bef5-d6bff52042e4",
@@ -28,9 +26,6 @@ import { checkMeta } from "./shared-meta";
  * }
  */
 export interface ActiveVpcPeering {
-  /**
-   * Optional object value serialized in the `vpc_peering` wire field.
-   */
   vpcPeering?: VpcPeering;
   [key: string]: any;
 }
@@ -47,8 +42,6 @@ export const checkAllVpcPeerings: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `DeletingVpcPeering` API schema.
- *
  * @example {
  *   "vpc_peering": {
  *     "id": "5a4981aa-9653-4bd1-bef5-d6bff52042e4",
@@ -63,16 +56,11 @@ export const checkAllVpcPeerings: ResponseCheck = (value, path) => {
  * }
  */
 export interface DeletingVpcPeering {
-  /**
-   * Optional object value serialized in the `vpc_peering` wire field.
-   */
   vpcPeering?: VpcPeering;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `ProvisioningVpcPeering` API schema.
- *
  * @example {
  *   "vpc_peering": {
  *     "id": "5a4981aa-9653-4bd1-bef5-d6bff52042e4",
@@ -87,9 +75,6 @@ export interface DeletingVpcPeering {
  * }
  */
 export interface ProvisioningVpcPeering {
-  /**
-   * Optional object value serialized in the `vpc_peering` wire field.
-   */
   vpcPeering?: VpcPeering;
   [key: string]: any;
 }

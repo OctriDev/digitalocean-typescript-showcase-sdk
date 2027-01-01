@@ -54,11 +54,11 @@ export function toolsList(
 ): SdkPromise<SdkResource<ListToolsResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -66,7 +66,7 @@ export function toolsList(
         method: "GET",
         path: `/v2/action-gateway/tools`,
         operationId: "toolsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -77,10 +77,13 @@ export function toolsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ListToolsResponse") as ListToolsResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ListToolsResponse") as ListToolsResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -125,11 +128,11 @@ export function toolsListHealth(
 ): SdkPromise<SdkResource<ListToolHealthResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -137,13 +140,7 @@ export function toolsListHealth(
         method: "GET",
         path: `/v2/action-gateway/tools/health`,
         operationId: "toolsListHealth",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -155,13 +152,13 @@ export function toolsListHealth(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListToolHealthResponse") as ListToolHealthResponse,
+          response,
+          () => fromWire(response.data, "ListToolHealthResponse") as ListToolHealthResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -204,11 +201,11 @@ export function toolsListHealthProviders(
 ): SdkPromise<SdkResource<ListProviderHealthResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -216,13 +213,7 @@ export function toolsListHealthProviders(
         method: "GET",
         path: `/v2/action-gateway/tools/health/providers`,
         operationId: "toolsListHealthProviders",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -234,13 +225,13 @@ export function toolsListHealthProviders(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListProviderHealthResponse") as ListProviderHealthResponse,
+          response,
+          () => fromWire(response.data, "ListProviderHealthResponse") as ListProviderHealthResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -284,14 +275,7 @@ export function toolsGetHealth(
         method: "GET",
         path: `/v2/action-gateway/tools/health/tools/${encodePathSegment(toolSlug, "tool_slug")}`,
         operationId: "toolsGetHealth",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -300,13 +284,13 @@ export function toolsGetHealth(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GetToolHealthResponse") as GetToolHealthResponse,
+          response,
+          () => fromWire(response.data, "GetToolHealthResponse") as GetToolHealthResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -328,18 +312,18 @@ export function toolsListProviders(
         method: "GET",
         path: `/v2/action-gateway/tools/providers`,
         operationId: "toolsListProviders",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListProvidersResponse") as ListProvidersResponse,
+          response,
+          () => fromWire(response.data, "ListProvidersResponse") as ListProvidersResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -359,7 +343,7 @@ function _toolsListSearchProviders(
 ): SdkPromise<SdkResource<SearchProvidersResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 100 });
       }
 
@@ -367,13 +351,7 @@ function _toolsListSearchProviders(
         method: "GET",
         path: `/v2/action-gateway/tools/providers/search`,
         operationId: "toolsListSearchProviders",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -384,13 +362,13 @@ function _toolsListSearchProviders(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SearchProvidersResponse") as SearchProvidersResponse,
+          response,
+          () => fromWire(response.data, "SearchProvidersResponse") as SearchProvidersResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -424,8 +402,8 @@ export async function* toolsListSearchProviders(
     const _items = _page.providers ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -444,10 +422,10 @@ export async function* toolsListSearchProvidersPages(
     );
     const _items = _page.providers ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -469,7 +447,7 @@ function _toolsListSearch(
 ): SdkPromise<SdkResource<SearchToolsResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 100 });
       }
 
@@ -477,14 +455,7 @@ function _toolsListSearch(
         method: "GET",
         path: `/v2/action-gateway/tools/search`,
         operationId: "toolsListSearch",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -497,10 +468,13 @@ function _toolsListSearch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "SearchToolsResponse") as SearchToolsResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "SearchToolsResponse") as SearchToolsResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -538,8 +512,8 @@ export async function* toolsListSearch(
     const _items = _page.tools ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -554,10 +528,10 @@ export async function* toolsListSearchPages(
     const _page = await _toolsListSearch(config, { ...params, pageToken: _cursor }, requestOptions);
     const _items = _page.tools ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -577,18 +551,18 @@ export function toolsListToolkits(
         method: "GET",
         path: `/v2/action-gateway/tools/toolkits`,
         operationId: "toolsListToolkits",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListToolkitsResponse") as ListToolkitsResponse,
+          response,
+          () => fromWire(response.data, "ListToolkitsResponse") as ListToolkitsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

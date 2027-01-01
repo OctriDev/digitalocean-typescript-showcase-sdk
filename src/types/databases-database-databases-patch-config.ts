@@ -7,22 +7,11 @@ import type { MysqlAdvancedConfig } from "./databases-mysql";
 
 import type { OpensearchAdvancedConfig } from "./databases-opensearch";
 
-import type {
-  PostgresAdvancedConfig,
-  RedisAdvancedConfig,
-} from "./databases-postgres-advanced-config";
+import type { RedisAdvancedConfig, ValkeyAdvancedConfig } from "./databases-redis-advanced-config";
 
-import type { MongoAdvancedConfig } from "./databases-shared";
+import type { MongoAdvancedConfig, PostgresAdvancedConfig } from "./databases-shared";
 
-import type { ValkeyAdvancedConfig } from "./databases-sql-mode";
-
-/**
- * Typed representation of the `DatabaseConfig` API schema.
- */
 export interface DatabaseConfig {
-  /**
-   * Optional API value serialized in the `config` wire field.
-   */
   config?: DatabaseConfigConfig;
   [key: string]: any;
 }

@@ -18,8 +18,6 @@ import { checkMeta } from "./shared-meta";
 import { checkRegion } from "./shared-region";
 
 /**
- * Typed representation of the `ReservedIpAction` API schema.
- *
  * @example {
  *   "action": {
  *     "id": 72531856,
@@ -62,9 +60,6 @@ import { checkRegion } from "./shared-region";
  * }
  */
 export interface ReservedIpAction {
-  /**
-   * Optional object value serialized in the `action` wire field.
-   */
   action?: {
     /**
      * A unique numeric ID that can be used to identify and reference an action.
@@ -108,9 +103,6 @@ export interface ReservedIpAction {
      * @example "droplet"
      */
     resourceType?: string;
-    /**
-     * Optional object value serialized in the `region` wire field.
-     */
     region?: Region;
     /**
      * A human-readable string that is used as a unique identifier for each region.
@@ -158,9 +150,6 @@ export const checkReservedIpActions: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ReservedIpActionType` API schema.
- */
 export interface ReservedIpActionType {
   /**
    * The type of action to initiate for the reserved IP.

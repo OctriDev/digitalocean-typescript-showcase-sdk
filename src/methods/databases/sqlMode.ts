@@ -41,25 +41,19 @@ export function databasesGetSqlMode(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/sql_mode`,
         operationId: "databasesGetSqlMode",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkSqlMode), "SqlMode") as SqlMode,
+          response,
+          () => fromWire(checkResponse(response.data, checkSqlMode), "SqlMode") as SqlMode,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -94,13 +88,7 @@ export function databasesUpdateSqlMode(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/sql_mode`,
         operationId: "databasesUpdateSqlMode",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

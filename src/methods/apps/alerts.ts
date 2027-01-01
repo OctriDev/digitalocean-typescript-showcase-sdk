@@ -37,24 +37,18 @@ export function appsListAlerts(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/alerts`,
         operationId: "appsListAlerts",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AppsListAlertsResponse") as AppsListAlertsResponse,
+          response,
+          () => fromWire(response.data, "AppsListAlertsResponse") as AppsListAlertsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -75,9 +69,6 @@ export type AppsAssignAlertDestinationsParams = AppsAssignAppAlertDestinationsRe
  *
  * @param appId - The app ID
  * @param alertId - The alert ID
- * @param emails - Optional array value serialized in the `emails` wire field.
- * @param slackWebhooks - Optional array value serialized in the `slack_webhooks`
- *   wire field.
  */
 export function appsAssignAlertDestinations(
   config: ClientConfig,
@@ -90,13 +81,7 @@ export function appsAssignAlertDestinations(
         method: "POST",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/alerts/${encodePathSegment(alertId, "alert_id")}/destinations`,
         operationId: "appsAssignAlertDestinations",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -106,10 +91,13 @@ export function appsAssignAlertDestinations(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AppsAlertResponse") as AppsAlertResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "AppsAlertResponse") as AppsAlertResponse,
+        ),
+        response.data,
       ),
   );
 }

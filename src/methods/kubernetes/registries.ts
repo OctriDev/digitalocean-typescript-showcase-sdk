@@ -27,7 +27,7 @@ export function kubernetesAddRegistries(
         method: "POST",
         path: `/v2/kubernetes/registries`,
         operationId: "kubernetesAddRegistries",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -62,7 +62,7 @@ export function kubernetesRemoveRegistries(
         method: "DELETE",
         path: `/v2/kubernetes/registries`,
         operationId: "kubernetesRemoveRegistries",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

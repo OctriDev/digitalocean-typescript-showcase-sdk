@@ -19,17 +19,8 @@ import { checkAgentConfigSummary } from "./harness-runtime-agent-harness-list-co
 
 import { checkSandboxTemplate, checkSandboxTemplateBuild } from "./harness-runtime-sandbox";
 
-/**
- * Typed representation of the `ListAgentConfigsResponse` API schema.
- */
 export interface ListAgentConfigsResponse {
-  /**
-   * Optional array value serialized in the `configs` wire field.
-   */
   configs?: AgentConfigSummary[];
-  /**
-   * Optional `string` value serialized in the `next_page_token` wire field.
-   */
   nextPageToken?: string;
   [key: string]: any;
 }
@@ -39,9 +30,6 @@ export const checkListAgentConfigsResponse: ResponseCheck = (value, path) => {
   checkItems(value, path, "configs", checkAgentConfigSummary);
 };
 
-/**
- * Typed representation of the `ListCheckpointsResponse` API schema.
- */
 export interface ListCheckpointsResponse {
   /**
    * Newest first.
@@ -54,13 +42,7 @@ export interface ListCheckpointsResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ListReusableSessionsResponse` API schema.
- */
 export interface ListReusableSessionsResponse {
-  /**
-   * Optional array value serialized in the `sessions` wire field.
-   */
   sessions?: ReusableSession[];
   /**
    * Opaque cursor for the next page. Empty when there are no further pages.
@@ -69,17 +51,8 @@ export interface ListReusableSessionsResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ListTemplateBuildsResponse` API schema.
- */
 export interface ListTemplateBuildsResponse {
-  /**
-   * Optional array value serialized in the `builds` wire field.
-   */
   builds?: SandboxTemplateBuild[];
-  /**
-   * Optional `string` value serialized in the `next_page_token` wire field.
-   */
   nextPageToken?: string;
   [key: string]: any;
 }
@@ -89,17 +62,8 @@ export const checkListTemplateBuildsResponse: ResponseCheck = (value, path) => {
   checkItems(value, path, "builds", checkSandboxTemplateBuild);
 };
 
-/**
- * Typed representation of the `ListTemplatesResponse` API schema.
- */
 export interface ListTemplatesResponse {
-  /**
-   * Optional array value serialized in the `templates` wire field.
-   */
   templates?: SandboxTemplate[];
-  /**
-   * Optional `string` value serialized in the `next_page_token` wire field.
-   */
   nextPageToken?: string;
   [key: string]: any;
 }
@@ -109,13 +73,7 @@ export const checkListTemplatesResponse: ResponseCheck = (value, path) => {
   checkItems(value, path, "templates", checkSandboxTemplate);
 };
 
-/**
- * Typed representation of the `ListTriggerExecutionsResponse` API schema.
- */
 export interface ListTriggerExecutionsResponse {
-  /**
-   * Optional array value serialized in the `executions` wire field.
-   */
   executions?: TriggerExecution[];
   /**
    * Opaque cursor for the next page. Empty when there are no further pages.
@@ -124,13 +82,7 @@ export interface ListTriggerExecutionsResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ListTriggersResponse` API schema.
- */
 export interface ListTriggersResponse {
-  /**
-   * Optional array value serialized in the `triggers` wire field.
-   */
   triggers?: Trigger[];
   /**
    * Opaque cursor for the next page. Empty when there are no further pages.
@@ -139,13 +91,7 @@ export interface ListTriggersResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ListWebhookProvidersResponse` API schema.
- */
 export interface ListWebhookProvidersResponse {
-  /**
-   * Optional array value serialized in the `providers` wire field.
-   */
   providers?: WebhookProvider[];
   [key: string]: any;
 }

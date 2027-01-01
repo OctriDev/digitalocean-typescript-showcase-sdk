@@ -8,8 +8,6 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  */
 export interface PermissionFilesystem {
   /**
-   * Optional enumerated value serialized in the `mode` wire field.
-   *
    * @example "read-only"
    */
   mode?: "read-only" | "workspace-write" | (string & {});
@@ -27,23 +25,16 @@ export interface PermissionFilesystem {
  */
 export interface PermissionNetwork {
   /**
-   * Optional enumerated value serialized in the `default` wire field.
-   *
    * @example "allow"
    */
   default?: "allow" | "deny" | (string & {});
   /**
-   * Optional array value serialized in the `allow` wire field.
-   *
    * @example ["example"]
    */
   allow?: string[];
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `PermissionRule` API schema.
- */
 export interface PermissionRule {
   /**
    * Tool taxonomy this rule matches (e.g. bash, file.read, file.write, web.fetch, git.*, mcp).
@@ -56,8 +47,6 @@ export interface PermissionRule {
    */
   match?: { [key: string]: string };
   /**
-   * Required enumerated value serialized in the `action` wire field.
-   *
    * @example "allow"
    */
   action: "allow" | "ask" | "deny" | (string & {});

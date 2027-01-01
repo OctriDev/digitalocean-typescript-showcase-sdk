@@ -6,8 +6,6 @@
  */
 export interface ApiGoogleDriveDataSource {
   /**
-   * Optional `string` value serialized in the `folder_id` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   folderId?: string;
@@ -25,8 +23,6 @@ export interface ApiGoogleDriveDataSource {
  */
 export interface ApiGoogleDriveDataSourceDisplay {
   /**
-   * Optional `string` value serialized in the `folder_id` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   folderId?: string;

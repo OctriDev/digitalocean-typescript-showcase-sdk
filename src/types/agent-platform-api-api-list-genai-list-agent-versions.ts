@@ -3,7 +3,7 @@
 
 import type { ApiAgentVersion } from "./agent-platform-api-api-agent-genai-list-agent-versions";
 
-import type { ApiMeta } from "./agent-platform-api-api-llm-span";
+import type { ApiMeta } from "./agent-platform-api-api-meta";
 
 import type { ApiLinks } from "./agent-platform-api-api-shared";
 

@@ -11,9 +11,6 @@ import { type ResponseCheck } from "../response-checks";
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `ReservedIpv6` API schema.
- */
 export interface ReservedIpv6 {
   /**
    * The public IP address of the reserved IPv6. It also serves as its identifier.
@@ -33,15 +30,12 @@ export interface ReservedIpv6 {
    * @example "nyc3"
    */
   regionSlug?: string;
-  /**
-   * Optional API value serialized in the `droplet` wire field.
-   */
   droplet?: ReservedIpv6Droplet | null;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `ReservedIpv6Create` API schema.
+ * Reserve to Region
  */
 export interface ReservedIpv6Create {
   /**
@@ -53,13 +47,7 @@ export interface ReservedIpv6Create {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ReservedIpv6CreateResponse` API schema.
- */
 export interface ReservedIpv6CreateResponse {
-  /**
-   * Optional object value serialized in the `reserved_ipv6` wire field.
-   */
   reservedIpv6?: {
     /**
      * The public IP address of the reserved IPv6. It also serves as its identifier.
@@ -74,8 +62,6 @@ export interface ReservedIpv6CreateResponse {
      */
     regionSlug?: string;
     /**
-     * Optional `date-time`-formatted value serialized in the `reserved_at` wire field.
-     *
      * @example "2024-11-20T11:08:30Z"
      */
     reservedAt?: string;
@@ -86,13 +72,7 @@ export interface ReservedIpv6CreateResponse {
 
 export type ReservedIpv6Droplet = { [key: string]: unknown } | Droplet | null;
 
-/**
- * Typed representation of the `ReservedIpv6List` API schema.
- */
 export interface ReservedIpv6List {
-  /**
-   * Optional array value serialized in the `reserved_ipv6s` wire field.
-   */
   reservedIpv6s?: {
     /**
      * The public IP address of the reserved IPv6. It also serves as its identifier.
@@ -107,8 +87,6 @@ export interface ReservedIpv6List {
      */
     regionSlug?: string;
     /**
-     * Optional `date-time`-formatted value serialized in the `reserved_at` wire field.
-     *
      * @example "2020-01-01T00:00:00Z"
      */
     reservedAt?: string;
@@ -130,13 +108,7 @@ export const checkReservedIPv6ListResponse: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ReservedIpv6Response` API schema.
- */
 export interface ReservedIpv6Response {
-  /**
-   * Optional object value serialized in the `reserved_ipv6` wire field.
-   */
   reservedIpv6?: ReservedIpv6;
   [key: string]: any;
 }

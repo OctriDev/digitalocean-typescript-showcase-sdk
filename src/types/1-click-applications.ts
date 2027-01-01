@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `OneClicks` API schema.
- */
 export interface OneClicks {
   /**
    * The slug identifier for the 1-Click application.
@@ -27,13 +24,7 @@ export const checkOneClicks: ResponseCheck = (value, path) => {
   requireFields(value, path, ["slug", "type"]);
 };
 
-/**
- * Typed representation of the `OneClicksAll` API schema.
- */
 export interface OneClicksAll {
-  /**
-   * Optional array value serialized in the `1_clicks` wire field.
-   */
   "1_clicks"?: OneClicks[];
   [key: string]: any;
 }
@@ -43,9 +34,6 @@ export const checkOneClicksAll: ResponseCheck = (value, path) => {
   checkItems(value, path, "1_clicks", checkOneClicks);
 };
 
-/**
- * Typed representation of the `OneClicksCreate` API schema.
- */
 export interface OneClicksCreate {
   /**
    * An array of 1-Click Application slugs to be installed to the Kubernetes cluster.
@@ -62,9 +50,6 @@ export interface OneClicksCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `OneClicksCreateResponse` API schema.
- */
 export interface OneClicksCreateResponse {
   /**
    * A message about the result of the request.

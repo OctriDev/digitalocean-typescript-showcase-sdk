@@ -50,11 +50,11 @@ export function dropletsListBackups(
     async () => {
       validateRange("droplet_id", dropletId, { min: 1 });
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -62,13 +62,7 @@ export function dropletsListBackups(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/backups`,
         operationId: "dropletsListBackups",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -78,17 +72,17 @@ export function dropletsListBackups(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllDropletBackups),
+              checkResponse(response.data, checkAllDropletBackups),
               "AllDropletBackups",
             ) as AllDropletBackups,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -117,25 +111,20 @@ export function dropletsGetBackupPolicy(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/backups/policy`,
         operationId: "dropletsGetBackupPolicy",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "DropletBackupPolicyResponse") as DropletBackupPolicyResponse,
+          response,
+          () =>
+            fromWire(response.data, "DropletBackupPolicyResponse") as DropletBackupPolicyResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -160,11 +149,11 @@ export function listAllBackupPolicies(
 ): SdkPromise<SdkResource<AllDropletBackupPolicies>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -172,13 +161,7 @@ export function listAllBackupPolicies(
         method: "GET",
         path: `/v2/droplets/backups/policies`,
         operationId: "listAllBackupPolicies",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -188,17 +171,17 @@ export function listAllBackupPolicies(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllDropletBackupPolicies),
+              checkResponse(response.data, checkAllDropletBackupPolicies),
               "AllDropletBackupPolicies",
             ) as AllDropletBackupPolicies,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -218,28 +201,22 @@ export function dropletsListSupportedBackupPolicies(
         method: "GET",
         path: `/v2/droplets/backups/supported_policies`,
         operationId: "dropletsListSupportedBackupPolicies",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "DropletsSupportedBackupPolicies",
             ) as DropletsSupportedBackupPolicies,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

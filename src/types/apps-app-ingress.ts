@@ -36,17 +36,11 @@ export const checkAppIngressSpec: ResponseCheck = (value, path) => {
   checkItems(value, path, "rules", checkAppIngressSpecRule);
 };
 
-/**
- * Typed representation of the `AppIngressSpecRule` API schema.
- */
 export interface AppIngressSpecRule {
   /**
    * The match configuration for the rule.
    */
   match?: AppIngressSpecRuleMatch;
-  /**
-   * Optional object value serialized in the `cors` wire field.
-   */
   cors?: AppsCorsPolicy;
   /**
    * The component to route to. Only one of `component` or `redirect` may be set.

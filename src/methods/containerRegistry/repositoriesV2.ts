@@ -45,11 +45,11 @@ export function registryListRepositoriesV2(
 ): SdkPromise<SdkResource<AllRepositoriesV2>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -57,14 +57,7 @@ export function registryListRepositoriesV2(
         method: "GET",
         path: `/v2/registry/${encodePathSegment(registryName, "registry_name")}/repositoriesV2`,
         operationId: "registryListRepositoriesV2",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -75,17 +68,17 @@ export function registryListRepositoriesV2(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllRepositoriesV2),
+              checkResponse(response.data, checkAllRepositoriesV2),
               "AllRepositoriesV2",
             ) as AllRepositoriesV2,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

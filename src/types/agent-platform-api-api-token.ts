@@ -26,43 +26,28 @@ export interface ApiTokenPricing {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiTokenUsage` API schema.
- */
 export interface ApiTokenUsage {
   /**
-   * Optional `uint64`-formatted value serialized in the `total_candidate_input_tokens` wire field.
-   *
    * @example "12345"
    */
   totalCandidateInputTokens?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `total_candidate_output_tokens` wire field.
-   *
    * @example "12345"
    */
   totalCandidateOutputTokens?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `total_candidate_tokens` wire field.
-   *
    * @example "12345"
    */
   totalCandidateTokens?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `total_judge_input_tokens` wire field.
-   *
    * @example "12345"
    */
   totalJudgeInputTokens?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `total_judge_output_tokens` wire field.
-   *
    * @example "12345"
    */
   totalJudgeOutputTokens?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `total_judge_tokens` wire field.
-   *
    * @example "12345"
    */
   totalJudgeTokens?: string;

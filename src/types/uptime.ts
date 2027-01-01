@@ -16,9 +16,6 @@ export const checkAlert: ResponseCheck = (value, path) => {
   checkAlertUpdatable(value, path);
 };
 
-/**
- * Typed representation of the `AlertBase` API schema.
- */
 export interface AlertBase {
   /**
    * A unique ID that can be used to identify and reference the alert.
@@ -29,9 +26,6 @@ export interface AlertBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AlertUpdatable` API schema.
- */
 export interface AlertUpdatable {
   /**
    * A human-friendly display name.
@@ -100,9 +94,6 @@ export const checkAllChecks: ResponseCheck = (value, path) => {
 
 export type Check = CheckBase & CheckUpdatable;
 
-/**
- * Typed representation of the `CheckBase` API schema.
- */
 export interface CheckBase {
   /**
    * A unique ID that can be used to identify and reference the check.
@@ -113,9 +104,6 @@ export interface CheckBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CheckUpdatable` API schema.
- */
 export interface CheckUpdatable {
   /**
    * A human-friendly display name.
@@ -150,13 +138,7 @@ export interface CheckUpdatable {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ExistingAlert` API schema.
- */
 export interface ExistingAlert {
-  /**
-   * Optional object value serialized in the `alert` wire field.
-   */
   alert?: Alert;
   [key: string]: any;
 }
@@ -166,24 +148,12 @@ export const checkExistingAlert: ResponseCheck = (value, path) => {
   checkField(value, path, "alert", checkAlert);
 };
 
-/**
- * Typed representation of the `ExistingCheck` API schema.
- */
 export interface ExistingCheck {
-  /**
-   * Optional object value serialized in the `check` wire field.
-   */
   check?: Check;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ExistingCheckState` API schema.
- */
 export interface ExistingCheckState {
-  /**
-   * Optional object value serialized in the `state` wire field.
-   */
   state?: State;
   [key: string]: any;
 }
@@ -227,31 +197,20 @@ export const checkNotification: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `PreviousOutage` API schema.
- */
 export interface PreviousOutage {
   /**
-   * Optional `string` value serialized in the `region` wire field.
-   *
    * @example "us_east"
    */
   region?: string;
   /**
-   * Optional `string` value serialized in the `started_at` wire field.
-   *
    * @example "2022-03-17T18:04:55Z"
    */
   startedAt?: string;
   /**
-   * Optional `string` value serialized in the `ended_at` wire field.
-   *
    * @example "2022-03-17T18:06:55Z"
    */
   endedAt?: string;
   /**
-   * Optional `integer` value serialized in the `duration_seconds` wire field.
-   *
    * @example 120
    */
   durationSeconds?: number;
@@ -262,53 +221,32 @@ export interface PreviousOutage {
  * A map of region to regional state
  */
 export interface RegionalState {
-  /**
-   * Optional object value serialized in the `us_east` wire field.
-   */
   usEast?: RegionState;
-  /**
-   * Optional object value serialized in the `eu_west` wire field.
-   */
   euWest?: RegionState;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `RegionState` API schema.
- */
 export interface RegionState {
   /**
-   * Optional enumerated value serialized in the `status` wire field.
-   *
    * @example "UP"
    */
   status?: "DOWN" | "UP" | "CHECKING" | (string & {});
   /**
-   * Optional `string` value serialized in the `status_changed_at` wire field.
-   *
    * @example "2022-03-17T22:28:51Z"
    */
   statusChangedAt?: string;
   /**
-   * Optional `number` value serialized in the `thirty_day_uptime_percentage` wire field.
-   *
    * @example 97.99
    */
   thirtyDayUptimePercentage?: number;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `State` API schema.
- */
 export interface State {
   /**
    * A map of region to regional state
    */
   regions?: RegionalState;
-  /**
-   * Optional object value serialized in the `previous_outage` wire field.
-   */
   previousOutage?: PreviousOutage;
   [key: string]: any;
 }

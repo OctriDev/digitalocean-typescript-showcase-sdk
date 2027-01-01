@@ -43,11 +43,11 @@ export function dropletsListKernels(
     async () => {
       validateRange("droplet_id", dropletId, { min: 1 });
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -55,13 +55,7 @@ export function dropletsListKernels(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/kernels`,
         operationId: "dropletsListKernels",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -71,13 +65,13 @@ export function dropletsListKernels(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAllKernels), "AllKernels") as AllKernels,
+          response,
+          () => fromWire(checkResponse(response.data, checkAllKernels), "AllKernels") as AllKernels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

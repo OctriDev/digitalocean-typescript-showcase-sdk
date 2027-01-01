@@ -20,9 +20,6 @@ export const checkKubernetesNodePool: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name", "size", "count"]);
 };
 
-/**
- * Typed representation of the `KubernetesNodePoolBase` API schema.
- */
 export interface KubernetesNodePoolBase {
   /**
    * A unique ID that can be used to identify and reference a specific node pool.
@@ -86,9 +83,6 @@ export interface KubernetesNodePoolBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesNodePoolBaseRequest` API schema.
- */
 export interface KubernetesNodePoolBaseRequest {
   /**
    * A human-readable name for the node pool.
@@ -142,9 +136,6 @@ export interface KubernetesNodePoolBaseRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesNodePoolGpuPartition` API schema.
- */
 export interface KubernetesNodePoolGpuPartition {
   /**
    * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support
@@ -167,9 +158,6 @@ export type KubernetesNodePoolRequest = KubernetesNodePoolSize &
     >
   >;
 
-/**
- * Typed representation of the `KubernetesNodePoolSize` API schema.
- */
 export interface KubernetesNodePoolSize {
   /**
    * The slug identifier for the type of Droplet used as workers in the node pool.
@@ -180,9 +168,6 @@ export interface KubernetesNodePoolSize {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesNodePoolTaint` API schema.
- */
 export interface KubernetesNodePoolTaint {
   /**
    * An arbitrary string. The `key` and `value` fields of the `taint` object form a key-value pair.
@@ -209,9 +194,6 @@ export interface KubernetesNodePoolTaint {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesNodePoolUpdate` API schema.
- */
 export interface KubernetesNodePoolUpdate {
   /**
    * A unique ID that can be used to identify and reference a specific node pool.
@@ -275,9 +257,6 @@ export interface KubernetesNodePoolUpdate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesNodePoolUpdateRequest` API schema.
- */
 export interface KubernetesNodePoolUpdateRequest {
   /**
    * A human-readable name for the node pool.
@@ -331,34 +310,16 @@ export interface KubernetesNodePoolUpdateRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesOptions` API schema.
- */
 export interface KubernetesOptions {
-  /**
-   * Optional object value serialized in the `options` wire field.
-   */
   options?: {
-    /**
-     * Optional array value serialized in the `regions` wire field.
-     */
     regions?: KubernetesRegion[];
-    /**
-     * Optional array value serialized in the `versions` wire field.
-     */
     versions?: KubernetesVersion[];
-    /**
-     * Optional array value serialized in the `sizes` wire field.
-     */
     sizes?: KubernetesSize[];
     [key: string]: any;
   };
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesRegion` API schema.
- */
 export interface KubernetesRegion {
   /**
    * A DigitalOcean region where Kubernetes is available.
@@ -375,9 +336,6 @@ export interface KubernetesRegion {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesSize` API schema.
- */
 export interface KubernetesSize {
   /**
    * A Droplet size available for use in a Kubernetes node pool.
@@ -394,9 +352,6 @@ export interface KubernetesSize {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KubernetesVersion` API schema.
- */
 export interface KubernetesVersion {
   /**
    * The slug identifier for an available version of Kubernetes for use when creating or updating a

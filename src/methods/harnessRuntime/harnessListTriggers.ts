@@ -3,15 +3,10 @@
 
 import { ApiError } from "../../types/shared";
 import {
-  GetTemplateBuildResponse,
-  GetTriggerExecutionResponse,
-  GetTriggerResponse,
-  checkGetTemplateBuildResponse,
-} from "../../types/harness-runtime-get";
-import {
   ListReusableSessionsResponse,
   ListTriggerExecutionsResponse,
   ListTriggersResponse,
+  ListWebhookProvidersResponse,
 } from "../../types/harness-runtime-list";
 import {
   Trigger,
@@ -21,9 +16,10 @@ import {
   TriggerStatus,
 } from "../../types/harness-runtime-trigger";
 import { CreateTriggerRequest, CreateTriggerResponse } from "../../types/harness-runtime-create";
+import { GetTriggerExecutionResponse, GetTriggerResponse } from "../../types/harness-runtime-get";
 import { ReusableSession, RotateSecretResponse } from "../../types/harness-runtime";
 import { UpdateTriggerRequest } from "../../types/harness-runtime-update";
-import { checkResponse } from "../../response-checks";
+import { WebhookAcceptedResponse } from "../../types/harness-runtime-webhook";
 import type { ClientConfig, RequestOptions, SdkPromise, SdkResource } from "../../client";
 import {
   encodePathSegment,
@@ -37,63 +33,6 @@ import {
   toWire,
 } from "../../client";
 import { validateLength, validatePattern, validateRange, validateUuid } from "../../validation";
-
-export type HarnessGetTemplateBuildError = ApiError;
-
-export interface HarnessGetTemplateBuildParams {
-  templateId: string;
-  buildId: string;
-}
-
-/**
- * Retrieves a single build for a template. Use the template and build UUIDs to identify the build and inspect its status, timestamps, and any reported error.
- *
- * GetTemplateBuild returns a single template build.
- *
- * @param templateId - The template UUID.
- * @param buildId - The build UUID.
- */
-export function harnessGetTemplateBuild(
-  config: ClientConfig,
-  { templateId, buildId }: HarnessGetTemplateBuildParams,
-  requestOptions?: RequestOptions,
-): SdkPromise<SdkResource<GetTemplateBuildResponse>> {
-  return sdkPromise(
-    async () => {
-      validateUuid("template_id", templateId);
-
-      validateUuid("build_id", buildId);
-
-      return sdkRequest<GetTemplateBuildResponse>({
-        method: "GET",
-        path: `/v2/agents/templates/${encodePathSegment(templateId, "template_id")}/builds/${encodePathSegment(buildId, "build_id")}`,
-        operationId: "harnessGetTemplateBuild",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
-        responseDecoder: "json",
-        ...requestOptions,
-        config,
-      });
-    },
-    (_resp) =>
-      sdkResource(
-        sdkDecode(
-          _resp,
-          () =>
-            fromWire(
-              checkResponse(_resp.data, checkGetTemplateBuildResponse),
-              "GetTemplateBuildResponse",
-            ) as GetTemplateBuildResponse,
-        ),
-        _resp.data,
-      ),
-  );
-}
 
 export type HarnessListTriggersError = ApiError;
 
@@ -111,7 +50,7 @@ function _harnessListTriggers(
 ): SdkPromise<SdkResource<ListTriggersResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1 });
       }
 
@@ -119,13 +58,7 @@ function _harnessListTriggers(
         method: "GET",
         path: `/v2/agents/triggers`,
         operationId: "harnessListTriggers",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -137,13 +70,13 @@ function _harnessListTriggers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListTriggersResponse") as ListTriggersResponse,
+          response,
+          () => fromWire(response.data, "ListTriggersResponse") as ListTriggersResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -173,8 +106,8 @@ export async function* harnessListTriggers(
     const _items = _page.triggers ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -193,10 +126,10 @@ export async function* harnessListTriggersPages(
     );
     const _items = _page.triggers ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -259,7 +192,7 @@ export function harnessCreateTrigger(
       validateLength("name", name, { min: 1, max: 64 });
       validatePattern("name", name, "^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$");
 
-      if (boundSessionId != null) {
+      if (boundSessionId !== undefined) {
         validateUuid("bound_session_id", boundSessionId);
       }
 
@@ -267,18 +200,7 @@ export function harnessCreateTrigger(
         method: "POST",
         path: `/v2/agents/triggers`,
         operationId: "harnessCreateTrigger",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "409": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "502": "ApiError",
-          "503": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -296,13 +218,13 @@ export function harnessCreateTrigger(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "CreateTriggerResponse") as CreateTriggerResponse,
+          response,
+          () => fromWire(response.data, "CreateTriggerResponse") as CreateTriggerResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -329,21 +251,18 @@ export function harnessGetTriggerBySession(
         method: "GET",
         path: `/v2/agents/triggers/by-session/${encodePathSegment(sessionId, "session_id")}`,
         operationId: "harnessGetTriggerBySession",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "GetTriggerResponse") as GetTriggerResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "GetTriggerResponse") as GetTriggerResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -362,7 +281,7 @@ function _harnessListReusableSessions(
 ): SdkPromise<SdkResource<ListReusableSessionsResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1 });
       }
 
@@ -370,7 +289,7 @@ function _harnessListReusableSessions(
         method: "GET",
         path: `/v2/agents/triggers/reusable-sessions`,
         operationId: "harnessListReusableSessions",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -380,14 +299,14 @@ function _harnessListReusableSessions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ListReusableSessionsResponse") as ListReusableSessionsResponse,
+            fromWire(response.data, "ListReusableSessionsResponse") as ListReusableSessionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -417,8 +336,8 @@ export async function* harnessListReusableSessions(
     const _items = _page.sessions ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -437,10 +356,10 @@ export async function* harnessListReusableSessionsPages(
     );
     const _items = _page.sessions ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -467,21 +386,18 @@ export function harnessGetTrigger(
         method: "GET",
         path: `/v2/agents/triggers/${encodePathSegment(triggerId, "trigger_id")}`,
         operationId: "harnessGetTrigger",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "GetTriggerResponse") as GetTriggerResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "GetTriggerResponse") as GetTriggerResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -511,8 +427,6 @@ export type HarnessUpdateTriggerParams = UpdateTriggerRequest & {
  *   create.
  * @param status - Trigger lifecycle state. Soft-deleted triggers are never
  *   returned (404).
- * @param promptTemplate - Optional `string` value serialized in the
- *   `prompt_template` wire field.
  * @param output - Output-delivery configuration on create/update. Exactly one of
  *   email / slack is required for the matching mode and forbidden otherwise;
  *   destinations are stored encrypted and never returned.
@@ -540,12 +454,12 @@ export function harnessUpdateTrigger(
 ): SdkPromise<SdkResource<GetTriggerResponse>> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { min: 1, max: 64 });
         validatePattern("name", name, "^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$");
       }
 
-      if (boundSessionId != null) {
+      if (boundSessionId !== undefined) {
         validateUuid("bound_session_id", boundSessionId);
       }
 
@@ -553,19 +467,7 @@ export function harnessUpdateTrigger(
         method: "PATCH",
         path: `/v2/agents/triggers/${encodePathSegment(triggerId, "trigger_id")}`,
         operationId: "harnessUpdateTrigger",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "502": "ApiError",
-          "503": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -581,10 +483,13 @@ export function harnessUpdateTrigger(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "GetTriggerResponse") as GetTriggerResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "GetTriggerResponse") as GetTriggerResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -614,13 +519,7 @@ export function harnessDeleteTrigger(
         method: "DELETE",
         path: `/v2/agents/triggers/${encodePathSegment(triggerId, "trigger_id")}`,
         operationId: "harnessDeleteTrigger",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -645,7 +544,7 @@ function _harnessListTriggerExecutions(
 ): SdkPromise<SdkResource<ListTriggerExecutionsResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1 });
       }
 
@@ -653,13 +552,7 @@ function _harnessListTriggerExecutions(
         method: "GET",
         path: `/v2/agents/triggers/${encodePathSegment(triggerId, "trigger_id")}/executions`,
         operationId: "harnessListTriggerExecutions",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -670,14 +563,17 @@ function _harnessListTriggerExecutions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ListTriggerExecutionsResponse") as ListTriggerExecutionsResponse,
+            fromWire(
+              response.data,
+              "ListTriggerExecutionsResponse",
+            ) as ListTriggerExecutionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -707,8 +603,8 @@ export async function* harnessListTriggerExecutions(
     const _items = _page.executions ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -727,10 +623,10 @@ export async function* harnessListTriggerExecutionsPages(
     );
     const _items = _page.executions ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -759,24 +655,19 @@ export function harnessGetTriggerExecution(
         method: "GET",
         path: `/v2/agents/triggers/${encodePathSegment(triggerId, "trigger_id")}/executions/${encodePathSegment(executionId, "execution_id")}`,
         operationId: "harnessGetTriggerExecution",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GetTriggerExecutionResponse") as GetTriggerExecutionResponse,
+          response,
+          () =>
+            fromWire(response.data, "GetTriggerExecutionResponse") as GetTriggerExecutionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -812,14 +703,7 @@ export function harnessCancelTriggerExecution(
         method: "POST",
         path: `/v2/agents/triggers/${encodePathSegment(triggerId, "trigger_id")}/executions/${encodePathSegment(executionId, "execution_id")}/cancel`,
         operationId: "harnessCancelTriggerExecution",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -827,13 +711,14 @@ export function harnessCancelTriggerExecution(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GetTriggerExecutionResponse") as GetTriggerExecutionResponse,
+          response,
+          () =>
+            fromWire(response.data, "GetTriggerExecutionResponse") as GetTriggerExecutionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -869,7 +754,7 @@ export function harnessPostTriggerRotateSecret(
 ): SdkPromise<SdkResource<RotateSecretResponse>> {
   return sdkPromise(
     async () => {
-      if (gracePeriodSeconds != null) {
+      if (gracePeriodSeconds !== undefined) {
         validateRange("grace_period_seconds", gracePeriodSeconds, { min: 0 });
       }
 
@@ -877,15 +762,7 @@ export function harnessPostTriggerRotateSecret(
         method: "POST",
         path: `/v2/agents/triggers/${encodePathSegment(triggerId, "trigger_id")}/rotate-secret`,
         operationId: "harnessPostTriggerRotateSecret",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -899,13 +776,104 @@ export function harnessPostTriggerRotateSecret(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "RotateSecretResponse") as RotateSecretResponse,
+          response,
+          () => fromWire(response.data, "RotateSecretResponse") as RotateSecretResponse,
         ),
-        _resp.data,
+        response.data,
+      ),
+  );
+}
+
+export type HarnessPostTriggerWebhookError = ApiError;
+
+export interface HarnessPostTriggerWebhookParams {
+  triggerId: string;
+  body: Uint8Array;
+}
+
+/**
+ * Receives a signed webhook delivery from an external system for a trigger. The caller is the
+ * external system, and each delivery is authenticated with the trigger's provider-specific
+ * signature or token. Successful deliveries are accepted for asynchronous processing; paused
+ * triggers and deduplicated retries also receive an accepted response.
+ *
+ * The one public, un-team-authenticated endpoint. There is NO DO bearer token: the caller is the
+ * customer's external system. Authentication is the per-trigger HMAC secret, verified on every
+ * delivery; edge rate-limiting is mandatory. The request body is the provider's RAW body, forwarded
+ * verbatim (the HMAC is computed over the exact bytes received); Content-Type is provider-defined
+ * and passed through. The signature header depends on the trigger's provider: - github:
+ * `X-Hub-Signature-256: sha256=<hex>` (HMAC-SHA256 of the raw body) - gitlab: `X-Gitlab-Token:
+ * <token>` (plaintext token equality; GitLab does not sign) - custom: `X-DigitalOcean-Signature:
+ * t=<unix>,v1=<hex>` (HMAC-SHA256 of `{unix}.{raw body}`; `do-signature` is also accepted as a
+ * transitional alias) On success (including a provider retry that dedupes to an existing firing) it
+ * returns 202 with the execution_id. A delivery to a paused trigger returns 202 with no body and
+ * queues nothing (deliberately not 409, so providers do not auto-disable the webhook after repeated
+ * non-2xx).
+ *
+ * @param triggerId - The trigger UUID.
+ */
+export function harnessPostTriggerWebhook(
+  config: ClientConfig,
+  { triggerId, body }: HarnessPostTriggerWebhookParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<WebhookAcceptedResponse>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<WebhookAcceptedResponse>({
+        method: "POST",
+        path: `/v2/agents/triggers/${encodePathSegment(triggerId, "trigger_id")}/webhook`,
+        operationId: "harnessPostTriggerWebhook",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        body,
+        contentType: "application/octet-stream",
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "WebhookAcceptedResponse") as WebhookAcceptedResponse,
+        ),
+        response.data,
+      ),
+  );
+}
+
+export type HarnessListWebhookProvidersError = ApiError;
+
+/**
+ * A static, code-defined registry (not a database table), webhook-only. Cron triggers have no
+ * provider and never call this. Used to populate the provider dropdown with display name, docs
+ * link, paste hint, and the signature scheme.
+ */
+export function harnessListWebhookProviders(
+  config: ClientConfig,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<ListWebhookProvidersResponse>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<ListWebhookProvidersResponse>({
+        method: "GET",
+        path: `/v2/agents/webhook-providers`,
+        operationId: "harnessListWebhookProviders",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () =>
+            fromWire(response.data, "ListWebhookProvidersResponse") as ListWebhookProvidersResponse,
+        ),
+        response.data,
       ),
   );
 }

@@ -61,11 +61,11 @@ export function dropletActionsList(
     async () => {
       validateRange("droplet_id", dropletId, { min: 1 });
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -73,13 +73,7 @@ export function dropletActionsList(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/actions`,
         operationId: "dropletActionsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -89,17 +83,17 @@ export function dropletActionsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllDropletActions),
+              checkResponse(response.data, checkAllDropletActions),
               "AllDropletActions",
             ) as AllDropletActions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -164,30 +158,24 @@ export function dropletActionsPost(
         method: "POST",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/actions`,
         operationId: "dropletActionsPost",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "dropletActions_post body"),
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDropletActionResponse),
+              checkResponse(response.data, checkDropletActionResponse),
               "DropletActionResponse",
             ) as DropletActionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -225,7 +213,7 @@ export function dropletActionsPostByTag(
         method: "POST",
         path: `/v2/droplets/actions`,
         operationId: "dropletActionsPostByTag",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -234,17 +222,17 @@ export function dropletActionsPostByTag(
         body,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDropletActionsResponse),
+              checkResponse(response.data, checkDropletActionsResponse),
               "DropletActionsResponse",
             ) as DropletActionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -280,29 +268,23 @@ export function dropletActionsGet(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/actions/${encodePathSegment(actionId, "action_id")}`,
         operationId: "dropletActionsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionResponse),
+              checkResponse(response.data, checkActionResponse),
               "ActionResponse",
             ) as ActionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

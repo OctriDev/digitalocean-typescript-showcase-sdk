@@ -6,44 +6,30 @@
  */
 export interface ApiAuditHeader {
   /**
-   * Optional `uint64`-formatted value serialized in the `actor_id` wire field.
-   *
    * @example "12345"
    */
   actorId?: string;
   /**
-   * Optional `string` value serialized in the `actor_ip` wire field.
-   *
    * @example "example string"
    */
   actorIp?: string;
   /**
-   * Optional `string` value serialized in the `actor_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   actorUuid?: string;
   /**
-   * Optional `string` value serialized in the `context_urn` wire field.
-   *
    * @example "example string"
    */
   contextUrn?: string;
   /**
-   * Optional `string` value serialized in the `origin_application` wire field.
-   *
    * @example "example string"
    */
   originApplication?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `user_id` wire field.
-   *
    * @example "12345"
    */
   userId?: string;
   /**
-   * Optional `string` value serialized in the `user_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   userUuid?: string;

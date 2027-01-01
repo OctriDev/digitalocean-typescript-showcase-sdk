@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField, requireFields } from "../response-check
  * Available filter options for creating exports.
  */
 export interface ExportOptions {
-  /**
-   * Required object value serialized in the `filters` wire field.
-   */
   filters: {
     /**
      * The list of valid signal type values that can be used when creating an export.

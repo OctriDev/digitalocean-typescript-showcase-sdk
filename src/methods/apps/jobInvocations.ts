@@ -44,11 +44,11 @@ export function appsListJobInvocations(
 ): SdkPromise<SdkResource<AppJobInvocations>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
@@ -56,13 +56,7 @@ export function appsListJobInvocations(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/job-invocations`,
         operationId: "appsListJobInvocations",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -74,10 +68,13 @@ export function appsListJobInvocations(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AppJobInvocations") as AppJobInvocations),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "AppJobInvocations") as AppJobInvocations,
+        ),
+        response.data,
       ),
   );
 }
@@ -110,13 +107,7 @@ export function appsGetJobInvocation(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/job-invocations/${encodePathSegment(jobInvocationId, "job_invocation_id")}`,
         operationId: "appsGetJobInvocation",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -124,10 +115,10 @@ export function appsGetJobInvocation(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AppJobInvocation") as AppJobInvocation),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "AppJobInvocation") as AppJobInvocation),
+        response.data,
       ),
   );
 }
@@ -162,13 +153,7 @@ export function appsCancelJobInvocation(
         method: "POST",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/job-invocations/${encodePathSegment(jobInvocationId, "job_invocation_id")}/cancel`,
         operationId: "appsCancelJobInvocation",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -176,10 +161,10 @@ export function appsCancelJobInvocation(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AppJobInvocation") as AppJobInvocation),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "AppJobInvocation") as AppJobInvocation),
+        response.data,
       ),
   );
 }

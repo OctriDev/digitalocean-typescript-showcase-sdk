@@ -122,9 +122,6 @@ export interface AppSpec {
    * Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
    */
   maintenance?: AppMaintenanceSpec;
-  /**
-   * Optional object value serialized in the `vpc` wire field.
-   */
   vpc?: AppsVpc;
   [key: string]: any;
 }

@@ -47,11 +47,11 @@ export function usersList(
 ): SdkPromise<SdkResource<ListUsersResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -59,13 +59,7 @@ export function usersList(
         method: "GET",
         path: `/v2/action-gateway/users`,
         operationId: "usersList",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -78,10 +72,13 @@ export function usersList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ListUsersResponse") as ListUsersResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ListUsersResponse") as ListUsersResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -108,21 +105,15 @@ export function usersGet(
         method: "GET",
         path: `/v2/action-gateway/users/${encodePathSegment(userId, "user_id")}`,
         operationId: "usersGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "GetUserResponse") as GetUserResponse),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "GetUserResponse") as GetUserResponse),
+        response.data,
       ),
   );
 }

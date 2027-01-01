@@ -9,9 +9,6 @@ import { type ResponseCheck } from "../response-checks";
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `ByoipPrefix` API schema.
- */
 export interface ByoipPrefix {
   /**
    * Unique identifier for the BYOIP prefix
@@ -86,9 +83,6 @@ export interface ByoipPrefix {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ByoipPrefixCreate` API schema.
- */
 export interface ByoipPrefixCreate {
   /**
    * The IP prefix in CIDR notation to bring
@@ -111,9 +105,6 @@ export interface ByoipPrefixCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ByoipPrefixCreateResponse` API schema.
- */
 export interface ByoipPrefixCreateResponse {
   /**
    * The unique identifier for the BYOIP prefix
@@ -136,13 +127,7 @@ export interface ByoipPrefixCreateResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ByoipPrefixGet` API schema.
- */
 export interface ByoipPrefixGet {
-  /**
-   * Optional object value serialized in the `byoip_prefix` wire field.
-   */
   byoipPrefix?: ByoipPrefix;
   [key: string]: any;
 }
@@ -169,9 +154,6 @@ export const checkByoipPrefixListResources: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ByoipPrefixResource` API schema.
- */
 export interface ByoipPrefixResource {
   /**
    * Unique identifier for the allocation
@@ -206,9 +188,6 @@ export interface ByoipPrefixResource {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ByoipPrefixUpdate` API schema.
- */
 export interface ByoipPrefixUpdate {
   /**
    * Whether the BYOIP prefix should be advertised
@@ -219,13 +198,7 @@ export interface ByoipPrefixUpdate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ByoipPrefixUpdateResponse` API schema.
- */
 export interface ByoipPrefixUpdateResponse {
-  /**
-   * Optional object value serialized in the `byoip_prefix` wire field.
-   */
   byoipPrefix?: ByoipPrefix;
   [key: string]: any;
 }

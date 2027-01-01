@@ -79,15 +79,15 @@ export function inferenceCreateImage(
 
       validateRange("n", n, { min: 1, max: 10 });
 
-      if (outputCompression != null) {
+      if (outputCompression !== undefined && outputCompression !== null) {
         validateRange("output_compression", outputCompression, { min: 0 });
       }
 
-      if (partialImages != null) {
+      if (partialImages !== undefined && partialImages !== null) {
         validateRange("partial_images", partialImages, { min: 0 });
       }
 
-      if (user != null) {
+      if (user !== undefined && user !== null) {
         validateLength("user", user, { max: 256 });
       }
 
@@ -95,7 +95,7 @@ export function inferenceCreateImage(
         method: "POST",
         path: `/v1/images/generations`,
         operationId: "inferenceCreateImage",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -116,17 +116,17 @@ export function inferenceCreateImage(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkImagesResponse),
+              checkResponse(response.data, checkImagesResponse),
               "ImagesResponse",
             ) as ImagesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -197,7 +197,7 @@ export async function* inferenceCreateImageStream(
     method: "POST",
     path: `/v1/images/generations`,
     operationId: "inferenceCreateImageStream",
-    errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError" },
+    errors: "ApiError",
     ...requestOptions,
     body: {
       ..._bodyExtras,
@@ -215,6 +215,7 @@ export async function* inferenceCreateImageStream(
       stream: true,
     },
     config,
+    errorFrames: true,
     accept: "text/event-stream",
   })) {
     if ((_ev.data as unknown) === "[DONE]") return;

@@ -18,8 +18,6 @@ import { checkMeta } from "./shared-meta";
 import { checkRegion } from "./shared-region";
 
 /**
- * Typed representation of the `FloatingIpAction` API schema.
- *
  * @example {
  *   "action": {
  *     "id": 72531856,
@@ -62,9 +60,6 @@ import { checkRegion } from "./shared-region";
  * }
  */
 export interface FloatingIpAction {
-  /**
-   * Optional object value serialized in the `action` wire field.
-   */
   action?: {
     /**
      * A unique numeric ID that can be used to identify and reference an action.
@@ -108,9 +103,6 @@ export interface FloatingIpAction {
      * @example "droplet"
      */
     resourceType?: string;
-    /**
-     * Optional object value serialized in the `region` wire field.
-     */
     region?: Region;
     /**
      * A human-readable string that is used as a unique identifier for each region.
@@ -160,9 +152,6 @@ export const checkFloatingIpActions: ResponseCheck = (value, path) => {
 
 export type FloatingIpActionUnassign = FloatingIPsAction & { [key: string]: unknown };
 
-/**
- * Typed representation of the `FloatingIPsAction` API schema.
- */
 export interface FloatingIPsAction {
   /**
    * The type of action to initiate for the floating IP.

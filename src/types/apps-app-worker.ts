@@ -17,13 +17,7 @@ export type AppWorkerSpec = AppComponentBase &
      * Configuration for automatically scaling this component based on metrics.
      */
     autoscaling?: AppAutoscalingSpec;
-    /**
-     * Optional object value serialized in the `termination` wire field.
-     */
     termination?: AppWorkerSpecTermination;
-    /**
-     * Optional object value serialized in the `liveness_health_check` wire field.
-     */
     livenessHealthCheck?: AppHealthCheckSpec;
     [key: string]: any;
   } & Required<
@@ -34,13 +28,7 @@ export type AppWorkerSpec = AppComponentBase &
            * Configuration for automatically scaling this component based on metrics.
            */
           autoscaling?: AppAutoscalingSpec;
-          /**
-           * Optional object value serialized in the `termination` wire field.
-           */
           termination?: AppWorkerSpecTermination;
-          /**
-           * Optional object value serialized in the `liveness_health_check` wire field.
-           */
           livenessHealthCheck?: AppHealthCheckSpec;
           [key: string]: any;
         },
@@ -54,9 +42,6 @@ export const checkAppWorkerSpec: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name"]);
 };
 
-/**
- * Typed representation of the `AppWorkerSpecTermination` API schema.
- */
 export interface AppWorkerSpecTermination {
   /**
    * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)

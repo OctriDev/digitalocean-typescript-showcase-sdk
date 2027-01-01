@@ -35,24 +35,18 @@ export function registriesGetGarbageCollection(
         method: "GET",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}/garbage-collection`,
         operationId: "registriesGetGarbageCollection",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GarbageCollectionResponse") as GarbageCollectionResponse,
+          response,
+          () => fromWire(response.data, "GarbageCollectionResponse") as GarbageCollectionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -93,24 +87,18 @@ export function registriesRunGarbageCollection(
         method: "POST",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}/garbage-collection`,
         operationId: "registriesRunGarbageCollection",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GarbageCollectionResponse") as GarbageCollectionResponse,
+          response,
+          () => fromWire(response.data, "GarbageCollectionResponse") as GarbageCollectionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -149,13 +137,7 @@ export function registriesUpdateGarbageCollection(
         method: "PUT",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}/garbage-collection/${encodePathSegment(garbageCollectionUuid, "garbage_collection_uuid")}`,
         operationId: "registriesUpdateGarbageCollection",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -164,13 +146,13 @@ export function registriesUpdateGarbageCollection(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GarbageCollectionResponse") as GarbageCollectionResponse,
+          response,
+          () => fromWire(response.data, "GarbageCollectionResponse") as GarbageCollectionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

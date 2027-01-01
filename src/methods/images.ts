@@ -69,11 +69,11 @@ export function imagesList(
 ): SdkPromise<SdkResource<AllImages>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -81,7 +81,7 @@ export function imagesList(
         method: "GET",
         path: `/v2/images`,
         operationId: "imagesList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -94,13 +94,13 @@ export function imagesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAllImages), "AllImages") as AllImages,
+          response,
+          () => fromWire(checkResponse(response.data, checkAllImages), "AllImages") as AllImages,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -124,16 +124,16 @@ export function imagesCreateCustom(
         method: "POST",
         path: `/v2/images`,
         operationId: "imagesCreateCustom",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "NewCustomImage") as NewCustomImage),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "NewCustomImage") as NewCustomImage),
+        response.data,
       ),
   );
 }
@@ -162,28 +162,22 @@ export function imagesGet(
         method: "GET",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}`,
         operationId: "imagesGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingImage),
+              checkResponse(response.data, checkExistingImage),
               "ExistingImage",
             ) as ExistingImage,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -222,13 +216,7 @@ export function imagesUpdate(
         method: "PUT",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}`,
         operationId: "imagesUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -239,14 +227,17 @@ export function imagesUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkUpdatedImage), "UpdatedImage") as UpdatedImage,
+            fromWire(
+              checkResponse(response.data, checkUpdatedImage),
+              "UpdatedImage",
+            ) as UpdatedImage,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -274,13 +265,7 @@ export function imagesDelete(
         method: "DELETE",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}`,
         operationId: "imagesDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -326,30 +311,23 @@ export function imagesPostAccountTransferCreate(
         method: "POST",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}/account_transfer`,
         operationId: "imagesPostAccountTransferCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "ImagesPostAccountTransferCreate"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ImagesPostAccountTransferCreated",
             ) as ImagesPostAccountTransferCreated,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -377,14 +355,7 @@ export function imagesPostAccountTransferAccept(
         method: "POST",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}/account_transfer/accept`,
         operationId: "imagesPostAccountTransferAccept",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: toWire(body, "ImagesPostAccountTransferAccept"),
@@ -422,14 +393,7 @@ export function imagesPostAccountTransferCancel(
         method: "POST",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}/account_transfer/cancel`,
         operationId: "imagesPostAccountTransferCancel",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -470,14 +434,7 @@ export function imagesPostAccountTransferDecline(
         method: "POST",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}/account_transfer/decline`,
         operationId: "imagesPostAccountTransferDecline",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

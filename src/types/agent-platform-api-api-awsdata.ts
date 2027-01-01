@@ -12,8 +12,6 @@ export interface ApiAWSDataSource {
    */
   bucketName?: string;
   /**
-   * Optional `string` value serialized in the `item_path` wire field.
-   *
    * @example "example string"
    */
   itemPath?: string;
@@ -49,8 +47,6 @@ export interface ApiAWSDataSourceDisplay {
    */
   bucketName?: string;
   /**
-   * Optional `string` value serialized in the `item_path` wire field.
-   *
    * @example "example string"
    */
   itemPath?: string;

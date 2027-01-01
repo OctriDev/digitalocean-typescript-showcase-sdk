@@ -79,9 +79,6 @@ export const checkCheckpoint2: ResponseCheck = (value, path) => {
   checkField(value, path, "size", checkMicrovmSize);
 };
 
-/**
- * Typed representation of the `CheckpointResponse` API schema.
- */
 export interface CheckpointResponse {
   /**
    * A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start from that state.
@@ -249,9 +246,6 @@ export const checkMicrovmError: ResponseCheck = (value, path) => {
   requireFields(value, path, ["code", "message"]);
 };
 
-/**
- * Typed representation of the `MicrovmResponse` API schema.
- */
 export interface MicrovmResponse {
   /**
    * A MicroVM. All fields are set at creation. There is no update endpoint.

@@ -17,9 +17,6 @@ import { checkMeta } from "./shared-meta";
 
 import { checkRegion } from "./shared-region";
 
-/**
- * Typed representation of the `ReservedIp` API schema.
- */
 export interface ReservedIp {
   /**
    * The public IP address of the reserved IP. It also serves as its identifier.
@@ -27,9 +24,6 @@ export interface ReservedIp {
    * @example "45.55.96.47"
    */
   ip?: string;
-  /**
-   * Optional API value serialized in the `region` wire field.
-   */
   region?: Region & { [key: string]: unknown };
   /**
    * The Droplet that the reserved IP has been assigned to. When you query a reserved IP, if it is
@@ -83,25 +77,10 @@ export type ReservedIpCreate =
       [key: string]: any;
     };
 
-/**
- * Typed representation of the `ReservedIpCreated` API schema.
- */
 export interface ReservedIpCreated {
-  /**
-   * Optional object value serialized in the `reserved_ip` wire field.
-   */
   reservedIp?: ReservedIp;
-  /**
-   * Optional object value serialized in the `links` wire field.
-   */
   links?: {
-    /**
-     * Optional array value serialized in the `droplets` wire field.
-     */
     droplets?: ActionLink[];
-    /**
-     * Optional array value serialized in the `actions` wire field.
-     */
     actions?: ActionLink[];
     [key: string]: any;
   };
@@ -127,13 +106,7 @@ export const checkReservedIpList: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ReservedIpResponse` API schema.
- */
 export interface ReservedIpResponse {
-  /**
-   * Optional object value serialized in the `reserved_ip` wire field.
-   */
   reservedIp?: ReservedIp;
   [key: string]: any;
 }

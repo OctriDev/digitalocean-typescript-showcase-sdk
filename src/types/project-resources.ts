@@ -10,8 +10,6 @@ import { type ResponseCheck } from "../response-checks";
 import { checkMeta } from "./shared-meta";
 
 /**
- * Typed representation of the `AssignedResourcesList` API schema.
- *
  * @example {
  *   "resources": [
  *     {
@@ -41,9 +39,6 @@ export interface AssignedResourcesList {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ProjectAssignment` API schema.
- */
 export interface ProjectAssignment {
   /**
    * A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see will be returned.
@@ -54,9 +49,6 @@ export interface ProjectAssignment {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `Resource` API schema.
- */
 export interface Resource {
   /**
    * The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.

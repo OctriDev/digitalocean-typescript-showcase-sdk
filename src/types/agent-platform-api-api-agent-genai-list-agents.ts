@@ -8,13 +8,13 @@ import type {
 
 import type { ApiDeployment } from "./agent-platform-api-api-deployment";
 
-import type { ApiMcpServer, ApiRetrievalMethod } from "./agent-platform-api-api-llm-span";
+import type { ApiRetrievalMethod } from "./agent-platform-api-api-meta";
 
-import type { ApiModelRouter } from "./agent-platform-api-api-model-pricing";
+import type { ApiModelRouter } from "./agent-platform-api-api-model-provider-key-info";
 
 import type { ApiModel } from "./agent-platform-api-api-model-shared";
 
-import type { ApiChatbot } from "./agent-platform-api-api-shared";
+import type { ApiChatbot, ApiMcpServer } from "./agent-platform-api-api-shared";
 
 /**
  * A GenAI Agent's configuration

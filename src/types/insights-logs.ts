@@ -61,23 +61,11 @@ export interface LogsFilterExpression {
    * A single field comparison in a logs filter expression.
    */
   condition?: LogsFilterCondition;
-  /**
-   * Optional object value serialized in the `and` wire field.
-   */
   and?: {
-    /**
-     * Required array value serialized in the `expressions` wire field.
-     */
     expressions: LogsFilterExpression[];
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `or` wire field.
-   */
   or?: {
-    /**
-     * Required array value serialized in the `expressions` wire field.
-     */
     expressions: LogsFilterExpression[];
     [key: string]: any;
   };
@@ -105,42 +93,26 @@ export interface LogsFilterExpression {
  */
 export interface LogsFilterValue {
   /**
-   * Optional `string` value serialized in the `string_value` wire field.
-   *
    * @example "droplet-123"
    */
   stringValue?: string;
   /**
-   * Optional `number` value serialized in the `number_value` wire field.
-   *
    * @example 42
    */
   numberValue?: number;
   /**
-   * Optional `boolean` value serialized in the `bool_value` wire field.
-   *
    * @example true
    */
   boolValue?: boolean;
-  /**
-   * Optional object value serialized in the `string_array_value` wire field.
-   */
   stringArrayValue?: {
     /**
-     * Required array value serialized in the `values` wire field.
-     *
      * @example ["droplet-123","droplet-456"]
      */
     values: string[];
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `number_array_value` wire field.
-   */
   numberArrayValue?: {
     /**
-     * Required array value serialized in the `values` wire field.
-     *
      * @example [42,84]
      */
     values: number[];

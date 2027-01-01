@@ -63,11 +63,11 @@ export function volumeActionsPost(
 ): SdkPromise<SdkResource<VolumeActionResponse>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -75,13 +75,7 @@ export function volumeActionsPost(
         method: "POST",
         path: `/v2/volumes/actions`,
         operationId: "volumeActionsPost",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -92,17 +86,17 @@ export function volumeActionsPost(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVolumeActionResponse),
+              checkResponse(response.data, checkVolumeActionResponse),
               "VolumeActionResponse",
             ) as VolumeActionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -131,11 +125,11 @@ export function volumeActionsList(
     async () => {
       validateUuid("volume_id", volumeId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -143,13 +137,7 @@ export function volumeActionsList(
         method: "GET",
         path: `/v2/volumes/${encodePathSegment(volumeId, "volume_id")}/actions`,
         operationId: "volumeActionsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -159,17 +147,17 @@ export function volumeActionsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVolumeActions),
+              checkResponse(response.data, checkVolumeActions),
               "VolumeActions",
             ) as VolumeActions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -219,11 +207,11 @@ export function volumeActionsPostById(
     async () => {
       validateUuid("volume_id", volumeId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -231,13 +219,7 @@ export function volumeActionsPostById(
         method: "POST",
         path: `/v2/volumes/${encodePathSegment(volumeId, "volume_id")}/actions`,
         operationId: "volumeActionsPostById",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -248,17 +230,17 @@ export function volumeActionsPostById(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVolumeActionResponse),
+              checkResponse(response.data, checkVolumeActionResponse),
               "VolumeActionResponse",
             ) as VolumeActionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -292,11 +274,11 @@ export function volumeActionsGet(
 
       validateRange("action_id", actionId, { min: 1 });
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -304,13 +286,7 @@ export function volumeActionsGet(
         method: "GET",
         path: `/v2/volumes/${encodePathSegment(volumeId, "volume_id")}/actions/${encodePathSegment(actionId, "action_id")}`,
         operationId: "volumeActionsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -320,17 +296,17 @@ export function volumeActionsGet(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVolumeActionResponse),
+              checkResponse(response.data, checkVolumeActionResponse),
               "VolumeActionResponse",
             ) as VolumeActionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

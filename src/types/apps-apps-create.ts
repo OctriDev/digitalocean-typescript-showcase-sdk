@@ -3,9 +3,6 @@
 
 import type { AppSpec, AppSpecRequest } from "./apps-app-spec";
 
-/**
- * Typed representation of the `AppsCreateAppRequest` API schema.
- */
 export interface AppsCreateAppRequest {
   /**
    * The desired configuration of an application.
@@ -19,9 +16,6 @@ export interface AppsCreateAppRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsCreateAppRequestRequest` API schema.
- */
 export interface AppsCreateAppRequestRequest {
   /**
    * The desired configuration of an application.
@@ -35,12 +29,9 @@ export interface AppsCreateAppRequestRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsCreateDeploymentRequest` API schema.
- */
 export interface AppsCreateDeploymentRequest {
   /**
-   * Optional `boolean` value serialized in the `force_build` wire field.
+   * Indicates whether to force a build of app from source even if an existing cached build is suitable for re-use
    *
    * @example true
    */

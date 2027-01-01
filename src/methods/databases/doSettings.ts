@@ -42,29 +42,23 @@ export function databasesGetDoSettings(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/do_settings`,
         operationId: "databasesGetDoSettings",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDoSettingsResponse),
+              checkResponse(response.data, checkDoSettingsResponse),
               "DoSettingsResponse",
             ) as DoSettingsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -102,15 +96,7 @@ export function databasesUpdateDoSettings(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/do_settings`,
         operationId: "databasesUpdateDoSettings",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

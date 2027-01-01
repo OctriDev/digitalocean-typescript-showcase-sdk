@@ -6,13 +6,10 @@ import type {
   ApiCandidateModelSource,
 } from "./agent-platform-api-api-candidate";
 
-import type { ApiPresetSaveSection } from "./agent-platform-api-api-llm-span";
+import type { ApiPresetSaveSection } from "./agent-platform-api-api-meta";
 
 import type { ApiStarMetric } from "./agent-platform-api-api-star";
 
-/**
- * Typed representation of the `ApiCreateModelEvaluationRunInputPublic` API schema.
- */
 export interface ApiCreateModelEvaluationRunInputPublic {
   /**
    * Inference configuration for the candidate model during evaluation.
@@ -56,8 +53,6 @@ export interface ApiCreateModelEvaluationRunInputPublic {
    */
   epochs?: number;
   /**
-   * Optional `string` value serialized in the `eval_preset_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   evalPresetUuid?: string;
@@ -74,14 +69,10 @@ export interface ApiCreateModelEvaluationRunInputPublic {
    */
   metricUuids?: string[];
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "example name"
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `preset_name` wire field.
-   *
    * @example "example name"
    */
   presetName?: string;
@@ -112,16 +103,10 @@ export interface ApiCreateModelEvaluationRunInputPublic {
    * @example "example string"
    */
   source?: string;
-  /**
-   * Optional object value serialized in the `star_metric` wire field.
-   */
   starMetric?: ApiStarMetric;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiCreateModelEvaluationRunOutput` API schema.
- */
 export interface ApiCreateModelEvaluationRunOutput {
   /**
    * UUID of the created evaluation run.

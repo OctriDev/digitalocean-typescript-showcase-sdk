@@ -12,9 +12,6 @@ export type EvictionPolicyModel =
   | "volatile_ttl"
   | (string & {});
 
-/**
- * Typed representation of the `EvictionPolicyResponse` API schema.
- */
 export interface EvictionPolicyResponse {
   /**
    * A string specifying the desired eviction policy for a Caching or Valkey cluster.

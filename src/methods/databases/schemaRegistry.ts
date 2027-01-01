@@ -51,22 +51,16 @@ export function databasesListKafkaSchemas(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/schema-registry`,
         operationId: "databasesListKafkaSchemas",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "KafkaSchemas") as KafkaSchemas),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "KafkaSchemas") as KafkaSchemas),
+        response.data,
       ),
   );
 }
@@ -108,13 +102,7 @@ export function databasesCreateKafkaSchema(
         method: "POST",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/schema-registry`,
         operationId: "databasesCreateKafkaSchema",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -126,13 +114,14 @@ export function databasesCreateKafkaSchema(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkKafkaSchema), "KafkaSchema") as KafkaSchema,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkKafkaSchema), "KafkaSchema") as KafkaSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -163,23 +152,23 @@ export function databasesGetKafkaSchema(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/schema-registry/${encodePathSegment(subjectName, "subject_name")}`,
         operationId: "databasesGetKafkaSchema",
-        errors: { "401": "ApiError", "404": "ApiError", "429": "ApiError", "500": "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkKafkaSchemaVersion),
+              checkResponse(response.data, checkKafkaSchemaVersion),
               "KafkaSchemaVersion",
             ) as KafkaSchemaVersion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -210,7 +199,7 @@ export function databasesDeleteKafkaSchema(
         method: "DELETE",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/schema-registry/${encodePathSegment(subjectName, "subject_name")}`,
         operationId: "databasesDeleteKafkaSchema",
-        errors: { "401": "ApiError", "404": "ApiError", "429": "ApiError", "500": "ApiError" },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -251,23 +240,23 @@ export function databasesGetKafkaSchemaVersion(
           `/schema-registry/${encodePathSegment(subjectName, "subject_name")}` +
           `/versions/${encodePathSegment(version, "version")}`,
         operationId: "databasesGetKafkaSchemaVersion",
-        errors: { "401": "ApiError", "404": "ApiError", "429": "ApiError", "500": "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkKafkaSchemaVersion),
+              checkResponse(response.data, checkKafkaSchemaVersion),
               "KafkaSchemaVersion",
             ) as KafkaSchemaVersion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -299,29 +288,23 @@ export function databasesGetKafkaSchemaConfig(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/schema-registry/config`,
         operationId: "databasesGetKafkaSchemaConfig",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseSchemaRegistryConfig),
+              checkResponse(response.data, checkDatabaseSchemaRegistryConfig),
               "DatabaseSchemaRegistryConfig",
             ) as DatabaseSchemaRegistryConfig,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -368,13 +351,7 @@ export function databasesUpdateKafkaSchemaConfig(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/schema-registry/config`,
         operationId: "databasesUpdateKafkaSchemaConfig",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -384,17 +361,17 @@ export function databasesUpdateKafkaSchemaConfig(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseSchemaRegistryConfig),
+              checkResponse(response.data, checkDatabaseSchemaRegistryConfig),
               "DatabaseSchemaRegistryConfig",
             ) as DatabaseSchemaRegistryConfig,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -428,29 +405,23 @@ export function databasesGetKafkaSchemaSubjectConfig(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/schema-registry/config/${encodePathSegment(subjectName, "subject_name")}`,
         operationId: "databasesGetKafkaSchemaSubjectConfig",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseSchemaRegistrySubjectConfig),
+              checkResponse(response.data, checkDatabaseSchemaRegistrySubjectConfig),
               "DatabaseSchemaRegistrySubjectConfig",
             ) as DatabaseSchemaRegistrySubjectConfig,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -500,13 +471,7 @@ export function databasesUpdateKafkaSchemaSubjectConfig(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/schema-registry/config/${encodePathSegment(subjectName, "subject_name")}`,
         operationId: "databasesUpdateKafkaSchemaSubjectConfig",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -516,17 +481,17 @@ export function databasesUpdateKafkaSchemaSubjectConfig(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseSchemaRegistrySubjectConfig),
+              checkResponse(response.data, checkDatabaseSchemaRegistrySubjectConfig),
               "DatabaseSchemaRegistrySubjectConfig",
             ) as DatabaseSchemaRegistrySubjectConfig,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

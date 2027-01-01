@@ -14,14 +14,10 @@ import { checkAgentManifest } from "./harness-runtime-agent-manifest";
  */
 export interface AgentConfig {
   /**
-   * Required `uuid`-formatted value serialized in the `id` wire field.
-   *
    * @example "019fb39c-14d9-7080-933e-b9b90e25acda"
    */
   id: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "support-agent"
    */
   name: string;
@@ -58,14 +54,10 @@ export interface AgentConfig {
    */
   createdBy: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-08-01T12:00:00Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2026-08-01T12:00:00Z"
    */
   updatedAt: string;
@@ -92,25 +84,16 @@ export const checkAgentConfig: ResponseCheck = (value, path) => {
   checkItems(value, path, "credentials", checkAgentConfigCredentialSlot);
 };
 
-/**
- * Typed representation of the `AgentConfigCredentialSlot` API schema.
- */
 export interface AgentConfigCredentialSlot {
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "OPENAI_API_KEY"
    */
   name: string;
   /**
-   * Optional enumerated value serialized in the `source` wire field.
-   *
    * @example "tenantSecret"
    */
   source?: "tenantSecret" | "oauth" | (string & {});
   /**
-   * Optional `string` value serialized in the `provider` wire field.
-   *
    * @example "openai"
    */
   provider?: string;
@@ -122,9 +105,6 @@ export const checkAgentConfigCredentialSlot: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name"]);
 };
 
-/**
- * Typed representation of the `AgentConfigResponse` API schema.
- */
 export interface AgentConfigResponse {
   /**
    * Immutable team-scoped Environment Config: one sanitized manifest per config. There is no update; clone to a new config to change content.

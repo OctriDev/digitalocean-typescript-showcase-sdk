@@ -3,7 +3,7 @@
 
 import type { ApiAgentAPIKeyInfo } from "./agent-platform-api-api-agent-shared";
 
-import type { ApiScheduledIndexingInfo } from "./agent-platform-api-api-llm-span";
+import type { ApiScheduledIndexingInfo } from "./agent-platform-api-api-meta";
 
 import type { ApiModelAPIKeyInfo } from "./agent-platform-api-api-model-shared";
 
@@ -11,9 +11,6 @@ import type { ApiOpenAIAPIKeyInfo } from "./agent-platform-api-api-open";
 
 import type { ApiAgent, ApiAnthropicAPIKeyInfo } from "./agent-platform-api-api-shared";
 
-/**
- * Typed representation of the `ApiDeleteAgentAPIKeyOutput` API schema.
- */
 export interface ApiDeleteAgentAPIKeyOutput {
   /**
    * Agent API Key Info
@@ -44,9 +41,6 @@ export interface ApiDeleteAnthropicAPIKeyOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiDeleteCustomEvaluationMetricOutput` API schema.
- */
 export type ApiDeleteCustomEvaluationMetricOutput = Record<string, unknown>;
 
 /**
@@ -111,9 +105,6 @@ export interface ApiDeleteKnowledgeBaseOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiDeleteModelAPIKeyOutput` API schema.
- */
 export interface ApiDeleteModelAPIKeyOutput {
   /**
    * Model API Key Info
@@ -122,14 +113,8 @@ export interface ApiDeleteModelAPIKeyOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiDeleteModelEvaluationPresetOutput` API schema.
- */
 export type ApiDeleteModelEvaluationPresetOutput = Record<string, unknown>;
 
-/**
- * Typed representation of the `ApiDeleteModelEvaluationRunOutputPublic` API schema.
- */
 export interface ApiDeleteModelEvaluationRunOutputPublic {
   /**
    * Error message if deletion failed
@@ -189,9 +174,6 @@ export interface ApiDeleteScenarioSetOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiDeleteScheduledIndexingOutput` API schema.
- */
 export interface ApiDeleteScheduledIndexingOutput {
   /**
    * Metadata for scheduled indexing entries
@@ -213,9 +195,6 @@ export interface ApiDeleteSimulationRunOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiDeleteWorkspaceOutput` API schema.
- */
 export interface ApiDeleteWorkspaceOutput {
   /**
    * Workspace

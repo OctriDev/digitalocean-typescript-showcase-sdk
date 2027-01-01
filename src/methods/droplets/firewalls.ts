@@ -43,11 +43,11 @@ export function dropletsListFirewalls(
     async () => {
       validateRange("droplet_id", dropletId, { min: 1 });
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -55,13 +55,7 @@ export function dropletsListFirewalls(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/firewalls`,
         operationId: "dropletsListFirewalls",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -71,14 +65,17 @@ export function dropletsListFirewalls(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAllFirewalls), "AllFirewalls") as AllFirewalls,
+            fromWire(
+              checkResponse(response.data, checkAllFirewalls),
+              "AllFirewalls",
+            ) as AllFirewalls,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

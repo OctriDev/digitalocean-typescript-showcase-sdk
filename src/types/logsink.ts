@@ -3,7 +3,7 @@
 
 import type { OpensearchLogsink } from "./databases-opensearch";
 
-import type { RsyslogLogsink } from "./databases-postgres-advanced-config";
+import type { RsyslogLogsink } from "./databases-redis-advanced-config";
 
 import type { DatadogLogsink, ElasticsearchLogsink } from "./databases-shared";
 
@@ -16,8 +16,6 @@ export type LogsinkCreate = LogsinkBase & {
 
 export type LogsinkVerbose = LogsinkBaseVerbose & {
   /**
-   * Required API value serialized in the `config` wire field.
-   *
    * @example {"config":{"server":"192.168.0.1","port":514,"tls":false,"format":"rfc5424"}}
    */
   config?: RsyslogLogsink | ElasticsearchLogsink | OpensearchLogsink | DatadogLogsink;

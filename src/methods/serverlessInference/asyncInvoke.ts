@@ -44,7 +44,7 @@ export function inferenceCreateAsyncInvoke(
         method: "POST",
         path: `/v1/async-invoke`,
         operationId: "inferenceCreateAsyncInvoke",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -55,17 +55,17 @@ export function inferenceCreateAsyncInvoke(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAsyncInvokeResponse),
+              checkResponse(response.data, checkAsyncInvokeResponse),
               "AsyncInvokeResponse",
             ) as AsyncInvokeResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

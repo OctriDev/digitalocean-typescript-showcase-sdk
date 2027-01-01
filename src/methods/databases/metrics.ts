@@ -22,21 +22,18 @@ export function databasesGetClusterMetricsCredentials(
         method: "GET",
         path: `/v2/databases/metrics/credentials`,
         operationId: "databasesGetClusterMetricsCredentials",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "DatabaseMetricsAuth") as DatabaseMetricsAuth),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "DatabaseMetricsAuth") as DatabaseMetricsAuth,
+        ),
+        response.data,
       ),
   );
 }
@@ -63,7 +60,7 @@ export function databasesUpdateClusterMetricsCredentials(
         method: "PUT",
         path: `/v2/databases/metrics/credentials`,
         operationId: "databasesUpdateClusterMetricsCredentials",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: toWire(body, "DatabaseMetricsCredentials"),

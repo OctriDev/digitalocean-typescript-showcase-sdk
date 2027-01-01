@@ -19,14 +19,10 @@ export interface ApiSimulationTrajectory {
    */
   agentId?: string;
   /**
-   * Optional `string` value serialized in the `completed_at` wire field.
-   *
    * @example "example string"
    */
   completedAt?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `duration_sec` wire field.
-   *
    * @example "12345"
    */
   durationSec?: string;
@@ -36,20 +32,14 @@ export interface ApiSimulationTrajectory {
    */
   evaluationMetrics?: ApiEvaluationMetricResult[];
   /**
-   * Optional `string` value serialized in the `failure_reason` wire field.
-   *
    * @example "example string"
    */
   failureReason?: string;
   /**
-   * Optional `int64`-formatted value serialized in the `episode_index` wire field.
-   *
    * @example 123
    */
   episodeIndex?: number;
   /**
-   * Optional `string` value serialized in the `episode_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   episodeUuid?: string;
@@ -65,31 +55,20 @@ export interface ApiSimulationTrajectory {
    * @example 123
    */
   maxTurns?: number;
-  /**
-   * Optional array value serialized in the `messages` wire field.
-   */
   messages?: ApiSimulationTrajectoryMessage[];
   /**
-   * Optional `string` value serialized in the `run_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   runUuid?: string;
   /**
-   * Optional `string` value serialized in the `scenario_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   scenarioUuid?: string;
   /**
-   * Optional `string` value serialized in the `session_id` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   sessionId?: string;
   /**
-   * Optional `string` value serialized in the `started_at` wire field.
-   *
    * @example "example string"
    */
   startedAt?: string;
@@ -110,8 +89,6 @@ export interface ApiSimulationTrajectory {
    */
   tokenUsage?: ApiSimulationTokenUsage;
   /**
-   * Optional `int64`-formatted value serialized in the `turn_count` wire field.
-   *
    * @example 123
    */
   turnCount?: number;
@@ -133,20 +110,14 @@ export interface ApiSimulationTrajectory {
  */
 export interface ApiSimulationTrajectoryJudgeCriterion {
   /**
-   * Optional `string` value serialized in the `criterion` wire field.
-   *
    * @example "example string"
    */
   criterion?: string;
   /**
-   * Optional `boolean` value serialized in the `passed` wire field.
-   *
    * @example true
    */
   passed?: boolean;
   /**
-   * Optional `string` value serialized in the `reasoning` wire field.
-   *
    * @example "example string"
    */
   reasoning?: string;
@@ -157,13 +128,8 @@ export interface ApiSimulationTrajectoryJudgeCriterion {
  * Judge output embedded in the trajectory JSON.
  */
 export interface ApiSimulationTrajectoryJudgeResult {
-  /**
-   * Optional array value serialized in the `criteria_pass_fail` wire field.
-   */
   criteriaPassFail?: ApiSimulationTrajectoryJudgeCriterion[];
   /**
-   * Optional `string` value serialized in the `reasoning` wire field.
-   *
    * @example "example string"
    */
   reasoning?: string;
@@ -230,14 +196,10 @@ export interface ApiSimulationTrajectoryMessage {
  */
 export interface ApiSimulationTrajectoryMessageTokens {
   /**
-   * Optional `int64`-formatted value serialized in the `input` wire field.
-   *
    * @example 123
    */
   input?: number;
   /**
-   * Optional `int64`-formatted value serialized in the `output` wire field.
-   *
    * @example 123
    */
   output?: number;
@@ -257,34 +219,20 @@ export type ApiSimulationTrajectoryStatus =
  */
 export interface ApiSimulationTrajectoryToolCall {
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "example string"
    */
   description?: string;
-  /**
-   * Optional object value serialized in the `input_parameters` wire field.
-   */
   inputParameters?: { [key: string]: unknown };
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "example name"
    */
   name?: string;
   /**
-   * Optional `boolean` value serialized in the `ok` wire field.
-   *
    * @example true
    */
   ok?: boolean;
-  /**
-   * Optional object value serialized in the `output` wire field.
-   */
   output?: { [key: string]: unknown };
   /**
-   * Optional `string` value serialized in the `tool_call_id` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   toolCallId?: string;

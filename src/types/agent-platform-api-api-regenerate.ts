@@ -5,9 +5,6 @@ import type { ApiAgentAPIKeyInfo } from "./agent-platform-api-api-agent-shared";
 
 import type { ApiModelAPIKeyInfo } from "./agent-platform-api-api-model-shared";
 
-/**
- * Typed representation of the `ApiRegenerateAgentAPIKeyOutput` API schema.
- */
 export interface ApiRegenerateAgentAPIKeyOutput {
   /**
    * Agent API Key Info
@@ -16,9 +13,6 @@ export interface ApiRegenerateAgentAPIKeyOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiRegenerateModelAPIKeyOutput` API schema.
- */
 export interface ApiRegenerateModelAPIKeyOutput {
   /**
    * Model API Key Info

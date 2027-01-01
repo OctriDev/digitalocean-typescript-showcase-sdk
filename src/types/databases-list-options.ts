@@ -6,17 +6,8 @@ import type {
   DatabaseVersionAvailabilities,
 } from "./databases-database-databases-list-options";
 
-/**
- * Typed representation of the `Options` API schema.
- */
 export interface Options {
-  /**
-   * Optional object value serialized in the `options` wire field.
-   */
   options?: {
-    /**
-     * Optional object value serialized in the `kafka` wire field.
-     */
     kafka?: {
       /**
        * An array of strings containing the names of available regions
@@ -38,9 +29,6 @@ export interface Options {
       layouts?: DatabaseLayoutOption[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `mongodb` wire field.
-     */
     mongodb?: {
       /**
        * An array of strings containing the names of available regions
@@ -62,9 +50,6 @@ export interface Options {
       layouts?: DatabaseLayoutOption[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `pg` wire field.
-     */
     pg?: {
       /**
        * An array of strings containing the names of available regions
@@ -86,9 +71,6 @@ export interface Options {
       layouts?: DatabaseLayoutOption[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `mysql` wire field.
-     */
     mysql?: {
       /**
        * An array of strings containing the names of available regions
@@ -110,9 +92,6 @@ export interface Options {
       layouts?: DatabaseLayoutOption[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `redis` wire field.
-     */
     redis?: {
       /**
        * An array of strings containing the names of available regions
@@ -134,9 +113,6 @@ export interface Options {
       layouts?: DatabaseLayoutOption[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `valkey` wire field.
-     */
     valkey?: {
       /**
        * An array of strings containing the names of available regions
@@ -158,9 +134,6 @@ export interface Options {
       layouts?: DatabaseLayoutOption[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `opensearch` wire field.
-     */
     opensearch?: {
       /**
        * An array of strings containing the names of available regions
@@ -182,9 +155,6 @@ export interface Options {
       layouts?: DatabaseLayoutOption[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `advanced_pg` wire field.
-     */
     advancedPg?: {
       /**
        * An array of strings containing the names of available regions
@@ -206,9 +176,6 @@ export interface Options {
       layouts?: DatabaseLayoutOption[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `advanced_mysql` wire field.
-     */
     advancedMysql?: {
       /**
        * An array of strings containing the names of available regions
@@ -232,9 +199,6 @@ export interface Options {
     };
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `version_availability` wire field.
-   */
   versionAvailability?: {
     /**
      * An array of objects, each indicating the version end-of-life, end-of-availability for various database engines

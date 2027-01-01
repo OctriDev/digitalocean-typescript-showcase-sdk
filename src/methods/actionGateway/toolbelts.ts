@@ -62,19 +62,19 @@ export function toolbeltsCreate(
     async () => {
       validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$");
 
-      if (version != null) {
+      if (version !== undefined) {
         validatePattern("version", version, "^[0-9]+$");
       }
 
-      if (displayName != null) {
+      if (displayName !== undefined) {
         validateLength("display_name", displayName, { max: 128 });
       }
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 255 });
       }
 
-      if (tools != null) {
+      if (tools !== undefined) {
         validateItems("tools", tools, { max: 500 });
       }
 
@@ -82,14 +82,7 @@ export function toolbeltsCreate(
         method: "POST",
         path: `/v2/action-gateway/toolbelts`,
         operationId: "toolbeltsCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -103,10 +96,10 @@ export function toolbeltsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ToolbeltResponse") as ToolbeltResponse),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ToolbeltResponse") as ToolbeltResponse),
+        response.data,
       ),
   );
 }
@@ -134,11 +127,11 @@ export function toolbeltsList(
 ): SdkPromise<SdkResource<ToolbeltsResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -146,13 +139,7 @@ export function toolbeltsList(
         method: "GET",
         path: `/v2/action-gateway/toolbelts`,
         operationId: "toolbeltsList",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -163,10 +150,13 @@ export function toolbeltsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ToolbeltsResponse") as ToolbeltsResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ToolbeltsResponse") as ToolbeltsResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -187,7 +177,7 @@ function _toolbeltsListSearch(
 ): SdkPromise<SdkResource<SearchToolbeltsResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 100 });
       }
 
@@ -195,13 +185,7 @@ function _toolbeltsListSearch(
         method: "GET",
         path: `/v2/action-gateway/toolbelts/search`,
         operationId: "toolbeltsListSearch",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -213,13 +197,13 @@ function _toolbeltsListSearch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SearchToolbeltsResponse") as SearchToolbeltsResponse,
+          response,
+          () => fromWire(response.data, "SearchToolbeltsResponse") as SearchToolbeltsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -252,8 +236,8 @@ export async function* toolbeltsListSearch(
     const _items = _page.toolbelts ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -272,10 +256,10 @@ export async function* toolbeltsListSearchPages(
     );
     const _items = _page.toolbelts ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -299,11 +283,11 @@ function _toolbeltsGet(
     async () => {
       validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$");
 
-      if (version != null) {
+      if (version !== undefined) {
         validatePattern("version", version, "^[0-9]+$");
       }
 
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 100 });
       }
 
@@ -311,14 +295,7 @@ function _toolbeltsGet(
         method: "GET",
         path: `/v2/action-gateway/toolbelts/${encodePathSegment(name, "name")}`,
         operationId: "toolbeltsGet",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -330,10 +307,13 @@ function _toolbeltsGet(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "GetToolbeltResponse") as GetToolbeltResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "GetToolbeltResponse") as GetToolbeltResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -366,8 +346,8 @@ export async function* toolbeltsGet(
     const _items = _page.toolDetails ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -382,10 +362,10 @@ export async function* toolbeltsGetPages(
     const _page = await _toolbeltsGet(config, { ...params, pageToken: _cursor }, requestOptions);
     const _items = _page.toolDetails ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -417,25 +397,19 @@ export function toolbeltsDelete(
         method: "DELETE",
         path: `/v2/action-gateway/toolbelts/${encodePathSegment(name, "name")}`,
         operationId: "toolbeltsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ToolbeltUpdateResponse") as ToolbeltUpdateResponse,
+          response,
+          () => fromWire(response.data, "ToolbeltUpdateResponse") as ToolbeltUpdateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -472,15 +446,15 @@ export function toolbeltsListProviders(
     async () => {
       validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$");
 
-      if (version != null) {
+      if (version !== undefined) {
         validatePattern("version", version, "^[0-9]+$");
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -488,14 +462,7 @@ export function toolbeltsListProviders(
         method: "GET",
         path: `/v2/action-gateway/toolbelts/${encodePathSegment(name, "name")}/providers`,
         operationId: "toolbeltsListProviders",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -507,14 +474,17 @@ export function toolbeltsListProviders(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ListToolbeltProvidersResponse") as ListToolbeltProvidersResponse,
+            fromWire(
+              response.data,
+              "ListToolbeltProvidersResponse",
+            ) as ListToolbeltProvidersResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -553,15 +523,15 @@ export function toolbeltsListProviderTools(
     async () => {
       validatePattern("name", name, "^[a-z][a-z0-9_-]{0,63}$");
 
-      if (version != null) {
+      if (version !== undefined) {
         validatePattern("version", version, "^[0-9]+$");
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -569,14 +539,7 @@ export function toolbeltsListProviderTools(
         method: "GET",
         path: `/v2/action-gateway/toolbelts/${encodePathSegment(name, "name")}/providers/${encodePathSegment(provider, "provider")}/tools`,
         operationId: "toolbeltsListProviderTools",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -588,17 +551,17 @@ export function toolbeltsListProviderTools(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ListToolbeltProviderToolsResponse",
             ) as ListToolbeltProviderToolsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -637,14 +600,7 @@ export function toolbeltsAddTools(
         method: "POST",
         path: `/v2/action-gateway/toolbelts/${encodePathSegment(name, "name")}/tools/add`,
         operationId: "toolbeltsAddTools",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -654,13 +610,13 @@ export function toolbeltsAddTools(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ToolbeltUpdateResponse") as ToolbeltUpdateResponse,
+          response,
+          () => fromWire(response.data, "ToolbeltUpdateResponse") as ToolbeltUpdateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -698,14 +654,7 @@ export function toolbeltsDeleteTools(
         method: "POST",
         path: `/v2/action-gateway/toolbelts/${encodePathSegment(name, "name")}/tools/remove`,
         operationId: "toolbeltsDeleteTools",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -715,13 +664,13 @@ export function toolbeltsDeleteTools(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ToolbeltUpdateResponse") as ToolbeltUpdateResponse,
+          response,
+          () => fromWire(response.data, "ToolbeltUpdateResponse") as ToolbeltUpdateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

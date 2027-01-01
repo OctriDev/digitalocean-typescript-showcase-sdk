@@ -9,9 +9,6 @@ import { type ResponseCheck, requireFields } from "../response-checks";
 
 import { checkSnapshotsBase } from "./shared-snapshots";
 
-/**
- * Typed representation of the `DropletBackupPolicyRecord` API schema.
- */
 export interface DropletBackupPolicyRecord {
   /**
    * The unique identifier for the Droplet.

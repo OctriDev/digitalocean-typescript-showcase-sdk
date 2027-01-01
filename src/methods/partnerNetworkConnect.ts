@@ -48,11 +48,11 @@ export function partnerAttachmentsList(
 ): SdkPromise<SdkResource<AllPartnerAttachments>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -60,13 +60,7 @@ export function partnerAttachmentsList(
         method: "GET",
         path: `/v2/partner_network_connect/attachments`,
         operationId: "partnerAttachmentsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -76,17 +70,17 @@ export function partnerAttachmentsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllPartnerAttachments),
+              checkResponse(response.data, checkAllPartnerAttachments),
               "AllPartnerAttachments",
             ) as AllPartnerAttachments,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -108,8 +102,6 @@ export type PartnerAttachmentsCreateParams = PartnerAttachmentWritable;
  *   contain alphanumeric characters, dashes, and periods.
  * @param connectionBandwidthInMbps - Bandwidth (in Mbps) of the connection.
  * @param region - The region to create the partner attachment.
- * @param naasProvider - Required `string` value serialized in the
- *   `naas_provider` wire field.
  * @param vpcIds - An array of VPCs IDs.
  * @param parentUuid - Optional associated partner attachment UUID
  * @param bgp - Optional BGP configurations
@@ -140,14 +132,7 @@ export function partnerAttachmentsCreate(
         method: "POST",
         path: `/v2/partner_network_connect/attachments`,
         operationId: "partnerAttachmentsCreate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -164,13 +149,13 @@ export function partnerAttachmentsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SinglePartnerAttachment") as SinglePartnerAttachment,
+          response,
+          () => fromWire(response.data, "SinglePartnerAttachment") as SinglePartnerAttachment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -197,24 +182,18 @@ export function partnerAttachmentsGet(
         method: "GET",
         path: `/v2/partner_network_connect/attachments/${encodePathSegment(paId, "pa_id")}`,
         operationId: "partnerAttachmentsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SinglePartnerAttachment") as SinglePartnerAttachment,
+          response,
+          () => fromWire(response.data, "SinglePartnerAttachment") as SinglePartnerAttachment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -246,25 +225,19 @@ export function partnerAttachmentsPatch(
         method: "PATCH",
         path: `/v2/partner_network_connect/attachments/${encodePathSegment(paId, "pa_id")}`,
         operationId: "partnerAttachmentsPatch",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "PartnerAttachmentUpdatable"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SinglePartnerAttachment") as SinglePartnerAttachment,
+          response,
+          () => fromWire(response.data, "SinglePartnerAttachment") as SinglePartnerAttachment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -291,28 +264,22 @@ export function partnerAttachmentsDelete(
         method: "DELETE",
         path: `/v2/partner_network_connect/attachments/${encodePathSegment(paId, "pa_id")}`,
         operationId: "partnerAttachmentsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "SinglePartnerAttachmentDeleting",
             ) as SinglePartnerAttachmentDeleting,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -339,28 +306,22 @@ export function partnerAttachmentsGetBgpAuthKey(
         method: "GET",
         path: `/v2/partner_network_connect/attachments/${encodePathSegment(paId, "pa_id")}/bgp_auth_key`,
         operationId: "partnerAttachmentsGetBgpAuthKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "SinglePartnerAttachmentBgpAuthKey",
             ) as SinglePartnerAttachmentBgpAuthKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -387,11 +348,11 @@ export function partnerAttachmentsListRemoteRoutes(
 ): SdkPromise<SdkResource<AllPartnerAttachmentRemoteRoutes>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -399,13 +360,7 @@ export function partnerAttachmentsListRemoteRoutes(
         method: "GET",
         path: `/v2/partner_network_connect/attachments/${encodePathSegment(paId, "pa_id")}/remote_routes`,
         operationId: "partnerAttachmentsListRemoteRoutes",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -415,17 +370,17 @@ export function partnerAttachmentsListRemoteRoutes(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllPartnerAttachmentRemoteRoutes),
+              checkResponse(response.data, checkAllPartnerAttachmentRemoteRoutes),
               "AllPartnerAttachmentRemoteRoutes",
             ) as AllPartnerAttachmentRemoteRoutes,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -452,28 +407,22 @@ export function partnerAttachmentsGetServiceKey(
         method: "GET",
         path: `/v2/partner_network_connect/attachments/${encodePathSegment(paId, "pa_id")}/service_key`,
         operationId: "partnerAttachmentsGetServiceKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "SinglePartnerAttachmentServiceKey",
             ) as SinglePartnerAttachmentServiceKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -503,18 +452,12 @@ export function partnerAttachmentsCreateServiceKey(
         method: "POST",
         path: `/v2/partner_network_connect/attachments/${encodePathSegment(paId, "pa_id")}/service_key`,
         operationId: "partnerAttachmentsCreateServiceKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

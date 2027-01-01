@@ -15,6 +15,7 @@ import {
   ApiGetCustomModelOutputPublic,
   ApiGetEvaluationDatasetDownloadURLOutput,
   ApiGetEvaluationRunOutput,
+  ApiGetEvaluationRunPromptResultsOutput,
   ApiGetEvaluationRunResultsOutput,
 } from "../../types/agent-platform-api-api-get";
 import {
@@ -85,13 +86,7 @@ export function genaiListCustomModels(
         method: "GET",
         path: `/v2/gen-ai/custom_models`,
         operationId: "genaiListCustomModels",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -101,17 +96,17 @@ export function genaiListCustomModels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListCustomModelsOutputPublic",
             ) as ApiListCustomModelsOutputPublic,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -155,13 +150,7 @@ export function genaiImportCustomModel(
         method: "POST",
         path: `/v2/gen-ai/custom_models/import`,
         operationId: "genaiImportCustomModel",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -177,17 +166,17 @@ export function genaiImportCustomModel(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiImportCustomModelOutputPublic",
             ) as ApiImportCustomModelOutputPublic,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -214,25 +203,22 @@ export function genaiGetCustomModel(
         method: "GET",
         path: `/v2/gen-ai/custom_models/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiGetCustomModel",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ApiGetCustomModelOutputPublic") as ApiGetCustomModelOutputPublic,
+            fromWire(
+              response.data,
+              "ApiGetCustomModelOutputPublic",
+            ) as ApiGetCustomModelOutputPublic,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -259,18 +245,12 @@ export function genaiDeleteCustomModel(
         method: "DELETE",
         path: `/v2/gen-ai/custom_models/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiDeleteCustomModel",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -289,17 +269,10 @@ export type GenaiUpdateCustomModelMetadataParams = ApiUpdateCustomModelMetadataI
  * To update custom model metadata, send a PATCH request to `/v2/gen-ai/custom_models/{uuid}/metadata`.
  *
  * @param uuid - UUID of the custom model to update
- * @param description - Optional `string` value serialized in the `description`
- *   wire field.
  * @param inputModalities - Optional new input modalities for the model (replaces
  *   existing list when non-empty). Spaces-imported models only.
- * @param license - Optional `string` value serialized in the `license` wire
- *   field.
- * @param name - Optional `string` value serialized in the `name` wire field.
  * @param outputModalities - Optional new output modalities for the model
  *   (replaces existing list when non-empty). Spaces-imported models only.
- * @param parameters - Optional `uint64`-formatted value serialized in the
- *   `parameters` wire field.
  * @param tags - User-defined tags for organizing models
  * @param uuid_2 - UUID of the custom model to update
  */
@@ -325,13 +298,7 @@ export function genaiUpdateCustomModelMetadata(
         method: "PATCH",
         path: `/v2/gen-ai/custom_models/${encodePathSegment(uuid, "uuid")}/metadata`,
         operationId: "genaiUpdateCustomModelMetadata",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -347,17 +314,17 @@ export function genaiUpdateCustomModelMetadata(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiUpdateCustomModelMetadataOutputPublic",
             ) as ApiUpdateCustomModelMetadataOutputPublic,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -390,13 +357,7 @@ export function genaiListEvaluationDatasets(
         method: "GET",
         path: `/v2/gen-ai/evaluation_datasets`,
         operationId: "genaiListEvaluationDatasets",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -406,17 +367,17 @@ export function genaiListEvaluationDatasets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListEvaluationDatasetsOutput",
             ) as ApiListEvaluationDatasetsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -435,8 +396,6 @@ export type GenaiCreateEvaluationDatasetParams = ApiCreateEvaluationDatasetInput
  * @param datasetParadigm - EvaluationDatasetParadigm is the row/content shape of
  *   a dataset, orthogonal to the surface in EvaluationDatasetType (e.g. a model
  *   dataset can be single- or multi-turn).
- * @param datasetType - Optional enumerated value serialized in the
- *   `dataset_type` wire field.
  * @param fileUploadDataset - File to upload as data source for knowledge base.
  * @param name - The name of the agent evaluation dataset.
  */
@@ -457,13 +416,7 @@ export function genaiCreateEvaluationDataset(
         method: "POST",
         path: `/v2/gen-ai/evaluation_datasets`,
         operationId: "genaiCreateEvaluationDataset",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -475,17 +428,17 @@ export function genaiCreateEvaluationDataset(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateEvaluationDatasetOutput",
             ) as ApiCreateEvaluationDatasetOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -511,13 +464,7 @@ export function genaiCreateEvaluationDatasetFileUploadPresignedUrls(
         method: "POST",
         path: `/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls`,
         operationId: "genaiCreateEvaluationDatasetFileUploadPresignedUrls",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -526,17 +473,17 @@ export function genaiCreateEvaluationDatasetFileUploadPresignedUrls(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateDataSourceFileUploadPresignedUrlsOutput",
             ) as ApiCreateDataSourceFileUploadPresignedUrlsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -563,18 +510,12 @@ export function genaiDeleteEvaluationDataset(
         method: "DELETE",
         path: `/v2/gen-ai/evaluation_datasets/${encodePathSegment(datasetUuid, "dataset_uuid")}`,
         operationId: "genaiDeleteEvaluationDataset",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -600,28 +541,22 @@ export function genaiGetEvaluationDatasetDownloadUrl(
         method: "GET",
         path: `/v2/gen-ai/evaluation_datasets/${encodePathSegment(datasetUuid, "dataset_uuid")}/download_url`,
         operationId: "genaiGetEvaluationDatasetDownloadUrl",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiGetEvaluationDatasetDownloadURLOutput",
             ) as ApiGetEvaluationDatasetDownloadURLOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -641,28 +576,22 @@ export function genaiListEvaluationMetrics(
         method: "GET",
         path: `/v2/gen-ai/evaluation_metrics`,
         operationId: "genaiListEvaluationMetrics",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListEvaluationMetricsOutput",
             ) as ApiListEvaluationMetricsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -682,10 +611,6 @@ export type GenaiCreateCustomEvaluationMetricParams = ApiCreateCustomEvaluationM
  * @param config_ - Configuration for a custom model-evaluation metric scored by
  *   an LLM judge. Prompt and model response are always included in the judge
  *   context.
- * @param description - Optional `string` value serialized in the `description`
- *   wire field.
- * @param metricName - Optional `string` value serialized in the `metric_name`
- *   wire field.
  */
 export function genaiCreateCustomEvaluationMetric(
   config: ClientConfig,
@@ -703,13 +628,7 @@ export function genaiCreateCustomEvaluationMetric(
         method: "POST",
         path: `/v2/gen-ai/custom_evaluation_metrics`,
         operationId: "genaiCreateCustomEvaluationMetric",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -720,17 +639,17 @@ export function genaiCreateCustomEvaluationMetric(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateCustomEvaluationMetricOutput",
             ) as ApiCreateCustomEvaluationMetricOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -752,12 +671,6 @@ export type GenaiUpdateCustomEvaluationMetricParams = ApiUpdateCustomEvaluationM
  * @param config_ - Configuration for a custom model-evaluation metric scored by
  *   an LLM judge. Prompt and model response are always included in the judge
  *   context.
- * @param description - Optional `string` value serialized in the `description`
- *   wire field.
- * @param metricName - Optional `string` value serialized in the `metric_name`
- *   wire field.
- * @param metricUuid_2 - Optional `string` value serialized in the `metric_uuid`
- *   wire field.
  */
 export function genaiUpdateCustomEvaluationMetric(
   config: ClientConfig,
@@ -777,13 +690,7 @@ export function genaiUpdateCustomEvaluationMetric(
         method: "PUT",
         path: `/v2/gen-ai/custom_evaluation_metrics/${encodePathSegment(metricUuid, "metric_uuid")}`,
         operationId: "genaiUpdateCustomEvaluationMetric",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -795,17 +702,17 @@ export function genaiUpdateCustomEvaluationMetric(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiUpdateCustomEvaluationMetricOutput",
             ) as ApiUpdateCustomEvaluationMetricOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -832,18 +739,12 @@ export function genaiDeleteCustomEvaluationMetric(
         method: "DELETE",
         path: `/v2/gen-ai/custom_evaluation_metrics/${encodePathSegment(metricUuid, "metric_uuid")}`,
         operationId: "genaiDeleteCustomEvaluationMetric",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -877,13 +778,7 @@ export function genaiRunEvaluationTestCase(
         method: "POST",
         path: `/v2/gen-ai/evaluation_runs`,
         operationId: "genaiRunEvaluationTestCase",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -895,17 +790,17 @@ export function genaiRunEvaluationTestCase(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiRunEvaluationTestCaseOutput",
             ) as ApiRunEvaluationTestCaseOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -932,24 +827,18 @@ export function genaiGetEvaluationRun(
         method: "GET",
         path: `/v2/gen-ai/evaluation_runs/${encodePathSegment(evaluationRunUuid, "evaluation_run_uuid")}`,
         operationId: "genaiGetEvaluationRun",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiGetEvaluationRunOutput") as ApiGetEvaluationRunOutput,
+          response,
+          () => fromWire(response.data, "ApiGetEvaluationRunOutput") as ApiGetEvaluationRunOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -980,13 +869,7 @@ export function genaiGetEvaluationRunResults(
         method: "GET",
         path: `/v2/gen-ai/evaluation_runs/${encodePathSegment(evaluationRunUuid, "evaluation_run_uuid")}/results`,
         operationId: "genaiGetEvaluationRunResults",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -995,17 +878,61 @@ export function genaiGetEvaluationRunResults(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiGetEvaluationRunResultsOutput",
             ) as ApiGetEvaluationRunResultsOutput,
         ),
-        _resp.data,
+        response.data,
+      ),
+  );
+}
+
+export type GenaiGetEvaluationRunPromptResultsError = ApiError;
+
+export interface GenaiGetEvaluationRunPromptResultsParams {
+  evaluationRunUuid: string;
+  promptId: number;
+}
+
+/**
+ * To retrieve results of an evaluation run, send a GET request to `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results/{prompt_id}`.
+ *
+ * @param evaluationRunUuid - Evaluation run UUID.
+ * @param promptId - Prompt ID to get results for.
+ */
+export function genaiGetEvaluationRunPromptResults(
+  config: ClientConfig,
+  { evaluationRunUuid, promptId }: GenaiGetEvaluationRunPromptResultsParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<ApiGetEvaluationRunPromptResultsOutput>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<ApiGetEvaluationRunPromptResultsOutput>({
+        method: "GET",
+        path: `/v2/gen-ai/evaluation_runs/${encodePathSegment(evaluationRunUuid, "evaluation_run_uuid")}/results/${encodePathSegment(promptId, "prompt_id")}`,
+        operationId: "genaiGetEvaluationRunPromptResults",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () =>
+            fromWire(
+              response.data,
+              "ApiGetEvaluationRunPromptResultsOutput",
+            ) as ApiGetEvaluationRunPromptResultsOutput,
+        ),
+        response.data,
       ),
   );
 }

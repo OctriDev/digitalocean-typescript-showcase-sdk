@@ -3,9 +3,6 @@
 
 import type { AppsInstanceSize } from "./apps-apps";
 
-/**
- * Typed representation of the `AppsGetExecResponse` API schema.
- */
 export interface AppsGetExecResponse {
   /**
    * A websocket URL that allows sending/receiving console input and receiving console output.
@@ -16,23 +13,14 @@ export interface AppsGetExecResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsGetInstanceSizeResponse` API schema.
- */
 export interface AppsGetInstanceSizeResponse {
-  /**
-   * Optional object value serialized in the `instance_size` wire field.
-   */
   instanceSize?: AppsInstanceSize;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsGetLogsResponse` API schema.
- */
 export interface AppsGetLogsResponse {
   /**
-   * Optional array value serialized in the `historic_urls` wire field.
+   * A list of URLs to archived log files
    */
   historicUrls?: string[];
   /**

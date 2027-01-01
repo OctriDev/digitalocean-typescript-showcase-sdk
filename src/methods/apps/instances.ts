@@ -37,21 +37,15 @@ export function appsGetInstances(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/instances`,
         operationId: "appsGetInstances",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AppInstances") as AppInstances),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "AppInstances") as AppInstances),
+        response.data,
       ),
   );
 }

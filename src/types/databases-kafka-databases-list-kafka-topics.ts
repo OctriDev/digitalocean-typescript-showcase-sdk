@@ -11,9 +11,6 @@ export type KafkaTopic = KafkaTopicBase & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `KafkaTopicBase` API schema.
- */
 export interface KafkaTopicBase {
   /**
    * The name of the Kafka topic.
@@ -36,13 +33,7 @@ export interface KafkaTopicBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KafkaTopics` API schema.
- */
 export interface KafkaTopics {
-  /**
-   * Optional array value serialized in the `topics` wire field.
-   */
   topics?: KafkaTopic[];
   [key: string]: any;
 }

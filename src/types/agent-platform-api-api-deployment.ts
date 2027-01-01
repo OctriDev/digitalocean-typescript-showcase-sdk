@@ -18,8 +18,6 @@ export interface ApiDeployment {
    */
   name?: string;
   /**
-   * Optional enumerated value serialized in the `status` wire field.
-   *
    * @example "STATUS_UNKNOWN"
    */
   status?: ApiDeploymentStatus;

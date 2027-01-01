@@ -45,29 +45,23 @@ export function databasesGetEvictionPolicy(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/eviction_policy`,
         operationId: "databasesGetEvictionPolicy",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkEvictionPolicyResponse),
+              checkResponse(response.data, checkEvictionPolicyResponse),
               "EvictionPolicyResponse",
             ) as EvictionPolicyResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -106,13 +100,7 @@ export function databasesUpdateEvictionPolicy(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/eviction_policy`,
         operationId: "databasesUpdateEvictionPolicy",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkField, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `AccessKey` API schema.
- */
 export interface AccessKey {
   /**
    * The access key's unique identifier with prefix 'dof_v1_'.
@@ -40,20 +37,11 @@ export interface AccessKey {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AccessKeyCreate` API schema.
- */
 export interface AccessKeyCreate {
-  /**
-   * Optional API value serialized in the `access_key` wire field.
-   */
   accessKey?: AccessKeyCreateResponse;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AccessKeyCreateRequest` API schema.
- */
 export interface AccessKeyCreateRequest {
   /**
    * The access key's name.
@@ -82,13 +70,7 @@ export type AccessKeyCreateResponse = {
   [key: string]: any;
 } & AccessKey;
 
-/**
- * Typed representation of the `AccessKeyList` API schema.
- */
 export interface AccessKeyList {
-  /**
-   * Optional array value serialized in the `access_keys` wire field.
-   */
   accessKeys?: AccessKey[];
   /**
    * Total number of access keys
@@ -97,20 +79,11 @@ export interface AccessKeyList {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AccessKeyUpdate` API schema.
- */
 export interface AccessKeyUpdate {
-  /**
-   * Optional object value serialized in the `access_key` wire field.
-   */
   accessKey?: AccessKey;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CreateNamespace` API schema.
- */
 export interface CreateNamespace {
   /**
    * The [datacenter region](https://docs.digitalocean.com/products/platform/availability-matrix/#available-datacenters) in which to create the namespace.
@@ -127,9 +100,6 @@ export interface CreateNamespace {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CreateTrigger` API schema.
- */
 export interface CreateTrigger {
   /**
    * The trigger's unique name within the namespace.
@@ -177,20 +147,11 @@ export const checkListTriggers: ResponseCheck = (value, path) => {
   checkItems(value, path, "triggers", checkTriggerInfo);
 };
 
-/**
- * Typed representation of the `NamespaceCreated` API schema.
- */
 export interface NamespaceCreated {
-  /**
-   * Optional object value serialized in the `namespace` wire field.
-   */
   namespace?: NamespaceInfo;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `NamespaceInfo` API schema.
- */
 export interface NamespaceInfo {
   /**
    * The namespace's API hostname. Each function in a namespace is provided an endpoint at the namespace's hostname.
@@ -259,8 +220,6 @@ export interface ScheduledDetails {
    */
   body?: {
     /**
-     * Optional `string` value serialized in the `name` wire field.
-     *
      * @example "Welcome to DO!"
      */
     name?: string;
@@ -274,9 +233,6 @@ export const checkScheduledDetails: ResponseCheck = (value, path) => {
   requireFields(value, path, ["cron"]);
 };
 
-/**
- * Typed representation of the `TriggerInfo` API schema.
- */
 export interface TriggerInfo {
   /**
    * A unique string format of UUID with a prefix fn-.
@@ -324,9 +280,6 @@ export interface TriggerInfo {
    * Trigger details for SCHEDULED type, where body is optional.
    */
   scheduledDetails?: ScheduledDetails;
-  /**
-   * Optional object value serialized in the `scheduled_runs` wire field.
-   */
   scheduledRuns?: {
     /**
      * Indicates last run time. null value indicates trigger not run yet.
@@ -350,13 +303,7 @@ export const checkTriggerInfo: ResponseCheck = (value, path) => {
   checkField(value, path, "scheduled_details", checkScheduledDetails);
 };
 
-/**
- * Typed representation of the `TriggerResponse` API schema.
- */
 export interface TriggerResponse {
-  /**
-   * Optional object value serialized in the `trigger` wire field.
-   */
   trigger?: TriggerInfo;
   [key: string]: any;
 }
@@ -366,9 +313,6 @@ export const checkTriggerResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "trigger", checkTriggerInfo);
 };
 
-/**
- * Typed representation of the `UpdateTrigger` API schema.
- */
 export interface UpdateTrigger {
   /**
    * Indicates weather the trigger is paused or unpaused.

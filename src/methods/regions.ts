@@ -30,11 +30,11 @@ export function regionsList(
 ): SdkPromise<SdkResource<AllRegions>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -42,7 +42,7 @@ export function regionsList(
         method: "GET",
         path: `/v2/regions`,
         operationId: "regionsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -52,10 +52,10 @@ export function regionsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAllRegions)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAllRegions)),
+        response.data,
       ),
   );
 }

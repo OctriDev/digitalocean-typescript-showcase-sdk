@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `FirewallRule` API schema.
- */
 export interface FirewallRule {
   /**
    * A unique ID for the firewall rule itself.
@@ -51,9 +48,6 @@ export const checkFirewallRule: ResponseCheck = (value, path) => {
   requireFields(value, path, ["type", "value"]);
 };
 
-/**
- * Typed representation of the `FirewallRuleRequest` API schema.
- */
 export interface FirewallRuleRequest {
   /**
    * A unique ID for the firewall rule itself.
@@ -82,13 +76,7 @@ export interface FirewallRuleRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `FirewallRulesResponse` API schema.
- */
 export interface FirewallRulesResponse {
-  /**
-   * Optional array value serialized in the `rules` wire field.
-   */
   rules?: FirewallRule[];
   [key: string]: any;
 }

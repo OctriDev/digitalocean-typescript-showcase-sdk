@@ -4,7 +4,7 @@
 import type {
   ApiModelRouter,
   ApiModelRouterTaskPolicy,
-} from "./agent-platform-api-api-model-pricing";
+} from "./agent-platform-api-api-model-provider-key-info";
 
 /**
  * Create a model router

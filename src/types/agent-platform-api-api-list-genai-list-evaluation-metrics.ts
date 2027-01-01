@@ -3,13 +3,7 @@
 
 import type { ApiEvaluationMetric } from "./agent-platform-api-api-evaluation";
 
-/**
- * Typed representation of the `ApiListEvaluationMetricsOutput` API schema.
- */
 export interface ApiListEvaluationMetricsOutput {
-  /**
-   * Optional array value serialized in the `metrics` wire field.
-   */
   metrics?: ApiEvaluationMetric[];
   [key: string]: any;
 }

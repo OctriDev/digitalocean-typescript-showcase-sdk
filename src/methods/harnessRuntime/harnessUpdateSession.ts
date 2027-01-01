@@ -20,7 +20,10 @@ import { DeleteCheckpointResponse } from "../../types/harness-runtime-delete";
 import { ForkSessionRequest, ForkSessionResponse } from "../../types/harness-runtime-fork";
 import { SendInputRequest, SendInputResponse } from "../../types/harness-runtime-send";
 import { ExecInSandboxRequest, ExecInSandboxResponse } from "../../types/harness-runtime-exec";
-import { WorkspaceTransferCreated } from "../../types/harness-runtime-workspace";
+import {
+  WorkspaceTransferCreated,
+  WorkspaceTransferStatus,
+} from "../../types/harness-runtime-workspace";
 import type { ClientConfig, RequestOptions, SdkPromise, SdkResource } from "../../client";
 import {
   encodePathSegment,
@@ -34,49 +37,6 @@ import {
   serializeHeaders,
 } from "../../client";
 import { validateRange } from "../../validation";
-
-export type HarnessGetSessionError = ApiError;
-
-export interface HarnessGetSessionParams {
-  sessionId: string;
-}
-
-/**
- * GetSession returns the current snapshot of a session.
- *
- * @param sessionId - The session UUID.
- */
-export function harnessGetSession(
-  config: ClientConfig,
-  { sessionId }: HarnessGetSessionParams,
-  requestOptions?: RequestOptions,
-): SdkPromise<SdkResource<GetSessionResponse>> {
-  return sdkPromise(
-    () =>
-      sdkRequest<GetSessionResponse>({
-        method: "GET",
-        path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}`,
-        operationId: "harnessGetSession",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
-        responseDecoder: "json",
-        ...requestOptions,
-        config,
-      }),
-    (_resp) =>
-      sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "GetSessionResponse") as GetSessionResponse),
-        _resp.data,
-      ),
-  );
-}
 
 export type HarnessUpdateSessionError = ApiError;
 
@@ -108,17 +68,7 @@ export function harnessUpdateSession(
         method: "PATCH",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}`,
         operationId: "harnessUpdateSession",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -126,10 +76,13 @@ export function harnessUpdateSession(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "GetSessionResponse") as GetSessionResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "GetSessionResponse") as GetSessionResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -153,16 +106,7 @@ function _harnessListSessionCheckpoints(
         method: "GET",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/checkpoints`,
         operationId: "harnessListSessionCheckpoints",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -171,13 +115,13 @@ function _harnessListSessionCheckpoints(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListCheckpointsResponse") as ListCheckpointsResponse,
+          response,
+          () => fromWire(response.data, "ListCheckpointsResponse") as ListCheckpointsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -205,8 +149,8 @@ export async function* harnessListSessionCheckpoints(
     const _items = _page.checkpoints ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -225,10 +169,10 @@ export async function* harnessListSessionCheckpointsPages(
     );
     const _items = _page.checkpoints ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -261,18 +205,7 @@ export function harnessCreateSessionCheckpoint(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/checkpoints`,
         operationId: "harnessCreateSessionCheckpoint",
-        errors: {
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -281,13 +214,13 @@ export function harnessCreateSessionCheckpoint(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "CreateCheckpointResponse") as CreateCheckpointResponse,
+          response,
+          () => fromWire(response.data, "CreateCheckpointResponse") as CreateCheckpointResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -316,26 +249,18 @@ export function harnessGetSessionCheckpoint(
         method: "GET",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/checkpoints/${encodePathSegment(checkpointId, "checkpoint_id")}`,
         operationId: "harnessGetSessionCheckpoint",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GetCheckpointResponse") as GetCheckpointResponse,
+          response,
+          () => fromWire(response.data, "GetCheckpointResponse") as GetCheckpointResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -364,26 +289,18 @@ export function harnessDeleteSessionCheckpoint(
         method: "DELETE",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/checkpoints/${encodePathSegment(checkpointId, "checkpoint_id")}`,
         operationId: "harnessDeleteSessionCheckpoint",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "DeleteCheckpointResponse") as DeleteCheckpointResponse,
+          response,
+          () => fromWire(response.data, "DeleteCheckpointResponse") as DeleteCheckpointResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -414,30 +331,19 @@ export function harnessRevertSessionCheckpoint(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/checkpoints/${encodePathSegment(checkpointId, "checkpoint_id")}/rollback`,
         operationId: "harnessRevertSessionCheckpoint",
-        errors: {
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "RollbackToCheckpointResponse") as RollbackToCheckpointResponse,
+            fromWire(response.data, "RollbackToCheckpointResponse") as RollbackToCheckpointResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -468,7 +374,7 @@ export function harnessCreateSessionFork(
 ): SdkPromise<SdkResource<ForkSessionResponse>> {
   return sdkPromise(
     async () => {
-      if (count != null) {
+      if (count !== undefined) {
         validateRange("count", count, { min: 1, max: 4 });
       }
 
@@ -476,18 +382,7 @@ export function harnessCreateSessionFork(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/fork`,
         operationId: "harnessCreateSessionFork",
-        errors: {
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -498,10 +393,13 @@ export function harnessCreateSessionFork(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ForkSessionResponse") as ForkSessionResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ForkSessionResponse") as ForkSessionResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -550,17 +448,7 @@ export function harnessPostSessionHitl(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/hitl/${encodePathSegment(requestId, "request_id")}`,
         operationId: "harnessPostSessionHitl",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         headers: {
@@ -605,18 +493,7 @@ export function harnessCreateSessionInput(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/input`,
         operationId: "harnessCreateSessionInput",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -625,10 +502,13 @@ export function harnessCreateSessionInput(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "SendInputResponse") as SendInputResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "SendInputResponse") as SendInputResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -660,18 +540,7 @@ export function harnessPostSessionPause(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/pause`,
         operationId: "harnessPostSessionPause",
-        errors: {
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         headers: {
@@ -711,18 +580,7 @@ export function harnessPostSessionResume(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/resume`,
         operationId: "harnessPostSessionResume",
-        errors: {
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         headers: {
@@ -775,18 +633,7 @@ export function harnessPostSessionSandboxExec(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/sandbox/exec`,
         operationId: "harnessPostSessionSandboxExec",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -798,13 +645,13 @@ export function harnessPostSessionSandboxExec(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ExecInSandboxResponse") as ExecInSandboxResponse,
+          response,
+          () => fromWire(response.data, "ExecInSandboxResponse") as ExecInSandboxResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -847,20 +694,7 @@ export function harnessGetSessionWorkspaceDownload(
         method: "GET",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/workspace/download`,
         operationId: "harnessGetSessionWorkspaceDownload",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          "502": "ApiError",
-          "503": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder,
         ...requestOptions,
         query: {
@@ -929,21 +763,7 @@ export function harnessCreateSessionWorkspaceTransfer(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/workspace/transfers`,
         operationId: "harnessCreateSessionWorkspaceTransfer",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "413": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          "502": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -957,13 +777,55 @@ export function harnessCreateSessionWorkspaceTransfer(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "WorkspaceTransferCreated") as WorkspaceTransferCreated,
+          response,
+          () => fromWire(response.data, "WorkspaceTransferCreated") as WorkspaceTransferCreated,
         ),
-        _resp.data,
+        response.data,
+      ),
+  );
+}
+
+export type HarnessGetSessionWorkspaceTransferError = ApiError;
+
+export interface HarnessGetSessionWorkspaceTransferParams {
+  sessionId: string;
+  transferId: string;
+}
+
+/**
+ * Returns the current transfer state. For a completed download the response also carries a freshly
+ * minted presigned GET `download_url` (its TTL starts at poll time) and the payload `sha256` for
+ * client-side verification.
+ *
+ * @param sessionId - The session UUID.
+ * @param transferId - The workspace transfer identifier.
+ */
+export function harnessGetSessionWorkspaceTransfer(
+  config: ClientConfig,
+  { sessionId, transferId }: HarnessGetSessionWorkspaceTransferParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<WorkspaceTransferStatus>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<WorkspaceTransferStatus>({
+        method: "GET",
+        path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/workspace/transfers/${encodePathSegment(transferId, "transfer_id")}`,
+        operationId: "harnessGetSessionWorkspaceTransfer",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "WorkspaceTransferStatus") as WorkspaceTransferStatus,
+        ),
+        response.data,
       ),
   );
 }

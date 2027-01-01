@@ -6,26 +6,18 @@
  */
 export interface ApiCodeSnippets {
   /**
-   * Optional `string` value serialized in the `curl` wire field.
-   *
    * @example "example string"
    */
   curl?: string;
   /**
-   * Optional `string` value serialized in the `javascript` wire field.
-   *
    * @example "example string"
    */
   javascript?: string;
   /**
-   * Optional `string` value serialized in the `python` wire field.
-   *
    * @example "example string"
    */
   python?: string;
   /**
-   * Optional `string` value serialized in the `sdk` wire field.
-   *
    * @example "example string"
    */
   sdk?: string;

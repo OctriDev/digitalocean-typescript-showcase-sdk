@@ -45,11 +45,11 @@ export function reservedIpsList(
 ): SdkPromise<SdkResource<ReservedIpList>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -57,7 +57,7 @@ export function reservedIpsList(
         method: "GET",
         path: `/v2/reserved_ips`,
         operationId: "reservedIpsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -67,17 +67,17 @@ export function reservedIpsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkReservedIpList),
+              checkResponse(response.data, checkReservedIpList),
               "ReservedIpList",
             ) as ReservedIpList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -106,23 +106,23 @@ export function reservedIpsCreate(
         method: "POST",
         path: `/v2/reserved_ips`,
         operationId: "reservedIpsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "ReservedIpCreate"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkReservedIpCreated),
+              checkResponse(response.data, checkReservedIpCreated),
               "ReservedIpCreated",
             ) as ReservedIpCreated,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -149,28 +149,22 @@ export function reservedIpsGet(
         method: "GET",
         path: `/v2/reserved_ips/${encodePathSegment(reservedIp, "reserved_ip")}`,
         operationId: "reservedIpsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkReservedIpResponse),
+              checkResponse(response.data, checkReservedIpResponse),
               "ReservedIpResponse",
             ) as ReservedIpResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -199,13 +193,7 @@ export function reservedIpsDelete(
         method: "DELETE",
         path: `/v2/reserved_ips/${encodePathSegment(reservedIp, "reserved_ip")}`,
         operationId: "reservedIpsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

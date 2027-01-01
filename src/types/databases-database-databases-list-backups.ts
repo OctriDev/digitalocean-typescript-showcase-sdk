@@ -7,17 +7,8 @@ import { type ResponseCheck, checkItems, requireFields } from "../response-check
 
 import { checkBackup } from "./databases-list-backups";
 
-/**
- * Typed representation of the `DatabaseBackups` API schema.
- */
 export interface DatabaseBackups {
-  /**
-   * Required array value serialized in the `backups` wire field.
-   */
   backups: Backup[];
-  /**
-   * Optional object value serialized in the `scheduled_backup_time` wire field.
-   */
   scheduledBackupTime?: {
     /**
      * The hour of the day when the backup is scheduled (in UTC).

@@ -41,11 +41,11 @@ export function monitoringListAlertPolicy(
 ): SdkPromise<SdkResource<MonitoringListAlertPolicyResponse>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -53,7 +53,7 @@ export function monitoringListAlertPolicy(
         method: "GET",
         path: `/v2/monitoring/alerts`,
         operationId: "monitoringListAlertPolicy",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -63,10 +63,12 @@ export function monitoringListAlertPolicy(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMonitoringListAlertPolicyResponse)),
-        _resp.data,
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkMonitoringListAlertPolicyResponse),
+        ),
+        response.data,
       ),
   );
 }
@@ -82,22 +84,6 @@ export type MonitoringCreateAlertPolicyParams = AlertPolicyRequest;
  * account. A 200 response returns the alert policy, including its generated UUID.
  *
  * To create a new alert, send a POST request to `/v2/monitoring/alerts`.
- *
- * @param alerts - Required object value serialized in the `alerts` wire field.
- * @param compare - Required enumerated value serialized in the `compare` wire
- *   field.
- * @param description - Required `string` value serialized in the `description`
- *   wire field.
- * @param enabled - Required `boolean` value serialized in the `enabled` wire
- *   field.
- * @param entities - Required array value serialized in the `entities` wire
- *   field.
- * @param tags - Required array value serialized in the `tags` wire field.
- * @param type_ - Required enumerated value serialized in the `type` wire field.
- * @param value - Required `float`-formatted value serialized in the `value` wire
- *   field.
- * @param window - Required enumerated value serialized in the `window` wire
- *   field.
  */
 export function monitoringCreateAlertPolicy(
   config: ClientConfig,
@@ -121,7 +107,7 @@ export function monitoringCreateAlertPolicy(
         method: "POST",
         path: `/v2/monitoring/alerts`,
         operationId: "monitoringCreateAlertPolicy",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -138,10 +124,10 @@ export function monitoringCreateAlertPolicy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAlertPolicyResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAlertPolicyResponse)),
+        response.data,
       ),
   );
 }
@@ -168,21 +154,15 @@ export function monitoringGetAlertPolicy(
         method: "GET",
         path: `/v2/monitoring/alerts/${encodePathSegment(alertUuid, "alert_uuid")}`,
         operationId: "monitoringGetAlertPolicy",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAlertPolicyResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAlertPolicyResponse)),
+        response.data,
       ),
   );
 }
@@ -202,21 +182,6 @@ export type MonitoringUpdateAlertPolicyParams = AlertPolicyRequest & {
  * To update en existing policy, send a PUT request to `v2/monitoring/alerts/{alert_uuid}`.
  *
  * @param alertUuid - A unique identifier for an alert policy.
- * @param alerts - Required object value serialized in the `alerts` wire field.
- * @param compare - Required enumerated value serialized in the `compare` wire
- *   field.
- * @param description - Required `string` value serialized in the `description`
- *   wire field.
- * @param enabled - Required `boolean` value serialized in the `enabled` wire
- *   field.
- * @param entities - Required array value serialized in the `entities` wire
- *   field.
- * @param tags - Required array value serialized in the `tags` wire field.
- * @param type_ - Required enumerated value serialized in the `type` wire field.
- * @param value - Required `float`-formatted value serialized in the `value` wire
- *   field.
- * @param window - Required enumerated value serialized in the `window` wire
- *   field.
  */
 export function monitoringUpdateAlertPolicy(
   config: ClientConfig,
@@ -241,13 +206,7 @@ export function monitoringUpdateAlertPolicy(
         method: "PUT",
         path: `/v2/monitoring/alerts/${encodePathSegment(alertUuid, "alert_uuid")}`,
         operationId: "monitoringUpdateAlertPolicy",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -264,10 +223,10 @@ export function monitoringUpdateAlertPolicy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAlertPolicyResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAlertPolicyResponse)),
+        response.data,
       ),
   );
 }
@@ -294,13 +253,7 @@ export function monitoringDeleteAlertPolicy(
         method: "DELETE",
         path: `/v2/monitoring/alerts/${encodePathSegment(alertUuid, "alert_uuid")}`,
         operationId: "monitoringDeleteAlertPolicy",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

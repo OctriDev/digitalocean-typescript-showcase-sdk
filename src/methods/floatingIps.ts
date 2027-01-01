@@ -45,11 +45,11 @@ export function floatingIpsList(
 ): SdkPromise<SdkResource<FloatingIpList>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -57,7 +57,7 @@ export function floatingIpsList(
         method: "GET",
         path: `/v2/floating_ips`,
         operationId: "floatingIpsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -67,17 +67,17 @@ export function floatingIpsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFloatingIpList),
+              checkResponse(response.data, checkFloatingIpList),
               "FloatingIpList",
             ) as FloatingIpList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -106,23 +106,23 @@ export function floatingIpsCreate(
         method: "POST",
         path: `/v2/floating_ips`,
         operationId: "floatingIpsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "FloatingIpCreate"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFloatingIpCreated),
+              checkResponse(response.data, checkFloatingIpCreated),
               "FloatingIpCreated",
             ) as FloatingIpCreated,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -149,28 +149,22 @@ export function floatingIpsGet(
         method: "GET",
         path: `/v2/floating_ips/${encodePathSegment(floatingIp, "floating_ip")}`,
         operationId: "floatingIpsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFloatingIpResponse),
+              checkResponse(response.data, checkFloatingIpResponse),
               "FloatingIpResponse",
             ) as FloatingIpResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -199,13 +193,7 @@ export function floatingIpsDelete(
         method: "DELETE",
         path: `/v2/floating_ips/${encodePathSegment(floatingIp, "floating_ip")}`,
         operationId: "floatingIpsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

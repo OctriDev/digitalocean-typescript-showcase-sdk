@@ -5,14 +5,15 @@ import { ApiError } from "../../types/shared";
 import {
   WorkspacePartUploadUrls,
   WorkspaceTransferCancelled,
-  WorkspaceTransferStatus,
   WorkspaceUploadCommitted,
   WorkspaceUploadResponse,
 } from "../../types/harness-runtime-workspace";
 import { StreamEvent } from "../../types/harness-runtime";
 import {
   GetIngressUrlResponse,
+  GetTemplateBuildResponse,
   GetTemplateResponse,
+  checkGetTemplateBuildResponse,
   checkGetTemplateResponse,
 } from "../../types/harness-runtime-get";
 import {
@@ -51,57 +52,6 @@ import {
 } from "../../client";
 import { validateRange, validateUuid } from "../../validation";
 
-export type HarnessGetSessionWorkspaceTransferError = ApiError;
-
-export interface HarnessGetSessionWorkspaceTransferParams {
-  sessionId: string;
-  transferId: string;
-}
-
-/**
- * Returns the current transfer state. For a completed download the response also carries a freshly
- * minted presigned GET `download_url` (its TTL starts at poll time) and the payload `sha256` for
- * client-side verification.
- *
- * @param sessionId - The session UUID.
- * @param transferId - The workspace transfer identifier.
- */
-export function harnessGetSessionWorkspaceTransfer(
-  config: ClientConfig,
-  { sessionId, transferId }: HarnessGetSessionWorkspaceTransferParams,
-  requestOptions?: RequestOptions,
-): SdkPromise<SdkResource<WorkspaceTransferStatus>> {
-  return sdkPromise(
-    () =>
-      sdkRequest<WorkspaceTransferStatus>({
-        method: "GET",
-        path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/workspace/transfers/${encodePathSegment(transferId, "transfer_id")}`,
-        operationId: "harnessGetSessionWorkspaceTransfer",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
-        responseDecoder: "json",
-        ...requestOptions,
-        config,
-      }),
-    (_resp) =>
-      sdkResource(
-        sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "WorkspaceTransferStatus") as WorkspaceTransferStatus,
-        ),
-        _resp.data,
-      ),
-  );
-}
-
 export type HarnessCancelSessionWorkspaceTransferError = ApiError;
 
 export interface HarnessCancelSessionWorkspaceTransferParams {
@@ -129,16 +79,7 @@ export function harnessCancelSessionWorkspaceTransfer(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/workspace/transfers/${encodePathSegment(transferId, "transfer_id")}/cancel`,
         operationId: "harnessCancelSessionWorkspaceTransfer",
-        errors: {
-          "401": "ApiError",
-          "402": "ApiError",
-          "404": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -147,13 +88,13 @@ export function harnessCancelSessionWorkspaceTransfer(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "WorkspaceTransferCancelled") as WorkspaceTransferCancelled,
+          response,
+          () => fromWire(response.data, "WorkspaceTransferCancelled") as WorkspaceTransferCancelled,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -188,18 +129,7 @@ export function harnessCommitSessionWorkspaceTransfer(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/workspace/transfers/${encodePathSegment(transferId, "transfer_id")}/commit`,
         operationId: "harnessCommitSessionWorkspaceTransfer",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -208,13 +138,13 @@ export function harnessCommitSessionWorkspaceTransfer(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "WorkspaceUploadCommitted") as WorkspaceUploadCommitted,
+          response,
+          () => fromWire(response.data, "WorkspaceUploadCommitted") as WorkspaceUploadCommitted,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -254,18 +184,7 @@ export function harnessCreateSessionWorkspacePartUploadUrls(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/workspace/transfers/${encodePathSegment(transferId, "transfer_id")}/part-upload-urls`,
         operationId: "harnessCreateSessionWorkspacePartUploadUrls",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -274,13 +193,13 @@ export function harnessCreateSessionWorkspacePartUploadUrls(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "WorkspacePartUploadUrls") as WorkspacePartUploadUrls,
+          response,
+          () => fromWire(response.data, "WorkspacePartUploadUrls") as WorkspacePartUploadUrls,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -326,22 +245,7 @@ export function harnessCreateSessionWorkspaceUpload(
         method: "POST",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/workspace/upload`,
         operationId: "harnessCreateSessionWorkspaceUpload",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "413": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          "502": "ApiError",
-          "503": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -356,13 +260,13 @@ export function harnessCreateSessionWorkspaceUpload(
         contentType: "application/octet-stream",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "WorkspaceUploadResponse") as WorkspaceUploadResponse,
+          response,
+          () => fromWire(response.data, "WorkspaceUploadResponse") as WorkspaceUploadResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -423,13 +327,7 @@ export async function* harnessGetSessionEvents(
     method: "GET",
     path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/events`,
     operationId: "harnessGetSessionEvents",
-    errors: {
-      "401": "ApiError",
-      "404": "ApiError",
-      "429": "ApiError",
-      "500": "ApiError",
-      "503": "ApiError",
-    },
+    errors: "ApiError",
     ...requestOptions,
     query: {
       replay_only: queryValue("replay_only", replayOnly, "form", true),
@@ -442,6 +340,7 @@ export async function* harnessGetSessionEvents(
       ...requestOptions?.headers,
     },
     config,
+    errorFrames: true,
     accept: "text/event-stream",
   })) {
     if ((_ev.data as unknown) === "[DONE]") return;
@@ -484,24 +383,13 @@ export function harnessGetSessionPortForward(
         method: "GET",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/port-forward/${encodePathSegment(port, "port")}`,
         operationId: "harnessGetSessionPortForward",
-        errors: {
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "502": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -534,28 +422,18 @@ export function harnessGetSessionIngress(
         method: "GET",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}/ingress`,
         operationId: "harnessGetSessionIngress",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "GetIngressUrlResponse") as GetIngressUrlResponse,
+          response,
+          () => fromWire(response.data, "GetIngressUrlResponse") as GetIngressUrlResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -578,7 +456,7 @@ function _harnessListTemplates(
         method: "GET",
         path: `/v2/agents/templates`,
         operationId: "harnessListTemplates",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -587,17 +465,17 @@ function _harnessListTemplates(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListTemplatesResponse),
+              checkResponse(response.data, checkListTemplatesResponse),
               "ListTemplatesResponse",
             ) as ListTemplatesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -624,8 +502,8 @@ export async function* harnessListTemplates(
     const _items = _page.templates ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -644,10 +522,10 @@ export async function* harnessListTemplatesPages(
     );
     const _items = _page.templates ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -663,11 +541,8 @@ export type HarnessCreateTemplateParams = CreateTemplateRequest;
  *
  * Creates a team-owned template from a customer OCI ref rebased onto a base template. team_id is stamped from the authenticated principal.
  *
- * @param name - Required `string` value serialized in the `name` wire field.
  * @param baseTemplate - Base template key. One of: coding-base,
  *   coding-claude-code, coding-codex, coding-hermes, coding-opencode, langgraph.
- * @param sourceOciRef - Required `string` value serialized in the
- *   `source_oci_ref` wire field.
  */
 export function harnessCreateTemplate(
   config: ClientConfig,
@@ -680,14 +555,7 @@ export function harnessCreateTemplate(
         method: "POST",
         path: `/v2/agents/templates`,
         operationId: "harnessCreateTemplate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -698,17 +566,17 @@ export function harnessCreateTemplate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCreateTemplateResponse),
+              checkResponse(response.data, checkCreateTemplateResponse),
               "CreateTemplateResponse",
             ) as CreateTemplateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -737,29 +605,23 @@ export function harnessGetTemplate(
         method: "GET",
         path: `/v2/agents/templates/${encodePathSegment(templateId, "template_id")}`,
         operationId: "harnessGetTemplate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkGetTemplateResponse),
+              checkResponse(response.data, checkGetTemplateResponse),
               "GetTemplateResponse",
             ) as GetTemplateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -777,10 +639,6 @@ export type HarnessUpdateTemplateParams = UpdateTemplateRequest & {
  * UpdateTemplate updates a team template's source and kicks a new build.
  *
  * @param templateId - The template UUID.
- * @param sourceOciRef - Optional `string` value serialized in the
- *   `source_oci_ref` wire field.
- * @param baseTemplate - Optional `string` value serialized in the
- *   `base_template` wire field.
  */
 export function harnessUpdateTemplate(
   config: ClientConfig,
@@ -795,14 +653,7 @@ export function harnessUpdateTemplate(
         method: "PUT",
         path: `/v2/agents/templates/${encodePathSegment(templateId, "template_id")}`,
         operationId: "harnessUpdateTemplate",
-        errors: {
-          "401": "ApiError",
-          "402": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -813,17 +664,17 @@ export function harnessUpdateTemplate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCreateTemplateResponse),
+              checkResponse(response.data, checkCreateTemplateResponse),
               "CreateTemplateResponse",
             ) as CreateTemplateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -854,25 +705,19 @@ export function harnessDeleteTemplate(
         method: "DELETE",
         path: `/v2/agents/templates/${encodePathSegment(templateId, "template_id")}`,
         operationId: "harnessDeleteTemplate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "DeleteTemplateResponse") as DeleteTemplateResponse,
+          response,
+          () => fromWire(response.data, "DeleteTemplateResponse") as DeleteTemplateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -898,13 +743,7 @@ function _harnessListTemplateBuilds(
         method: "GET",
         path: `/v2/agents/templates/${encodePathSegment(templateId, "template_id")}/builds`,
         operationId: "harnessListTemplateBuilds",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -914,17 +753,17 @@ function _harnessListTemplateBuilds(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListTemplateBuildsResponse),
+              checkResponse(response.data, checkListTemplateBuildsResponse),
               "ListTemplateBuildsResponse",
             ) as ListTemplateBuildsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -952,8 +791,8 @@ export async function* harnessListTemplateBuilds(
     const _items = _page.builds ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -972,10 +811,61 @@ export async function* harnessListTemplateBuildsPages(
     );
     const _items = _page.builds ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
+}
+
+export type HarnessGetTemplateBuildError = ApiError;
+
+export interface HarnessGetTemplateBuildParams {
+  templateId: string;
+  buildId: string;
+}
+
+/**
+ * Retrieves a single build for a template. Use the template and build UUIDs to identify the build and inspect its status, timestamps, and any reported error.
+ *
+ * GetTemplateBuild returns a single template build.
+ *
+ * @param templateId - The template UUID.
+ * @param buildId - The build UUID.
+ */
+export function harnessGetTemplateBuild(
+  config: ClientConfig,
+  { templateId, buildId }: HarnessGetTemplateBuildParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<GetTemplateBuildResponse>> {
+  return sdkPromise(
+    async () => {
+      validateUuid("template_id", templateId);
+
+      validateUuid("build_id", buildId);
+
+      return sdkRequest<GetTemplateBuildResponse>({
+        method: "GET",
+        path: `/v2/agents/templates/${encodePathSegment(templateId, "template_id")}/builds/${encodePathSegment(buildId, "build_id")}`,
+        operationId: "harnessGetTemplateBuild",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        config,
+      });
+    },
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () =>
+            fromWire(
+              checkResponse(response.data, checkGetTemplateBuildResponse),
+              "GetTemplateBuildResponse",
+            ) as GetTemplateBuildResponse,
+        ),
+        response.data,
+      ),
+  );
 }

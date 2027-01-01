@@ -20,8 +20,6 @@ export interface ApiCreateEvaluationDatasetInputPublic {
    */
   datasetParadigm?: ApiEvaluationDatasetParadigm;
   /**
-   * Optional enumerated value serialized in the `dataset_type` wire field.
-   *
    * @example "EVALUATION_DATASET_TYPE_UNKNOWN"
    */
   datasetType?: ApiEvaluationDatasetType;

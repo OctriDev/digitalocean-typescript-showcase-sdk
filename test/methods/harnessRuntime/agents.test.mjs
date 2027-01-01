@@ -30,6 +30,7 @@ import {
   harnessValidateSessionPolicy,
   harnessListSessionSandboxSizes,
   harnessDeleteSession,
+  harnessGetSession,
 } from "../../../dist/methods/harnessRuntime/agents.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
@@ -156,6 +157,12 @@ const CALL = {
         sessionId: bag["session_id"],
         xDeviceUuid: bag["X-Device-UUID"],
       }),
+  },
+  harnessGetSession: {
+    route: "harness_get_session",
+    endpoint: "GET /v2/agents/sessions/{session_id}",
+    mediaType: null,
+    invoke: (bag) => harnessGetSession(config, { sessionId: bag["session_id"] }),
   },
 };
 

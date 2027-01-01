@@ -3,13 +3,10 @@
 
 import type { ApiAgentAPIKeyInfo } from "./agent-platform-api-api-agent-shared";
 
-import type { ApiMeta } from "./agent-platform-api-api-llm-span";
+import type { ApiMeta } from "./agent-platform-api-api-meta";
 
 import type { ApiLinks } from "./agent-platform-api-api-shared";
 
-/**
- * Typed representation of the `ApiListAgentAPIKeysOutput` API schema.
- */
 export interface ApiListAgentAPIKeysOutput {
   /**
    * Api key infos

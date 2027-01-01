@@ -47,11 +47,11 @@ export function tagsList(
 ): SdkPromise<SdkResource<TagsAll>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -59,7 +59,7 @@ export function tagsList(
         method: "GET",
         path: `/v2/tags`,
         operationId: "tagsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -69,13 +69,13 @@ export function tagsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkTagsAll), "TagsAll") as TagsAll,
+          response,
+          () => fromWire(checkResponse(response.data, checkTagsAll), "TagsAll") as TagsAll,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -106,7 +106,7 @@ export function tagsCreate(
 ): SdkPromise<SdkResource<TagsNew>> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 255 });
         validatePattern("name", name, "^[a-zA-Z0-9_\\-\\:]+$");
       }
@@ -131,10 +131,10 @@ export function tagsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "TagsNew") as TagsNew),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "TagsNew") as TagsNew),
+        response.data,
       ),
   );
 }
@@ -167,22 +167,16 @@ export function tagsGet(
         method: "GET",
         path: `/v2/tags/${encodePathSegment(tagId, "tag_id")}`,
         operationId: "tagsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "TagsExisting") as TagsExisting),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "TagsExisting") as TagsExisting),
+        response.data,
       ),
   );
 }
@@ -213,13 +207,7 @@ export function tagsDelete(
         method: "DELETE",
         path: `/v2/tags/${encodePathSegment(tagId, "tag_id")}`,
         operationId: "tagsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -265,13 +253,7 @@ export function tagsAssignResources(
         method: "POST",
         path: `/v2/tags/${encodePathSegment(tagId, "tag_id")}/resources`,
         operationId: "tagsAssignResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -321,13 +303,7 @@ export function tagsUnassignResources(
         method: "DELETE",
         path: `/v2/tags/${encodePathSegment(tagId, "tag_id")}/resources`,
         operationId: "tagsUnassignResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `Ca` API schema.
- */
 export interface Ca {
   /**
    * base64 encoding of the certificate used to secure database connections
@@ -22,13 +19,7 @@ export const checkCa: ResponseCheck = (value, path) => {
   requireFields(value, path, ["certificate"]);
 };
 
-/**
- * Typed representation of the `CaResponse` API schema.
- */
 export interface CaResponse {
-  /**
-   * Required object value serialized in the `ca` wire field.
-   */
   ca: Ca;
   [key: string]: any;
 }

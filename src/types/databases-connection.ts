@@ -5,9 +5,6 @@ import type { DatabaseConnection, DatabaseConnectionRequest } from "./databases-
 
 import { type ResponseCheck, checkField, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `ConnectionPool` API schema.
- */
 export interface ConnectionPool {
   /**
    * A unique name for the connection pool. Must be between 3 and 60 characters.
@@ -43,21 +40,9 @@ export interface ConnectionPool {
    * @example "doadmin"
    */
   user?: string;
-  /**
-   * Optional API value serialized in the `connection` wire field.
-   */
   connection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `private_connection` wire field.
-   */
   privateConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `standby_connection` wire field.
-   */
   standbyConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `standby_private_connection` wire field.
-   */
   standbyPrivateConnection?: DatabaseConnection & unknown;
   [key: string]: any;
 }
@@ -67,9 +52,6 @@ export const checkConnectionPool: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name", "mode", "size", "db"]);
 };
 
-/**
- * Typed representation of the `ConnectionPoolRequest` API schema.
- */
 export interface ConnectionPoolRequest {
   /**
    * A unique name for the connection pool. Must be between 3 and 60 characters.
@@ -105,32 +87,14 @@ export interface ConnectionPoolRequest {
    * @example "doadmin"
    */
   user?: string;
-  /**
-   * Optional API value serialized in the `connection` wire field.
-   */
   connection?: DatabaseConnectionRequest & unknown;
-  /**
-   * Optional API value serialized in the `private_connection` wire field.
-   */
   privateConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `standby_connection` wire field.
-   */
   standbyConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `standby_private_connection` wire field.
-   */
   standbyPrivateConnection?: DatabaseConnection & unknown;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ConnectionPoolResponse` API schema.
- */
 export interface ConnectionPoolResponse {
-  /**
-   * Required object value serialized in the `pool` wire field.
-   */
   pool: ConnectionPool;
   [key: string]: any;
 }
@@ -141,9 +105,6 @@ export const checkConnectionPoolResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "pool", checkConnectionPool);
 };
 
-/**
- * Typed representation of the `ConnectionPools` API schema.
- */
 export interface ConnectionPools {
   /**
    * An array of connection pool objects.
@@ -157,9 +118,6 @@ export const checkConnectionPools: ResponseCheck = (value, path) => {
   checkItems(value, path, "pools", checkConnectionPool);
 };
 
-/**
- * Typed representation of the `ConnectionPoolUpdate` API schema.
- */
 export interface ConnectionPoolUpdate {
   /**
    * The PGBouncer transaction mode for the connection pool. The allowed values are session, transaction, and statement.

@@ -43,15 +43,15 @@ export function functionsListNamespaces(
         method: "GET",
         path: `/v2/functions/namespaces`,
         operationId: "functionsListNamespaces",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ListNamespaces") as ListNamespaces),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ListNamespaces") as ListNamespaces),
+        response.data,
       ),
   );
 }
@@ -67,8 +67,8 @@ export type FunctionsCreateNamespaceParams = CreateNamespace;
  * `/v2/functions/namespaces` with the `region` and `label` properties.
  *
  * @param region - The [datacenter
- *   region](https://docs.digitalocean.com/products/platform/availability-matrix/#a
- *   vailable-datacenters) in which to create the namespace.
+ *   region](https://docs.digitalocean.com/products/platform/availability-matrix/#available-datacenters)
+ *   in which to create the namespace.
  * @param label - The namespace's unique name.
  */
 export function functionsCreateNamespace(
@@ -82,14 +82,7 @@ export function functionsCreateNamespace(
         method: "POST",
         path: `/v2/functions/namespaces`,
         operationId: "functionsCreateNamespace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -99,10 +92,10 @@ export function functionsCreateNamespace(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "NamespaceCreated") as NamespaceCreated),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "NamespaceCreated") as NamespaceCreated),
+        response.data,
       ),
   );
 }
@@ -129,22 +122,15 @@ export function functionsGetNamespace(
         method: "GET",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}`,
         operationId: "functionsGetNamespace",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "NamespaceCreated") as NamespaceCreated),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "NamespaceCreated") as NamespaceCreated),
+        response.data,
       ),
   );
 }
@@ -176,13 +162,7 @@ export function functionsDeleteNamespace(
         method: "DELETE",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}`,
         operationId: "functionsDeleteNamespace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -213,25 +193,22 @@ export function functionsListTriggers(
         method: "GET",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/triggers`,
         operationId: "functionsListTriggers",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkListTriggers), "ListTriggers") as ListTriggers,
+            fromWire(
+              checkResponse(response.data, checkListTriggers),
+              "ListTriggers",
+            ) as ListTriggers,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -276,15 +253,7 @@ export function functionsCreateTrigger(
         method: "POST",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/triggers`,
         operationId: "functionsCreateTrigger",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -297,17 +266,17 @@ export function functionsCreateTrigger(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkTriggerResponse),
+              checkResponse(response.data, checkTriggerResponse),
               "TriggerResponse",
             ) as TriggerResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -336,28 +305,22 @@ export function functionsGetTrigger(
         method: "GET",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/triggers/${encodePathSegment(triggerName, "trigger_name")}`,
         operationId: "functionsGetTrigger",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkTriggerResponse),
+              checkResponse(response.data, checkTriggerResponse),
               "TriggerResponse",
             ) as TriggerResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -397,14 +360,7 @@ export function functionsUpdateTrigger(
         method: "PUT",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/triggers/${encodePathSegment(triggerName, "trigger_name")}`,
         operationId: "functionsUpdateTrigger",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -414,17 +370,17 @@ export function functionsUpdateTrigger(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkTriggerResponse),
+              checkResponse(response.data, checkTriggerResponse),
               "TriggerResponse",
             ) as TriggerResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -455,13 +411,7 @@ export function functionsDeleteTrigger(
         method: "DELETE",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/triggers/${encodePathSegment(triggerName, "trigger_name")}`,
         operationId: "functionsDeleteTrigger",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -492,21 +442,15 @@ export function functionsAccessKeyList(
         method: "GET",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/keys`,
         operationId: "functionsAccessKeyList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AccessKeyList") as AccessKeyList),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "AccessKeyList") as AccessKeyList),
+        response.data,
       ),
   );
 }
@@ -540,15 +484,7 @@ export function functionsAccessKeyCreate(
         method: "POST",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/keys`,
         operationId: "functionsAccessKeyCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -558,10 +494,10 @@ export function functionsAccessKeyCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AccessKeyCreate") as AccessKeyCreate),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "AccessKeyCreate") as AccessKeyCreate),
+        response.data,
       ),
   );
 }
@@ -593,15 +529,7 @@ export function functionsAccessKeyUpdate(
         method: "PUT",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/keys/${encodePathSegment(keyId, "key_id")}`,
         operationId: "functionsAccessKeyUpdate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -610,10 +538,10 @@ export function functionsAccessKeyUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AccessKeyUpdate") as AccessKeyUpdate),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "AccessKeyUpdate") as AccessKeyUpdate),
+        response.data,
       ),
   );
 }
@@ -642,18 +570,12 @@ export function functionsAccessKeyDelete(
         method: "DELETE",
         path: `/v2/functions/namespaces/${encodePathSegment(namespaceId, "namespace_id")}/keys/${encodePathSegment(keyId, "key_id")}`,
         operationId: "functionsAccessKeyDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

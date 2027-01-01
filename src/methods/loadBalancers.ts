@@ -54,23 +54,23 @@ export function loadBalancersCreate(
         method: "POST",
         path: `/v2/load_balancers`,
         operationId: "loadBalancersCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "LoadBalancerCreateRequest"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkLoadBalancerCreateResponse),
+              checkResponse(response.data, checkLoadBalancerCreateResponse),
               "LoadBalancerCreateResponse",
             ) as LoadBalancerCreateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -95,11 +95,11 @@ export function loadBalancersList(
 ): SdkPromise<SdkResource<AllLoadBalancers>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -107,7 +107,7 @@ export function loadBalancersList(
         method: "GET",
         path: `/v2/load_balancers`,
         operationId: "loadBalancersList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -117,17 +117,17 @@ export function loadBalancersList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllLoadBalancers),
+              checkResponse(response.data, checkAllLoadBalancers),
               "AllLoadBalancers",
             ) as AllLoadBalancers,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -154,28 +154,22 @@ export function loadBalancersGet(
         method: "GET",
         path: `/v2/load_balancers/${encodePathSegment(lbId, "lb_id")}`,
         operationId: "loadBalancersGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingLoadBalancer),
+              checkResponse(response.data, checkExistingLoadBalancer),
               "ExistingLoadBalancer",
             ) as ExistingLoadBalancer,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -210,29 +204,23 @@ export function loadBalancersUpdate(
         method: "PUT",
         path: `/v2/load_balancers/${encodePathSegment(lbId, "lb_id")}`,
         operationId: "loadBalancersUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "LoadBalancerUpdateRequest"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkUpdatedLoadBalancer),
+              checkResponse(response.data, checkUpdatedLoadBalancer),
               "UpdatedLoadBalancer",
             ) as UpdatedLoadBalancer,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -262,13 +250,7 @@ export function loadBalancersDelete(
         method: "DELETE",
         path: `/v2/load_balancers/${encodePathSegment(lbId, "lb_id")}`,
         operationId: "loadBalancersDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -301,13 +283,7 @@ export function loadBalancersDeleteCache(
         method: "DELETE",
         path: `/v2/load_balancers/${encodePathSegment(lbId, "lb_id")}/cache`,
         operationId: "loadBalancersDeleteCache",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -344,13 +320,7 @@ export function loadBalancersAddDroplets(
         method: "POST",
         path: `/v2/load_balancers/${encodePathSegment(lbId, "lb_id")}/droplets`,
         operationId: "loadBalancersAddDroplets",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: toWire(body, "loadBalancers_add_droplets body"),
@@ -386,13 +356,7 @@ export function loadBalancersRemoveDroplets(
         method: "DELETE",
         path: `/v2/load_balancers/${encodePathSegment(lbId, "lb_id")}/droplets`,
         operationId: "loadBalancersRemoveDroplets",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: toWire(body, "loadBalancers_remove_droplets body"),
@@ -436,13 +400,7 @@ export function loadBalancersAddForwardingRules(
         method: "POST",
         path: `/v2/load_balancers/${encodePathSegment(lbId, "lb_id")}/forwarding_rules`,
         operationId: "loadBalancersAddForwardingRules",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -490,13 +448,7 @@ export function loadBalancersRemoveForwardingRules(
         method: "DELETE",
         path: `/v2/load_balancers/${encodePathSegment(lbId, "lb_id")}/forwarding_rules`,
         operationId: "loadBalancersRemoveForwardingRules",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

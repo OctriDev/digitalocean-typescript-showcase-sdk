@@ -44,13 +44,7 @@ export function monitoringGetDatabaseMysqlLoad(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/load`,
         operationId: "monitoringGetDatabaseMysqlLoad",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -63,10 +57,10 @@ export function monitoringGetDatabaseMysqlLoad(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -101,13 +95,7 @@ export function monitoringGetDatabaseMysqlMemoryUsage(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/memory_usage`,
         operationId: "monitoringGetDatabaseMysqlMemoryUsage",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -119,10 +107,10 @@ export function monitoringGetDatabaseMysqlMemoryUsage(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -157,13 +145,7 @@ export function monitoringGetDatabaseMysqlDiskUsage(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/disk_usage`,
         operationId: "monitoringGetDatabaseMysqlDiskUsage",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -175,10 +157,10 @@ export function monitoringGetDatabaseMysqlDiskUsage(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -211,13 +193,7 @@ export function monitoringGetDatabaseMysqlThreadsConnected(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/threads_connected`,
         operationId: "monitoringGetDatabaseMysqlThreadsConnected",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -228,10 +204,10 @@ export function monitoringGetDatabaseMysqlThreadsConnected(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -264,13 +240,7 @@ export function monitoringGetDatabaseMysqlThreadsCreatedRate(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/threads_created_rate`,
         operationId: "monitoringGetDatabaseMysqlThreadsCreatedRate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -281,10 +251,10 @@ export function monitoringGetDatabaseMysqlThreadsCreatedRate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -317,13 +287,7 @@ export function monitoringGetDatabaseMysqlThreadsActive(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/threads_active`,
         operationId: "monitoringGetDatabaseMysqlThreadsActive",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -334,10 +298,10 @@ export function monitoringGetDatabaseMysqlThreadsActive(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -370,13 +334,7 @@ export function monitoringGetDatabaseMysqlIndexVsSequentialReads(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/index_vs_sequential_reads`,
         operationId: "monitoringGetDatabaseMysqlIndexVsSequentialReads",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -387,10 +345,10 @@ export function monitoringGetDatabaseMysqlIndexVsSequentialReads(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -425,13 +383,7 @@ export function monitoringGetDatabaseMysqlOpRates(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/op_rates`,
         operationId: "monitoringGetDatabaseMysqlOpRates",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -443,10 +395,10 @@ export function monitoringGetDatabaseMysqlOpRates(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -483,13 +435,7 @@ export function monitoringGetDatabaseMysqlSchemaThroughput(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/schema_throughput`,
         operationId: "monitoringGetDatabaseMysqlSchemaThroughput",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -502,10 +448,10 @@ export function monitoringGetDatabaseMysqlSchemaThroughput(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -542,13 +488,7 @@ export function monitoringGetDatabaseMysqlSchemaLatency(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/schema_latency`,
         operationId: "monitoringGetDatabaseMysqlSchemaLatency",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -561,10 +501,10 @@ export function monitoringGetDatabaseMysqlSchemaLatency(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }

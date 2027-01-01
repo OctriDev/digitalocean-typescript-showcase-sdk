@@ -15,9 +15,6 @@ import {
 
 import { checkDroplet } from "./shared-droplet";
 
-/**
- * Typed representation of the `DropletCreate` API schema.
- */
 export interface DropletCreate {
   /**
    * The slug identifier for the region that you wish to deploy the Droplet in. If the specific
@@ -137,9 +134,6 @@ export interface DropletCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DropletCreateRequest` API schema.
- */
 export interface DropletCreateRequest {
   /**
    * The slug identifier for the region that you wish to deploy the Droplet in. If the specific

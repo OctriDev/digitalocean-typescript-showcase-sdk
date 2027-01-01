@@ -51,11 +51,11 @@ export function vpcRoutesList(
     async () => {
       validateUuid("vpc_uuid", vpcUuid);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -63,13 +63,7 @@ export function vpcRoutesList(
         method: "GET",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/routes`,
         operationId: "vpcRoutesList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -79,14 +73,17 @@ export function vpcRoutesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAllVpcRoutes), "AllVpcRoutes") as AllVpcRoutes,
+            fromWire(
+              checkResponse(response.data, checkAllVpcRoutes),
+              "AllVpcRoutes",
+            ) as AllVpcRoutes,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -121,11 +118,11 @@ export function vpcSubnetRoutesList(
 
       validateUuid("subnet_uuid", subnetUuid);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -133,13 +130,7 @@ export function vpcSubnetRoutesList(
         method: "GET",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets/${encodePathSegment(subnetUuid, "subnet_uuid")}/routes`,
         operationId: "vpcSubnetRoutesList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -149,17 +140,17 @@ export function vpcSubnetRoutesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllVpcSubnetRoutes),
+              checkResponse(response.data, checkAllVpcSubnetRoutes),
               "AllVpcSubnetRoutes",
             ) as AllVpcSubnetRoutes,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -201,15 +192,7 @@ export function vpcSubnetRoutesCreate(
         method: "POST",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets/${encodePathSegment(subnetUuid, "subnet_uuid")}/routes`,
         operationId: "vpcSubnetRoutesCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -220,13 +203,14 @@ export function vpcSubnetRoutesCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkSingleRoute), "SingleRoute") as SingleRoute,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkSingleRoute), "SingleRoute") as SingleRoute,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -269,15 +253,7 @@ export function vpcSubnetRoutesUpdate(
         method: "PATCH",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets/${encodePathSegment(subnetUuid, "subnet_uuid")}/routes/${encodePathSegment(routeUuid, "route_uuid")}`,
         operationId: "vpcSubnetRoutesUpdate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -287,13 +263,14 @@ export function vpcSubnetRoutesUpdate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkSingleRoute), "SingleRoute") as SingleRoute,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkSingleRoute), "SingleRoute") as SingleRoute,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -332,13 +309,7 @@ export function vpcSubnetRoutesDelete(
         method: "DELETE",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets/${encodePathSegment(subnetUuid, "subnet_uuid")}/routes/${encodePathSegment(routeUuid, "route_uuid")}`,
         operationId: "vpcSubnetRoutesDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

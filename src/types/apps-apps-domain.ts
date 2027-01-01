@@ -7,40 +7,29 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkAppDomainSpec } from "./apps-app-domain";
 
-/**
- * Typed representation of the `AppsDomain` API schema.
- */
 export interface AppsDomain {
   /**
-   * Optional `string` value serialized in the `id` wire field.
+   * The ID of the domain
    *
    * @example "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
    */
   id?: string;
   /**
-   * Optional enumerated value serialized in the `phase` wire field.
-   *
    * @example "ACTIVE"
    */
   phase?: AppsDomainPhase;
-  /**
-   * Optional object value serialized in the `progress` wire field.
-   */
   progress?: AppsDomainProgress;
-  /**
-   * Optional object value serialized in the `spec` wire field.
-   */
   spec?: AppDomainSpec;
   /**
-   * Optional array value serialized in the `validations` wire field.
+   * List of TXT validation records
    */
   validations?: AppDomainValidation[];
   /**
-   * Optional `boolean` value serialized in the `rotate_validation_records` wire field.
+   * Validation values have changed and require manual intervention
    */
   rotateValidationRecords?: boolean;
   /**
-   * Optional `date-time`-formatted value serialized in the `certificate_expires_at` wire field.
+   * Current SSL certificate expiration time
    *
    * @example "2024-01-29T23:59:59Z"
    */
@@ -61,12 +50,9 @@ export type AppsDomainPhase =
   | "ERROR"
   | (string & {});
 
-/**
- * Typed representation of the `AppsDomainProgress` API schema.
- */
 export interface AppsDomainProgress {
   /**
-   * Optional array value serialized in the `steps` wire field.
+   * The steps of the domain's progress
    */
   steps?: { [key: string]: unknown }[];
   [key: string]: any;

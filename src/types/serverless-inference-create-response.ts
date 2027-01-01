@@ -3,7 +3,7 @@
 
 import type { ResponseUsage } from "./serverless-inference";
 
-import type { ChatCompletionTokenLogprob } from "./shared-chat-shared";
+import type { ChatCompletionTokenLogprob } from "./shared-chat";
 
 import {
   type ResponseCheck,
@@ -13,7 +13,7 @@ import {
   requireFields,
 } from "../response-checks";
 
-import { checkChatCompletionTokenLogprob } from "./shared-chat-shared";
+import { checkChatCompletionTokenLogprob } from "./shared-chat";
 
 import { checkResponseUsage } from "./serverless-inference";
 
@@ -148,14 +148,9 @@ export type CreateResponseRequestToolChoice =
   | (string & {})
   | {
       /**
-       * Required enumerated value serialized in the `type` wire field.
-       *
        * @example "function"
        */
       type: "function" | (string & {});
-      /**
-       * Required object value serialized in the `function` wire field.
-       */
       function: {
         /**
          * The name of the function to call.
@@ -430,9 +425,6 @@ export interface CreateResponseStreamResponse {
              * @example "function"
              */
             type: "function" | (string & {});
-            /**
-             * Required object value serialized in the `function` wire field.
-             */
             function: {
               /**
                * The name of the function to call.

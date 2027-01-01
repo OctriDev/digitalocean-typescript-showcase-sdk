@@ -85,15 +85,15 @@ export function inferenceCreateResponse(
 ): SdkPromise<SdkResource<CreateResponseResponse>> {
   return sdkPromise(
     async () => {
-      if (maxOutputTokens != null) {
+      if (maxOutputTokens !== undefined && maxOutputTokens !== null) {
         validateRange("max_output_tokens", maxOutputTokens, { min: 1 });
       }
 
-      if (temperature != null) {
+      if (temperature !== undefined && temperature !== null) {
         validateRange("temperature", temperature, { min: 0, max: 2 });
       }
 
-      if (topP != null) {
+      if (topP !== undefined && topP !== null) {
         validateRange("top_p", topP, { min: 0, max: 1 });
       }
 
@@ -101,7 +101,7 @@ export function inferenceCreateResponse(
         method: "POST",
         path: `/v1/responses`,
         operationId: "inferenceCreateResponse",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -123,17 +123,17 @@ export function inferenceCreateResponse(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCreateResponseResponse),
+              checkResponse(response.data, checkCreateResponseResponse),
               "CreateResponseResponse",
             ) as CreateResponseResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -258,7 +258,7 @@ export async function* inferenceCreateResponseStream(
     method: "POST",
     path: `/v1/responses`,
     operationId: "inferenceCreateResponseStream",
-    errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError" },
+    errors: "ApiError",
     ...requestOptions,
     body: {
       ..._bodyExtras,
@@ -277,6 +277,7 @@ export async function* inferenceCreateResponseStream(
       stream: true,
     },
     config,
+    errorFrames: true,
     accept: "text/event-stream",
   })) {
     if ((_ev.data as unknown) === "[DONE]") return;

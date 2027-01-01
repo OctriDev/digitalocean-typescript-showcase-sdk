@@ -3,9 +3,6 @@
 
 import type { ApiEvaluationMetric } from "./agent-platform-api-api-evaluation";
 
-/**
- * Typed representation of the `ApiListModelEvaluationMetricsOutput` API schema.
- */
 export interface ApiListModelEvaluationMetricsOutput {
   /**
    * List of model evaluation metrics

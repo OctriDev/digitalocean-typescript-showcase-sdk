@@ -43,29 +43,23 @@ export function databasesListBackups(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/backups`,
         operationId: "databasesListBackups",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseBackups),
+              checkResponse(response.data, checkDatabaseBackups),
               "DatabaseBackups",
             ) as DatabaseBackups,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

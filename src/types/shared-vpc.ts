@@ -3,9 +3,6 @@
 
 import type { Urn } from "./shared";
 
-/**
- * Typed representation of the `VpcMember` API schema.
- */
 export interface VpcMember {
   /**
    * The name of the resource.
@@ -30,9 +27,6 @@ export interface VpcMember {
 
 export type VpcPeering = VpcPeeringBase & VpcPeeringCreate & VpcPeeringUpdatable;
 
-/**
- * Typed representation of the `VpcPeeringBase` API schema.
- */
 export interface VpcPeeringBase {
   /**
    * A unique ID that can be used to identify and reference the VPC peering.
@@ -55,9 +49,6 @@ export interface VpcPeeringBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VpcPeeringCreate` API schema.
- */
 export interface VpcPeeringCreate {
   /**
    * An array of the two peered VPCs IDs.
@@ -68,9 +59,6 @@ export interface VpcPeeringCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VpcPeeringUpdatable` API schema.
- */
 export interface VpcPeeringUpdatable {
   /**
    * The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and dashes.

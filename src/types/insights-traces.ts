@@ -119,28 +119,20 @@ export type TracesFilterValue =
   | (string | number | boolean)[]
   | {
       /**
-       * Required enumerated value serialized in the `type` wire field.
-       *
        * @example "number"
        */
       type: "string" | "number" | "bool" | (string & {});
       /**
-       * Required API value serialized in the `value` wire field.
-       *
        * @example 500000000
        */
       value: string | number | boolean;
     }
   | {
       /**
-       * Required enumerated value serialized in the `type` wire field.
-       *
        * @example "string_array"
        */
       type: "string_array" | (string & {});
       /**
-       * Required array value serialized in the `value` wire field.
-       *
        * @example ["checkout-api","payments-api"]
        */
       value: string[];

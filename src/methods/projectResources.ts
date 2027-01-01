@@ -47,11 +47,11 @@ export function projectsListResources(
     async () => {
       validateUuid("project_id", projectId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -59,13 +59,7 @@ export function projectsListResources(
         method: "GET",
         path: `/v2/projects/${encodePathSegment(projectId, "project_id")}/resources`,
         operationId: "projectsListResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -75,17 +69,17 @@ export function projectsListResources(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkResourcesList),
+              checkResponse(response.data, checkResourcesList),
               "ResourcesList",
             ) as ResourcesList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -120,13 +114,7 @@ export function projectsAssignResources(
         method: "POST",
         path: `/v2/projects/${encodePathSegment(projectId, "project_id")}/resources`,
         operationId: "projectsAssignResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -136,13 +124,13 @@ export function projectsAssignResources(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AssignedResourcesList") as AssignedResourcesList,
+          response,
+          () => fromWire(response.data, "AssignedResourcesList") as AssignedResourcesList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -164,28 +152,22 @@ export function projectsListResourcesDefault(
         method: "GET",
         path: `/v2/projects/default/resources`,
         operationId: "projectsListResourcesDefault",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkResourcesList),
+              checkResponse(response.data, checkResourcesList),
               "ResourcesList",
             ) as ResourcesList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -215,13 +197,7 @@ export function projectsAssignResourcesDefault(
         method: "POST",
         path: `/v2/projects/default/resources`,
         operationId: "projectsAssignResourcesDefault",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -230,13 +206,13 @@ export function projectsAssignResourcesDefault(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AssignedResourcesList") as AssignedResourcesList,
+          response,
+          () => fromWire(response.data, "AssignedResourcesList") as AssignedResourcesList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

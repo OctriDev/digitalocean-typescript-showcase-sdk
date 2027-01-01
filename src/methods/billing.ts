@@ -48,21 +48,15 @@ export function balanceGet(
         method: "GET",
         path: `/v2/customers/my/balance`,
         operationId: "balanceGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "Balance") as Balance),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "Balance") as Balance),
+        response.data,
       ),
   );
 }
@@ -82,24 +76,18 @@ export function prepaymentConfigGet(
         method: "GET",
         path: `/v2/customers/my/prepayment_config`,
         operationId: "prepaymentConfigGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "PrepaymentConfigResponse") as PrepaymentConfigResponse,
+          response,
+          () => fromWire(response.data, "PrepaymentConfigResponse") as PrepaymentConfigResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -119,24 +107,18 @@ export function prepaymentStatusGet(
         method: "GET",
         path: `/v2/customers/my/prepayment_status`,
         operationId: "prepaymentStatusGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "PrepaymentStatusResponse") as PrepaymentStatusResponse,
+          response,
+          () => fromWire(response.data, "PrepaymentStatusResponse") as PrepaymentStatusResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -156,28 +138,22 @@ export function billingHistoryList(
         method: "GET",
         path: `/v2/customers/my/billing_history`,
         operationId: "billingHistoryList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBillingHistoryResponse),
+              checkResponse(response.data, checkBillingHistoryResponse),
               "BillingHistoryResponse",
             ) as BillingHistoryResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -202,11 +178,11 @@ export function invoicesList(
 ): SdkPromise<SdkResource<Invoices>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -214,7 +190,7 @@ export function invoicesList(
         method: "GET",
         path: `/v2/customers/my/invoices`,
         operationId: "invoicesList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -224,13 +200,13 @@ export function invoicesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkInvoices), "Invoices") as Invoices,
+          response,
+          () => fromWire(checkResponse(response.data, checkInvoices), "Invoices") as Invoices,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -257,11 +233,11 @@ export function invoicesGetByUuid(
 ): SdkPromise<SdkResource<Invoice>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -269,13 +245,7 @@ export function invoicesGetByUuid(
         method: "GET",
         path: `/v2/customers/my/invoices/${encodePathSegment(invoiceUuid, "invoice_uuid")}`,
         operationId: "invoicesGetByUuid",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -285,13 +255,13 @@ export function invoicesGetByUuid(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkInvoice), "Invoice") as Invoice,
+          response,
+          () => fromWire(checkResponse(response.data, checkInvoice), "Invoice") as Invoice,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -318,18 +288,12 @@ export function invoicesGetCsvByUuid(
         method: "GET",
         path: `/v2/customers/my/invoices/${encodePathSegment(invoiceUuid, "invoice_uuid")}/csv`,
         operationId: "invoicesGetCsvByUuid",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "text",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -355,13 +319,7 @@ export function invoicesGetPdfByUuid(
         method: "GET",
         path: `/v2/customers/my/invoices/${encodePathSegment(invoiceUuid, "invoice_uuid")}/pdf`,
         operationId: "invoicesGetPdfByUuid",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder,
         ...requestOptions,
         config,
@@ -393,21 +351,15 @@ export function invoicesGetSummaryByUuid(
         method: "GET",
         path: `/v2/customers/my/invoices/${encodePathSegment(invoiceUuid, "invoice_uuid")}/summary`,
         operationId: "invoicesGetSummaryByUuid",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "InvoiceSummary") as InvoiceSummary),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "InvoiceSummary") as InvoiceSummary),
+        response.data,
       ),
   );
 }
@@ -433,11 +385,11 @@ function _billingInsightsList(
 
       validateDate("end_date", endDate);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -448,13 +400,7 @@ function _billingInsightsList(
           `/insights/${encodePathSegment(startDate, "start_date", "date")}` +
           `/${encodePathSegment(endDate, "end_date", "date")}`,
         operationId: "billingInsightsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -464,17 +410,17 @@ function _billingInsightsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBillingInsights),
+              checkResponse(response.data, checkBillingInsights),
               "BillingInsights",
             ) as BillingInsights,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -509,7 +455,8 @@ export async function* billingInsightsList(
     const _items = _page.dataPoints ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    if (_page.totalPages != null && _pageNumber >= _page.totalPages) break;
+    const _total = _page.totalPages ?? null;
+    if (_total !== null && _pageNumber >= _total) break;
     _pageNumber += 1;
   }
 }
@@ -529,12 +476,10 @@ export async function* billingInsightsListPages(
     const _items = _page.dataPoints ?? [];
     if (_items.length === 0) break;
     const _next = _pageNumber + 1;
-    const _hasMore =
-      _next != null &&
-      _next !== _pageNumber &&
-      (_page.totalPages == null || _next <= _page.totalPages);
+    const _total = _page.totalPages ?? null;
+    const _hasMore = _total === null || _next <= _total;
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore) break;
     _pageNumber = _next;
   }
 }

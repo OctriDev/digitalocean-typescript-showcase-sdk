@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkAppSpec } from "./apps-app-spec";
 
-/**
- * Typed representation of the `AppProposeRequest` API schema.
- */
 export interface AppProposeRequest {
   /**
    * The desired configuration of an application.
@@ -24,9 +21,6 @@ export interface AppProposeRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppProposeResponse` API schema.
- */
 export interface AppProposeResponse {
   /**
    * Indicates whether the app is a static app.

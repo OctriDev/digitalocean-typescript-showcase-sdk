@@ -11,9 +11,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkDedicatedInference } from "./dedicated-inference-shared";
 
-/**
- * Typed representation of the `DedicatedInferenceCreateRequestRequest` API schema.
- */
 export interface DedicatedInferenceCreateRequestRequest {
   /**
    * Structured configuration for a Dedicated Inference deployment.
@@ -28,9 +25,6 @@ export interface DedicatedInferenceCreateRequestRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DedicatedInferenceProvisioning` API schema.
- */
 export interface DedicatedInferenceProvisioning {
   /**
    * A Dedicated Inference instance.

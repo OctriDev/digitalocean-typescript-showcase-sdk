@@ -23,18 +23,18 @@ export function appsListRegions(
         method: "GET",
         path: `/v2/apps/regions`,
         operationId: "appsListRegions",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AppsListRegionsResponse") as AppsListRegionsResponse,
+          response,
+          () => fromWire(response.data, "AppsListRegionsResponse") as AppsListRegionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

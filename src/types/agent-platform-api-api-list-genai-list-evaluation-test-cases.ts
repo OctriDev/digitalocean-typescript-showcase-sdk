@@ -3,9 +3,6 @@
 
 import type { ApiEvaluationTestCase } from "./agent-platform-api-api-evaluation";
 
-/**
- * Typed representation of the `ApiListEvaluationTestCasesOutput` API schema.
- */
 export interface ApiListEvaluationTestCasesOutput {
   /**
    * Alternative way of authentication for internal usage only - should not be exposed to public api

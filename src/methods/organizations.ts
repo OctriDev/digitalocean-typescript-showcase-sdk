@@ -38,15 +38,7 @@ export function organizationsCreateTeam(
         method: "POST",
         path: `/v2/organizations/team`,
         operationId: "organizationsCreateTeam",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "412": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -56,10 +48,10 @@ export function organizationsCreateTeam(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkCreateTeamResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkCreateTeamResponse)),
+        response.data,
       ),
   );
 }
@@ -79,25 +71,18 @@ export function organizationsListTeams(
         method: "GET",
         path: `/v2/organizations/teams`,
         operationId: "organizationsListTeams",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "412": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkListTeams), "ListTeams") as ListTeams,
+          response,
+          () => fromWire(checkResponse(response.data, checkListTeams), "ListTeams") as ListTeams,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

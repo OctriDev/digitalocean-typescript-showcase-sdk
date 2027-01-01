@@ -17,21 +17,9 @@ import { checkAppComponentBase } from "./apps-app-component";
 
 export type AppServiceSpec = AppComponentBase &
   AppComponentInstanceBase & {
-    /**
-     * Optional API value serialized in the `autoscaling` wire field.
-     */
     autoscaling?: AppAutoscalingSpecService;
-    /**
-     * Optional API value serialized in the `cors` wire field.
-     */
     cors?: AppsCorsPolicy & unknown & unknown;
-    /**
-     * Optional object value serialized in the `health_check` wire field.
-     */
     healthCheck?: AppServiceSpecHealthCheck;
-    /**
-     * Optional object value serialized in the `liveness_health_check` wire field.
-     */
     livenessHealthCheck?: AppHealthCheckSpec;
     /**
      * The protocol which the service uses to serve traffic on the http_port.
@@ -59,9 +47,6 @@ export type AppServiceSpec = AppComponentBase &
      * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
      */
     routes?: AppRouteSpec[];
-    /**
-     * Optional object value serialized in the `termination` wire field.
-     */
     termination?: AppServiceSpecTermination;
     [key: string]: any;
   };
@@ -72,9 +57,6 @@ export const checkAppServiceSpec: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name"]);
 };
 
-/**
- * Typed representation of the `AppServiceSpecHealthCheck` API schema.
- */
 export interface AppServiceSpecHealthCheck {
   /**
    * The number of failed health checks before considered unhealthy.
@@ -121,9 +103,6 @@ export interface AppServiceSpecHealthCheck {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppServiceSpecTermination` API schema.
- */
 export interface AppServiceSpecTermination {
   /**
    * The number of seconds to wait between selecting a container instance for termination and

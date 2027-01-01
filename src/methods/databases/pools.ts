@@ -48,29 +48,23 @@ export function databasesListConnectionPools(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/pools`,
         operationId: "databasesListConnectionPools",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkConnectionPools),
+              checkResponse(response.data, checkConnectionPools),
               "ConnectionPools",
             ) as ConnectionPools,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -136,13 +130,7 @@ export function databasesAddConnectionPool(
         method: "POST",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/pools`,
         operationId: "databasesAddConnectionPool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -160,17 +148,17 @@ export function databasesAddConnectionPool(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkConnectionPoolResponse),
+              checkResponse(response.data, checkConnectionPoolResponse),
               "ConnectionPoolResponse",
             ) as ConnectionPoolResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -203,29 +191,23 @@ export function databasesGetConnectionPool(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/pools/${encodePathSegment(poolName, "pool_name")}`,
         operationId: "databasesGetConnectionPool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkConnectionPoolResponse),
+              checkResponse(response.data, checkConnectionPoolResponse),
               "ConnectionPoolResponse",
             ) as ConnectionPoolResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -275,13 +257,7 @@ export function databasesUpdateConnectionPool(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/pools/${encodePathSegment(poolName, "pool_name")}`,
         operationId: "databasesUpdateConnectionPool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -326,13 +302,7 @@ export function databasesDeleteConnectionPool(
         method: "DELETE",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/pools/${encodePathSegment(poolName, "pool_name")}`,
         operationId: "databasesDeleteConnectionPool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

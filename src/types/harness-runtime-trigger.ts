@@ -90,14 +90,10 @@ export interface Trigger {
    */
   cron?: CronConfig;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-07-27T12:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2026-07-27T12:00:00Z"
    */
   updatedAt?: string;
@@ -109,14 +105,10 @@ export interface Trigger {
  */
 export interface TriggerExecution {
   /**
-   * Optional `string` value serialized in the `execution_id` wire field.
-   *
    * @example "7c1f9e2a-3b4c-5d6e-7f80-91a2b3c4d5e6"
    */
   executionId?: string;
   /**
-   * Optional `string` value serialized in the `trigger_id` wire field.
-   *
    * @example "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
    */
   triggerId?: string;
@@ -142,14 +134,10 @@ export interface TriggerExecution {
    */
   failureReason?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-07-27T12:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2026-07-27T12:00:05Z"
    */
   updatedAt?: string;

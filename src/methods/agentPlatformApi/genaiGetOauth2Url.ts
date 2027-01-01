@@ -13,10 +13,6 @@ import {
   ApiCreateScenarioSetUploadPresignedUrlsInputPublic,
 } from "../../types/agent-platform-api-api-create";
 import {
-  ApiDropboxOauth2GetTokensInput,
-  ApiDropboxOauth2GetTokensOutput,
-} from "../../types/agent-platform-api-api-dropbox";
-import {
   ApiGenerateOauth2URLOutput,
   ApiGenerateScenarioSetInputPublic,
   ApiGenerateScenarioSetOutput,
@@ -29,7 +25,10 @@ import {
   ApiListScenarioSetsOutput,
   ApiListScenariosOutput,
 } from "../../types/agent-platform-api-api-list";
-import { ApiGetOpenAIAPIKeyOutput } from "../../types/agent-platform-api-api-get";
+import {
+  ApiGetOpenAIAPIKeyOutput,
+  ApiGetScenarioSetOutput,
+} from "../../types/agent-platform-api-api-get";
 import {
   ApiUpdateOpenAIAPIKeyInputPublic,
   ApiUpdateOpenAIAPIKeyOutput,
@@ -46,60 +45,6 @@ import {
   sdkResource,
   toWire,
 } from "../../client";
-
-export type GenaiCreateOauth2DropboxTokensError = ApiError;
-
-export type GenaiCreateOauth2DropboxTokensParams = ApiDropboxOauth2GetTokensInput;
-
-/**
- * To obtain the refresh token, needed for creation of data sources, send a GET request to
- * `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field
- * 'code'
- *
- * @param code - The oauth2 code from google
- * @param redirectUrl - Redirect url
- */
-export function genaiCreateOauth2DropboxTokens(
-  config: ClientConfig,
-  { code, redirectUrl, ..._bodyExtras }: GenaiCreateOauth2DropboxTokensParams = {},
-  requestOptions?: RequestOptions,
-): SdkPromise<SdkResource<ApiDropboxOauth2GetTokensOutput>> {
-  return sdkPromise(
-    () =>
-      sdkRequest<ApiDropboxOauth2GetTokensOutput>({
-        method: "POST",
-        path: `/v2/gen-ai/oauth2/dropbox/tokens`,
-        operationId: "genaiCreateOauth2DropboxTokens",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
-        responseDecoder: "json",
-        ...requestOptions,
-        body: {
-          ..._bodyExtras,
-          code,
-          redirect_url: redirectUrl,
-        },
-        config,
-      }),
-    (_resp) =>
-      sdkResource(
-        sdkDecode(
-          _resp,
-          () =>
-            fromWire(
-              _resp.data,
-              "ApiDropboxOauth2GetTokensOutput",
-            ) as ApiDropboxOauth2GetTokensOutput,
-        ),
-        _resp.data,
-      ),
-  );
-}
 
 export type GenaiGetOauth2UrlError = ApiError;
 
@@ -125,13 +70,7 @@ export function genaiGetOauth2Url(
         method: "GET",
         path: `/v2/gen-ai/oauth2/url`,
         operationId: "genaiGetOauth2Url",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -140,7 +79,7 @@ export function genaiGetOauth2Url(
         },
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -168,13 +107,7 @@ export function genaiListOpenaiApiKeys(
         method: "GET",
         path: `/v2/gen-ai/openai/keys`,
         operationId: "genaiListOpenaiApiKeys",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -183,13 +116,13 @@ export function genaiListOpenaiApiKeys(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListOpenAIAPIKeysOutput") as ApiListOpenAIAPIKeysOutput,
+          response,
+          () => fromWire(response.data, "ApiListOpenAIAPIKeysOutput") as ApiListOpenAIAPIKeysOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -215,13 +148,7 @@ export function genaiCreateOpenaiApiKey(
         method: "POST",
         path: `/v2/gen-ai/openai/keys`,
         operationId: "genaiCreateOpenaiApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -231,13 +158,14 @@ export function genaiCreateOpenaiApiKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiCreateOpenAIAPIKeyOutput") as ApiCreateOpenAIAPIKeyOutput,
+          response,
+          () =>
+            fromWire(response.data, "ApiCreateOpenAIAPIKeyOutput") as ApiCreateOpenAIAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -264,24 +192,18 @@ export function genaiGetOpenaiApiKey(
         method: "GET",
         path: `/v2/gen-ai/openai/keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}`,
         operationId: "genaiGetOpenaiApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiGetOpenAIAPIKeyOutput") as ApiGetOpenAIAPIKeyOutput,
+          response,
+          () => fromWire(response.data, "ApiGetOpenAIAPIKeyOutput") as ApiGetOpenAIAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -317,13 +239,7 @@ export function genaiUpdateOpenaiApiKey(
         method: "PUT",
         path: `/v2/gen-ai/openai/keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}`,
         operationId: "genaiUpdateOpenaiApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -334,13 +250,14 @@ export function genaiUpdateOpenaiApiKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiUpdateOpenAIAPIKeyOutput") as ApiUpdateOpenAIAPIKeyOutput,
+          response,
+          () =>
+            fromWire(response.data, "ApiUpdateOpenAIAPIKeyOutput") as ApiUpdateOpenAIAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -367,24 +284,19 @@ export function genaiDeleteOpenaiApiKey(
         method: "DELETE",
         path: `/v2/gen-ai/openai/keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}`,
         operationId: "genaiDeleteOpenaiApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiDeleteOpenAIAPIKeyOutput") as ApiDeleteOpenAIAPIKeyOutput,
+          response,
+          () =>
+            fromWire(response.data, "ApiDeleteOpenAIAPIKeyOutput") as ApiDeleteOpenAIAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -417,13 +329,7 @@ export function genaiListAgentsByOpenaiKey(
         method: "GET",
         path: `/v2/gen-ai/openai/keys/${encodePathSegment(uuid, "uuid")}/agents`,
         operationId: "genaiListAgentsByOpenaiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -432,17 +338,17 @@ export function genaiListAgentsByOpenaiKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListAgentsByOpenAIKeyOutput",
             ) as ApiListAgentsByOpenAIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -472,13 +378,7 @@ export function genaiListDatacenterRegions(
         method: "GET",
         path: `/v2/gen-ai/regions`,
         operationId: "genaiListDatacenterRegions",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -487,13 +387,13 @@ export function genaiListDatacenterRegions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListRegionsOutput") as ApiListRegionsOutput,
+          response,
+          () => fromWire(response.data, "ApiListRegionsOutput") as ApiListRegionsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -543,13 +443,7 @@ export function genaiListScenarioLibrary(
         method: "GET",
         path: `/v2/gen-ai/scenario_library`,
         operationId: "genaiListScenarioLibrary",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -562,14 +456,14 @@ export function genaiListScenarioLibrary(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ApiListScenarioLibraryOutput") as ApiListScenarioLibraryOutput,
+            fromWire(response.data, "ApiListScenarioLibraryOutput") as ApiListScenarioLibraryOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -607,13 +501,7 @@ export function genaiCreateScenarioSetFromLibrary(
         method: "POST",
         path: `/v2/gen-ai/scenario_library/${encodePathSegment(libraryScenarioUuid, "library_scenario_uuid")}/create_scenario_set`,
         operationId: "genaiCreateScenarioSetFromLibrary",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -623,17 +511,17 @@ export function genaiCreateScenarioSetFromLibrary(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateScenarioSetFromLibraryOutput",
             ) as ApiCreateScenarioSetFromLibraryOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -693,13 +581,7 @@ export function genaiListScenarioLibraryScenarios(
         method: "GET",
         path: `/v2/gen-ai/scenario_library/${encodePathSegment(libraryScenarioUuid, "library_scenario_uuid")}/scenarios`,
         operationId: "genaiListScenarioLibraryScenarios",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -711,13 +593,13 @@ export function genaiListScenarioLibraryScenarios(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListScenariosOutput") as ApiListScenariosOutput,
+          response,
+          () => fromWire(response.data, "ApiListScenariosOutput") as ApiListScenariosOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -808,13 +690,7 @@ export function genaiListScenarioSets(
         method: "GET",
         path: `/v2/gen-ai/scenario_sets`,
         operationId: "genaiListScenarioSets",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -828,13 +704,13 @@ export function genaiListScenarioSets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListScenarioSetsOutput") as ApiListScenarioSetsOutput,
+          response,
+          () => fromWire(response.data, "ApiListScenarioSetsOutput") as ApiListScenarioSetsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -864,13 +740,7 @@ export function genaiCreateScenarioSet(
         method: "POST",
         path: `/v2/gen-ai/scenario_sets`,
         operationId: "genaiCreateScenarioSet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -881,13 +751,13 @@ export function genaiCreateScenarioSet(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiCreateScenarioSetOutput") as ApiCreateScenarioSetOutput,
+          response,
+          () => fromWire(response.data, "ApiCreateScenarioSetOutput") as ApiCreateScenarioSetOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -915,13 +785,7 @@ export function genaiCreateScenarioSetUploadPresignedUrls(
         method: "POST",
         path: `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`,
         operationId: "genaiCreateScenarioSetUploadPresignedUrls",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -930,17 +794,17 @@ export function genaiCreateScenarioSetUploadPresignedUrls(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateDataSourceFileUploadPresignedUrlsOutput",
             ) as ApiCreateDataSourceFileUploadPresignedUrlsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -977,13 +841,7 @@ export function genaiCreateGeneratedScenarioSet(
         method: "POST",
         path: `/v2/gen-ai/scenario_sets/generate`,
         operationId: "genaiCreateGeneratedScenarioSet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -995,14 +853,52 @@ export function genaiCreateGeneratedScenarioSet(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ApiGenerateScenarioSetOutput") as ApiGenerateScenarioSetOutput,
+            fromWire(response.data, "ApiGenerateScenarioSetOutput") as ApiGenerateScenarioSetOutput,
         ),
-        _resp.data,
+        response.data,
+      ),
+  );
+}
+
+export type GenaiGetScenarioSetError = ApiError;
+
+export interface GenaiGetScenarioSetParams {
+  scenarioSetUuid: string;
+}
+
+/**
+ * To retrieve a scenario set, send a GET request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
+ *
+ * @param scenarioSetUuid - UUID of the scenario set.
+ */
+export function genaiGetScenarioSet(
+  config: ClientConfig,
+  { scenarioSetUuid }: GenaiGetScenarioSetParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<ApiGetScenarioSetOutput>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<ApiGetScenarioSetOutput>({
+        method: "GET",
+        path: `/v2/gen-ai/scenario_sets/${encodePathSegment(scenarioSetUuid, "scenario_set_uuid")}`,
+        operationId: "genaiGetScenarioSet",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ApiGetScenarioSetOutput") as ApiGetScenarioSetOutput,
+        ),
+        response.data,
       ),
   );
 }

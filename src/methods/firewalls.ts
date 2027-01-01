@@ -48,11 +48,11 @@ export function firewallsList(
 ): SdkPromise<SdkResource<ListFirewallsResponse>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -60,7 +60,7 @@ export function firewallsList(
         method: "GET",
         path: `/v2/firewalls`,
         operationId: "firewallsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -70,17 +70,17 @@ export function firewallsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListFirewallsResponse),
+              checkResponse(response.data, checkListFirewallsResponse),
               "ListFirewallsResponse",
             ) as ListFirewallsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -105,29 +105,23 @@ export function firewallsCreate(
         method: "POST",
         path: `/v2/firewalls`,
         operationId: "firewallsCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "firewalls_create body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCreateFirewallResponse),
+              checkResponse(response.data, checkCreateFirewallResponse),
               "CreateFirewallResponse",
             ) as CreateFirewallResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -157,29 +151,23 @@ export function firewallsGet(
         method: "GET",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}`,
         operationId: "firewallsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkGetFirewallResponse),
+              checkResponse(response.data, checkGetFirewallResponse),
               "GetFirewallResponse",
             ) as GetFirewallResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -218,31 +206,24 @@ export function firewallsUpdate(
         method: "PUT",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}`,
         operationId: "firewallsUpdate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "firewalls_update body"),
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPutFirewallResponse),
+              checkResponse(response.data, checkPutFirewallResponse),
               "PutFirewallResponse",
             ) as PutFirewallResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -274,13 +255,7 @@ export function firewallsDelete(
         method: "DELETE",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}`,
         operationId: "firewallsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -323,14 +298,7 @@ export function firewallsAssignDroplets(
         method: "POST",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}/droplets`,
         operationId: "firewallsAssignDroplets",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -377,14 +345,7 @@ export function firewallsDeleteDroplets(
         method: "DELETE",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}/droplets`,
         operationId: "firewallsDeleteDroplets",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -431,14 +392,7 @@ export function firewallsAddTags(
         method: "POST",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}/tags`,
         operationId: "firewallsAddTags",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -485,14 +439,7 @@ export function firewallsDeleteTags(
         method: "DELETE",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}/tags`,
         operationId: "firewallsDeleteTags",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -537,14 +484,7 @@ export function firewallsAddRules(
         method: "POST",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}/rules`,
         operationId: "firewallsAddRules",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: toWire(body, "firewalls_add_rules body"),
@@ -586,14 +526,7 @@ export function firewallsDeleteRules(
         method: "DELETE",
         path: `/v2/firewalls/${encodePathSegment(firewallId, "firewall_id")}/rules`,
         operationId: "firewallsDeleteRules",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: toWire(body, "firewalls_delete_rules body"),

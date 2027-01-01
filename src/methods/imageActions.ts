@@ -44,28 +44,22 @@ export function imageActionsList(
         method: "GET",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}/actions`,
         operationId: "imageActionsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkGetImageActionsResponse),
+              checkResponse(response.data, checkGetImageActionsResponse),
               "GetImageActionsResponse",
             ) as GetImageActionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -102,25 +96,19 @@ export function imageActionsPost(
         method: "POST",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}/actions`,
         operationId: "imageActionsPost",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAction), "Action") as Action,
+          response,
+          () => fromWire(checkResponse(response.data, checkAction), "Action") as Action,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -153,25 +141,19 @@ export function imageActionsGet(
         method: "GET",
         path: `/v2/images/${encodePathSegment(imageId, "image_id")}/actions/${encodePathSegment(actionId, "action_id")}`,
         operationId: "imageActionsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAction), "Action") as Action,
+          response,
+          () => fromWire(checkResponse(response.data, checkAction), "Action") as Action,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

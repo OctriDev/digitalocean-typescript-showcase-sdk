@@ -55,8 +55,6 @@ export interface ApiUpdateLinkedAgentOutput {
    */
   parentAgentUuid?: string;
   /**
-   * Optional `boolean` value serialized in the `rollback` wire field.
-   *
    * @example true
    */
   rollback?: boolean;

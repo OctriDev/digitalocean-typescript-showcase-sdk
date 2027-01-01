@@ -22,22 +22,22 @@ export function inferenceListModels(
         method: "GET",
         path: `/v1/models`,
         operationId: "inferenceListModels",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListModelsResponse),
+              checkResponse(response.data, checkListModelsResponse),
               "ListModelsResponse",
             ) as ListModelsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

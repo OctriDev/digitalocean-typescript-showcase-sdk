@@ -38,22 +38,19 @@ export function databasesListEventsLogs(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/events`,
         operationId: "databasesListEventsLogs",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "EventsLogsResponse") as EventsLogsResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "EventsLogsResponse") as EventsLogsResponse,
+        ),
+        response.data,
       ),
   );
 }

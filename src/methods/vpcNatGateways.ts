@@ -73,11 +73,11 @@ export function vpcnatgatewaysList(
 ): SdkPromise<SdkResource<VpcNatGateways>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -85,7 +85,7 @@ export function vpcnatgatewaysList(
         method: "GET",
         path: `/v2/vpc_nat_gateways`,
         operationId: "vpcnatgatewaysList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -99,17 +99,17 @@ export function vpcnatgatewaysList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVpcNatGateways),
+              checkResponse(response.data, checkVpcNatGateways),
               "VpcNatGateways",
             ) as VpcNatGateways,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -158,7 +158,7 @@ export function vpcnatgatewaysCreate(
         method: "POST",
         path: `/v2/vpc_nat_gateways`,
         operationId: "vpcnatgatewaysCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -175,17 +175,17 @@ export function vpcnatgatewaysCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVpcNatGatewayCreateResponse),
+              checkResponse(response.data, checkVpcNatGatewayCreateResponse),
               "VpcNatGatewayCreateResponse",
             ) as VpcNatGatewayCreateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -212,21 +212,15 @@ export function vpcnatgatewaysGet(
         method: "GET",
         path: `/v2/vpc_nat_gateways/${encodePathSegment(id, "id")}`,
         operationId: "vpcnatgatewaysGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "VpcNatGateway") as VpcNatGateway),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "VpcNatGateway") as VpcNatGateway),
+        response.data,
       ),
   );
 }
@@ -271,13 +265,7 @@ export function vpcnatgatewaysUpdate(
         method: "PUT",
         path: `/v2/vpc_nat_gateways/${encodePathSegment(id, "id")}`,
         operationId: "vpcnatgatewaysUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -291,17 +279,17 @@ export function vpcnatgatewaysUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVpcNatGatewayUpdateResponse),
+              checkResponse(response.data, checkVpcNatGatewayUpdateResponse),
               "VpcNatGatewayUpdateResponse",
             ) as VpcNatGatewayUpdateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -330,13 +318,7 @@ export function vpcnatgatewaysDelete(
         method: "DELETE",
         path: `/v2/vpc_nat_gateways/${encodePathSegment(id, "id")}`,
         operationId: "vpcnatgatewaysDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

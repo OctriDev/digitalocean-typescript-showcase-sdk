@@ -19,24 +19,22 @@ import {
 import { configureClient } from "../../../dist/client.js";
 import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
 import {
-  genaiUpdateKnowledgeBaseDataSource,
-  genaiDeleteKnowledgeBaseDataSource,
-  genaiListIndexingJobsByKnowledgeBase,
-  genaiGetKnowledgeBase,
-  genaiUpdateKnowledgeBase,
-  genaiDeleteKnowledgeBase,
-  genaiCreateModelEvalDatasetUploadPresignedUrls,
-  genaiListModelEvaluationMetrics,
-  genaiListModelEvaluationPresets,
-  genaiGetModelEvaluationPreset,
-  genaiDeleteModelEvaluationPreset,
-  genaiListModelEvaluationRuns,
-  genaiCreateModelEvaluationRun,
-  genaiGetModelEvaluationRun,
-  genaiDeleteModelEvaluationRun,
-  genaiUpdateModelEvaluationRun,
-  genaiCancelModelEvaluationRun,
-} from "../../../dist/methods/agentPlatformApi/genaiUpdateKnowledgeBaseDataSource.js";
+  genaiUpdateScenarioSet,
+  genaiDeleteScenarioSet,
+  genaiGetScenarioSetDownloadUrl,
+  genaiCreateDuplicateScenarioSet,
+  genaiListScenarios,
+  genaiCreateScheduledIndexing,
+  genaiGetScheduledIndexing,
+  genaiDeleteScheduledIndexing,
+  genaiListSimulationRuns,
+  genaiCreateSimulationRun,
+  genaiGetSimulationRun,
+  genaiUpdateSimulationRun,
+  genaiDeleteSimulationRun,
+  genaiPatchCancelSimulationRun,
+  genaiListSimulationEpisodes,
+} from "../../../dist/methods/agentPlatformApi/genaiUpdateScenarioSet.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -48,181 +46,177 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
-  genaiUpdateKnowledgeBaseDataSource: {
-    route: "genai_update_knowledge_base_data_source",
-    endpoint:
-      "PUT /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}",
+  genaiUpdateScenarioSet: {
+    route: "genai_update_scenario_set",
+    endpoint: "PUT /v2/gen-ai/scenario_sets/{scenario_set_uuid}",
     mediaType: "application/json",
-    renamedKeys: ["knowledge_base_data_source"],
+    renamedKeys: ["scenario_set"],
     invoke: (bag) =>
-      genaiUpdateKnowledgeBaseDataSource(config, {
-        chunkingAlgorithm: bag.__body?.["chunking_algorithm"],
-        chunkingOptions: bag.__body?.["chunking_options"],
-        knowledgeBaseUuid: bag["knowledge_base_uuid"],
-        dataSourceUuid: bag["data_source_uuid"],
-      }),
-  },
-  genaiDeleteKnowledgeBaseDataSource: {
-    route: "genai_delete_knowledge_base_data_source",
-    endpoint:
-      "DELETE /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}",
-    mediaType: null,
-    renamedKeys: ["data_source_uuid", "knowledge_base_uuid"],
-    invoke: (bag) =>
-      genaiDeleteKnowledgeBaseDataSource(config, {
-        knowledgeBaseUuid: bag["knowledge_base_uuid"],
-        dataSourceUuid: bag["data_source_uuid"],
-      }),
-  },
-  genaiListIndexingJobsByKnowledgeBase: {
-    route: "genai_list_indexing_jobs_by_knowledge_base",
-    endpoint: "GET /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs",
-    mediaType: null,
-    invoke: (bag) =>
-      genaiListIndexingJobsByKnowledgeBase(config, {
-        knowledgeBaseUuid: bag["knowledge_base_uuid"],
-      }),
-  },
-  genaiGetKnowledgeBase: {
-    route: "genai_get_knowledge_base",
-    endpoint: "GET /v2/gen-ai/knowledge_bases/{uuid}",
-    mediaType: null,
-    renamedKeys: ["database_status", "knowledge_base"],
-    invoke: (bag) => genaiGetKnowledgeBase(config, { uuid: bag["uuid"] }),
-  },
-  genaiUpdateKnowledgeBase: {
-    route: "genai_update_knowledge_base",
-    endpoint: "PUT /v2/gen-ai/knowledge_bases/{uuid}",
-    mediaType: "application/json",
-    renamedKeys: ["knowledge_base"],
-    invoke: (bag) =>
-      genaiUpdateKnowledgeBase(config, {
-        databaseId: bag.__body?.["database_id"],
+      genaiUpdateScenarioSet(config, {
         name: bag.__body?.["name"],
-        projectId: bag.__body?.["project_id"],
-        rerankingConfig: bag.__body?.["reranking_config"],
-        tags: bag.__body?.["tags"],
-        uuid: bag["uuid"],
+        scenarios: bag.__body?.["scenarios"],
+        scenarioSetUuid: bag["scenario_set_uuid"],
       }),
   },
-  genaiDeleteKnowledgeBase: {
-    route: "genai_delete_knowledge_base",
-    endpoint: "DELETE /v2/gen-ai/knowledge_bases/{uuid}",
+  genaiDeleteScenarioSet: {
+    route: "genai_delete_scenario_set",
+    endpoint: "DELETE /v2/gen-ai/scenario_sets/{scenario_set_uuid}",
     mediaType: null,
-    invoke: (bag) => genaiDeleteKnowledgeBase(config, { uuid: bag["uuid"] }),
+    renamedKeys: ["scenario_set_uuid"],
+    invoke: (bag) => genaiDeleteScenarioSet(config, { scenarioSetUuid: bag["scenario_set_uuid"] }),
   },
-  genaiCreateModelEvalDatasetUploadPresignedUrls: {
-    route: "genai_create_model_eval_dataset_upload_presigned_urls",
-    endpoint: "POST /v2/gen-ai/model_evaluation/datasets/file_upload_presigned_urls",
+  genaiGetScenarioSetDownloadUrl: {
+    route: "genai_get_scenario_set_download_url",
+    endpoint: "GET /v2/gen-ai/scenario_sets/{scenario_set_uuid}/download_url",
+    mediaType: null,
+    renamedKeys: ["download_url", "expires_at"],
+    invoke: (bag) =>
+      genaiGetScenarioSetDownloadUrl(config, { scenarioSetUuid: bag["scenario_set_uuid"] }),
+  },
+  genaiCreateDuplicateScenarioSet: {
+    route: "genai_create_duplicate_scenario_set",
+    endpoint: "POST /v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate",
     mediaType: "application/json",
-    renamedKeys: ["request_id"],
+    renamedKeys: ["scenario_set"],
     invoke: (bag) =>
-      genaiCreateModelEvalDatasetUploadPresignedUrls(config, { files: bag.__body?.["files"] }),
+      genaiCreateDuplicateScenarioSet(config, { scenarioSetUuid: bag["scenario_set_uuid"] }),
   },
-  genaiListModelEvaluationMetrics: {
-    route: "genai_list_model_evaluation_metrics",
-    endpoint: "GET /v2/gen-ai/model_evaluation_metrics",
+  genaiListScenarios: {
+    route: "genai_list_scenarios",
+    endpoint: "GET /v2/gen-ai/scenario_sets/{scenario_set_uuid}/scenarios",
     mediaType: null,
-    invoke: () => genaiListModelEvaluationMetrics(config, {}),
-  },
-  genaiListModelEvaluationPresets: {
-    route: "genai_list_model_evaluation_presets",
-    endpoint: "GET /v2/gen-ai/model_evaluation_presets",
-    mediaType: null,
-    invoke: () => genaiListModelEvaluationPresets(config, {}),
-  },
-  genaiGetModelEvaluationPreset: {
-    route: "genai_get_model_evaluation_preset",
-    endpoint: "GET /v2/gen-ai/model_evaluation_presets/{eval_preset_uuid}",
-    mediaType: null,
+    renamedKeys: ["available_sort_by", "available_sort_directions"],
     invoke: (bag) =>
-      genaiGetModelEvaluationPreset(config, { evalPresetUuid: bag["eval_preset_uuid"] }),
-  },
-  genaiDeleteModelEvaluationPreset: {
-    route: "genai_delete_model_evaluation_preset",
-    endpoint: "DELETE /v2/gen-ai/model_evaluation_presets/{eval_preset_uuid}",
-    mediaType: null,
-    invoke: (bag) =>
-      genaiDeleteModelEvaluationPreset(config, { evalPresetUuid: bag["eval_preset_uuid"] }),
-  },
-  genaiListModelEvaluationRuns: {
-    route: "genai_list_model_evaluation_runs",
-    endpoint: "GET /v2/gen-ai/model_evaluation_runs",
-    mediaType: null,
-    renamedKeys: ["available_candidate_types", "available_statuses"],
-    invoke: (bag) =>
-      genaiListModelEvaluationRuns(config, {
-        evalPresetUuid: bag["eval_preset_uuid"],
-        status: bag["status"],
+      genaiListScenarios(config, {
+        scenarioSetUuid: bag["scenario_set_uuid"],
         page: bag["page"],
         perPage: bag["per_page"],
-        statuses: bag["statuses"],
-        candidateTypes: bag["candidate_types"],
         search: bag["search"],
         sortBy: bag["sort_by"],
         sortDirection: bag["sort_direction"],
       }),
   },
-  genaiCreateModelEvaluationRun: {
-    route: "genai_create_model_evaluation_run",
-    endpoint: "POST /v2/gen-ai/model_evaluation_runs",
+  genaiCreateScheduledIndexing: {
+    route: "genai_create_scheduled_indexing",
+    endpoint: "POST /v2/gen-ai/scheduled-indexing",
     mediaType: "application/json",
-    renamedKeys: ["eval_run_uuid"],
+    renamedKeys: ["indexing_info"],
     invoke: (bag) =>
-      genaiCreateModelEvaluationRun(config, {
-        candidateInferenceConfig: bag.__body?.["candidate_inference_config"],
-        candidateModelName: bag.__body?.["candidate_model_name"],
-        candidateModelSource: bag.__body?.["candidate_model_source"],
-        candidateModelUuid: bag.__body?.["candidate_model_uuid"],
-        datasetUuid: bag.__body?.["dataset_uuid"],
-        epochs: bag.__body?.["epochs"],
-        evalPresetUuid: bag.__body?.["eval_preset_uuid"],
-        judgeModelUuid: bag.__body?.["judge_model_uuid"],
-        metricUuids: bag.__body?.["metric_uuids"],
-        name: bag.__body?.["name"],
-        presetName: bag.__body?.["preset_name"],
-        presetSaveSections: bag.__body?.["preset_save_sections"],
-        saveAsPreset: bag.__body?.["save_as_preset"],
-        source: bag.__body?.["source"],
-        starMetric: bag.__body?.["star_metric"],
+      genaiCreateScheduledIndexing(config, {
+        days: bag.__body?.["days"],
+        knowledgeBaseUuid: bag.__body?.["knowledge_base_uuid"],
+        time: bag.__body?.["time"],
       }),
   },
-  genaiGetModelEvaluationRun: {
-    route: "genai_get_model_evaluation_run",
-    endpoint: "GET /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}",
+  genaiGetScheduledIndexing: {
+    route: "genai_get_scheduled_indexing",
+    endpoint: "GET /v2/gen-ai/scheduled-indexing/knowledge-base/{knowledge_base_uuid}",
     mediaType: null,
+    renamedKeys: ["indexing_info"],
     invoke: (bag) =>
-      genaiGetModelEvaluationRun(config, {
-        evalRunUuid: bag["eval_run_uuid"],
+      genaiGetScheduledIndexing(config, { knowledgeBaseUuid: bag["knowledge_base_uuid"] }),
+  },
+  genaiDeleteScheduledIndexing: {
+    route: "genai_delete_scheduled_indexing",
+    endpoint: "DELETE /v2/gen-ai/scheduled-indexing/{uuid}",
+    mediaType: null,
+    renamedKeys: ["indexing_info"],
+    invoke: (bag) => genaiDeleteScheduledIndexing(config, { uuid: bag["uuid"] }),
+  },
+  genaiListSimulationRuns: {
+    route: "genai_list_simulation_runs",
+    endpoint: "GET /v2/gen-ai/simulation_runs",
+    mediaType: null,
+    renamedKeys: [
+      "available_sort_by",
+      "available_sort_directions",
+      "available_statuses",
+      "simulation_runs",
+    ],
+    invoke: (bag) =>
+      genaiListSimulationRuns(config, {
+        scenarioSetUuid: bag["scenario_set_uuid"],
         page: bag["page"],
         perPage: bag["per_page"],
+        statuses: bag["statuses"],
+        search: bag["search"],
+        sortBy: bag["sort_by"],
+        sortDirection: bag["sort_direction"],
       }),
   },
-  genaiDeleteModelEvaluationRun: {
-    route: "genai_delete_model_evaluation_run",
-    endpoint: "DELETE /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}",
-    mediaType: null,
-    invoke: (bag) => genaiDeleteModelEvaluationRun(config, { evalRunUuid: bag["eval_run_uuid"] }),
-  },
-  genaiUpdateModelEvaluationRun: {
-    route: "genai_update_model_evaluation_run",
-    endpoint: "PATCH /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}",
+  genaiCreateSimulationRun: {
+    route: "genai_create_simulation_run",
+    endpoint: "POST /v2/gen-ai/simulation_runs",
     mediaType: "application/json",
+    renamedKeys: ["simulation_run"],
     invoke: (bag) =>
-      genaiUpdateModelEvaluationRun(config, {
+      genaiCreateSimulationRun(config, {
+        agentConfig: bag.__body?.["agent_config"],
+        evaluationConfig: bag.__body?.["evaluation_config"],
+        explorationBudget: bag.__body?.["exploration_budget"],
+        judgeModelUuid: bag.__body?.["judge_model_uuid"],
+        maxTurns: bag.__body?.["max_turns"],
         name: bag.__body?.["name"],
-        evalRunUuid: bag["eval_run_uuid"],
+        scenarioSetUuid: bag.__body?.["scenario_set_uuid"],
+        userSimulatorConfig: bag.__body?.["user_simulator_config"],
+        userSimulatorModelUuid: bag.__body?.["user_simulator_model_uuid"],
       }),
   },
-  genaiCancelModelEvaluationRun: {
-    route: "genai_cancel_model_evaluation_run",
-    endpoint: "PUT /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}/cancel",
+  genaiGetSimulationRun: {
+    route: "genai_get_simulation_run",
+    endpoint: "GET /v2/gen-ai/simulation_runs/{run_uuid}",
+    mediaType: null,
+    renamedKeys: ["scenario_results", "simulation_run"],
+    invoke: (bag) => genaiGetSimulationRun(config, { runUuid: bag["run_uuid"] }),
+  },
+  genaiUpdateSimulationRun: {
+    route: "genai_update_simulation_run",
+    endpoint: "PUT /v2/gen-ai/simulation_runs/{run_uuid}",
     mediaType: "application/json",
-    invoke: (bag) => genaiCancelModelEvaluationRun(config, { evalRunUuid: bag["eval_run_uuid"] }),
+    renamedKeys: ["simulation_run"],
+    invoke: (bag) =>
+      genaiUpdateSimulationRun(config, { name: bag.__body?.["name"], runUuid: bag["run_uuid"] }),
+  },
+  genaiDeleteSimulationRun: {
+    route: "genai_delete_simulation_run",
+    endpoint: "DELETE /v2/gen-ai/simulation_runs/{run_uuid}",
+    mediaType: null,
+    renamedKeys: ["run_uuid"],
+    invoke: (bag) => genaiDeleteSimulationRun(config, { runUuid: bag["run_uuid"] }),
+  },
+  genaiPatchCancelSimulationRun: {
+    route: "genai_patch_cancel_simulation_run",
+    endpoint: "PATCH /v2/gen-ai/simulation_runs/{run_uuid}/cancel",
+    mediaType: "application/json",
+    renamedKeys: ["simulation_run"],
+    invoke: (bag) => genaiPatchCancelSimulationRun(config, { runUuid: bag["run_uuid"] }),
+  },
+  genaiListSimulationEpisodes: {
+    route: "genai_list_simulation_episodes",
+    endpoint: "GET /v2/gen-ai/simulation_runs/{run_uuid}/episodes",
+    mediaType: null,
+    renamedKeys: [
+      "available_sort_by",
+      "available_sort_directions",
+      "available_statuses",
+      "available_verdicts",
+    ],
+    invoke: (bag) =>
+      genaiListSimulationEpisodes(config, {
+        runUuid: bag["run_uuid"],
+        scenarioUuid: bag["scenario_uuid"],
+        page: bag["page"],
+        perPage: bag["per_page"],
+        statuses: bag["statuses"],
+        verdicts: bag["verdicts"],
+        search: bag["search"],
+        sortBy: bag["sort_by"],
+        sortDirection: bag["sort_direction"],
+      }),
   },
 };
 
-test("agentPlatformApi/genaiUpdateKnowledgeBaseDataSource methods reach the mock server and decode its responses", async (t) => {
+test("agentPlatformApi/genaiUpdateScenarioSet methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

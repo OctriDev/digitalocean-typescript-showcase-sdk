@@ -35,9 +35,6 @@ export interface AgentManifest {
    * @example "Agent"
    */
   kind?: "Agent" | (string & {});
-  /**
-   * Optional object value serialized in the `metadata` wire field.
-   */
   metadata?: {
     /**
      * Optional team-unique session name: 1-64 chars of letters, digits, '-', '.', '_', starting and
@@ -55,16 +52,11 @@ export interface AgentManifest {
      */
     description?: string;
     /**
-     * Optional object value serialized in the `labels` wire field.
-     *
      * @example {}
      */
     labels?: { [key: string]: string };
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `spec` wire field.
-   */
   spec?: {
     /**
      * Customer-declared tool-execution permission policy (spec.permissions). REQUEST only: the
@@ -89,8 +81,6 @@ export interface AgentManifest {
      */
     runtime: {
       /**
-       * Required enumerated value serialized in the `adapter` wire field.
-       *
        * @example "claude-code"
        */
       adapter:
@@ -113,14 +103,10 @@ export interface AgentManifest {
        */
       custom?: {
         /**
-         * Required `string` value serialized in the `image` wire field.
-         *
          * @example "example.registry/image@sha256:abc"
          */
         image: string;
         /**
-         * Optional array value serialized in the `entrypoint` wire field.
-         *
          * @example ["example"]
          */
         entrypoint?: string[];
@@ -151,9 +137,6 @@ export interface AgentManifest {
       repos?: string[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `sandbox` wire field.
-     */
     sandbox?: {
       /**
        * Optional sandbox template. Empty (or the legacy placeholder "coding") means "no preference": the template derives from the adapter.
@@ -162,8 +145,6 @@ export interface AgentManifest {
        */
       template?: string;
       /**
-       * Optional `boolean` value serialized in the `persistentWorkspace` wire field.
-       *
        * @example true
        */
       persistentWorkspace?: boolean;
@@ -193,8 +174,6 @@ export interface AgentManifest {
        */
       mounts?: {
         /**
-         * Required enumerated value serialized in the `type` wire field.
-         *
          * @example "s3fuse"
          */
         type: "s3fuse" | (string & {});
@@ -205,8 +184,6 @@ export interface AgentManifest {
          */
         path: string;
         /**
-         * Required `string` value serialized in the `bucket` wire field.
-         *
          * @example "my-bucket"
          */
         bucket: string;
@@ -217,8 +194,6 @@ export interface AgentManifest {
          */
         endpoint?: string;
         /**
-         * Optional `boolean` value serialized in the `readOnly` wire field.
-         *
          * @example true
          */
         readOnly?: boolean;
@@ -248,13 +223,8 @@ export interface AgentManifest {
        * can only narrow them.
        */
       egress?: {
-        /**
-         * Optional array value serialized in the `allow` wire field.
-         */
         allow?: {
           /**
-           * Required `string` value serialized in the `host` wire field.
-           *
            * @example "api.example.com"
            */
           host: string;
@@ -293,20 +263,14 @@ export interface AgentManifest {
      */
     model?: {
       /**
-       * Optional `string` value serialized in the `default` wire field.
-       *
        * @example "example"
        */
       default?: string;
       /**
-       * Optional `string` value serialized in the `routing` wire field.
-       *
        * @example "example"
        */
       routing?: string;
       /**
-       * Optional `string` value serialized in the `profile` wire field.
-       *
        * @example "example"
        */
       profile?: string;
@@ -316,9 +280,6 @@ export interface AgentManifest {
      * Accepted, not yet enforced (returns a warning). Exactly one of mcpServers or bundle.
      */
     tools?: {
-      /**
-       * Optional array value serialized in the `mcpServers` wire field.
-       */
       mcpServers?: {
         /**
          * DO-owned catalog reference (catalog form); do.* only, e.g. do.actions. Mutually exclusive with name/url/auth.
@@ -386,8 +347,6 @@ export interface AgentManifest {
         [key: string]: any;
       }[];
       /**
-       * Optional `string` value serialized in the `bundle` wire field.
-       *
        * @example "default"
        */
       bundle?: string;
@@ -457,14 +416,10 @@ export interface AgentManifest {
      */
     memory?: {
       /**
-       * Required `string` value serialized in the `backend` wire field.
-       *
        * @example "example"
        */
       backend: string;
       /**
-       * Optional enumerated value serialized in the `scope` wire field.
-       *
        * @example "tenant"
        */
       scope?: "tenant" | "user" | "agent" | "session" | (string & {});
@@ -479,26 +434,18 @@ export interface AgentManifest {
      */
     secrets?: {
       /**
-       * Required `string` value serialized in the `name` wire field.
-       *
        * @example "example"
        */
       name: string;
       /**
-       * Required enumerated value serialized in the `source` wire field.
-       *
        * @example "oauth"
        */
       source: "oauth" | "tenantSecret" | (string & {});
       /**
-       * Optional `string` value serialized in the `provider` wire field.
-       *
        * @example "openai"
        */
       provider?: string;
       /**
-       * Optional `string` value serialized in the `ref` wire field.
-       *
        * @example "do.actions"
        */
       ref?: string;
@@ -516,35 +463,24 @@ export interface AgentManifest {
       env?: boolean;
       [key: string]: any;
     }[];
-    /**
-     * Optional object value serialized in the `defaults` wire field.
-     */
     defaults?: {
       /**
        * Accepted, not yet enforced (returns a warning). Advisory per-run ceilings, clamped server-side to tenant policy.
        */
       budget?: {
         /**
-         * Optional `number` value serialized in the `maxCostUSD` wire field.
-         *
          * @example 1
          */
         maxCostUsd?: number;
         /**
-         * Optional `integer` value serialized in the `maxSteps` wire field.
-         *
          * @example 1
          */
         maxSteps?: number;
         /**
-         * Optional `int64`-formatted value serialized in the `maxWallClockSeconds` wire field.
-         *
          * @example 1
          */
         maxWallClockSeconds?: number;
         /**
-         * Optional enumerated value serialized in the `onBreach` wire field.
-         *
          * @example "pause"
          */
         onBreach?: "pause" | "humanInput" | "fail" | (string & {});
@@ -557,30 +493,19 @@ export interface AgentManifest {
      */
     serving?: {
       /**
-       * Optional `integer` value serialized in the `minReplicas` wire field.
-       *
        * @example 1
        */
       minReplicas?: number;
       /**
-       * Optional `integer` value serialized in the `maxReplicas` wire field.
-       *
        * @example 1
        */
       maxReplicas?: number;
       /**
-       * Optional `integer` value serialized in the `targetConcurrency` wire field.
-       *
        * @example 1
        */
       targetConcurrency?: number;
-      /**
-       * Optional object value serialized in the `scaleToZero` wire field.
-       */
       scaleToZero?: {
         /**
-         * Optional `int64`-formatted value serialized in the `idleSeconds` wire field.
-         *
          * @example 1
          */
         idleSeconds?: number;

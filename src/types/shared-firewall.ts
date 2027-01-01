@@ -33,18 +33,11 @@ export type Firewall = {
    */
   pendingChanges?: {
     /**
-     * Optional `integer` value serialized in the `droplet_id` wire field.
-     *
      * @example 8043964
      */
     dropletId?: number;
-    /**
-     * Optional `boolean` value serialized in the `removing` wire field.
-     */
     removing?: boolean;
     /**
-     * Optional `string` value serialized in the `status` wire field.
-     *
      * @example "waiting"
      */
     status?: string;
@@ -63,9 +56,6 @@ export type Firewall = {
    * @example [8043964]
    */
   dropletIds?: number[] | null;
-  /**
-   * Optional API value serialized in the `tags` wire field.
-   */
   tags?: ExistingTagsArray & unknown;
   [key: string]: any;
 } & FirewallRules;
@@ -75,13 +65,7 @@ export const checkFirewall: ResponseCheck = (value, path) => {
   checkFirewallRules(value, path);
 };
 
-/**
- * Typed representation of the `FirewallRules` API schema.
- */
 export interface FirewallRules {
-  /**
-   * Optional array value serialized in the `inbound_rules` wire field.
-   */
   inboundRules?:
     | {
         /**
@@ -112,9 +96,6 @@ export interface FirewallRules {
         [key: string]: any;
       }[]
     | null;
-  /**
-   * Optional array value serialized in the `outbound_rules` wire field.
-   */
   outboundRules?:
     | {
         /**
@@ -158,9 +139,6 @@ export const checkFirewallRules: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `FirewallRuleTarget` API schema.
- */
 export interface FirewallRuleTarget {
   /**
    * An array of strings containing the IPv4 addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the firewall will allow traffic.
@@ -186,9 +164,6 @@ export interface FirewallRuleTarget {
    * @example ["41b74c5d-9bd0-5555-5555-a57c495b81a3"]
    */
   kubernetesIds?: string[];
-  /**
-   * Optional API value serialized in the `tags` wire field.
-   */
   tags?: ExistingTagsArray & unknown;
   [key: string]: any;
 }

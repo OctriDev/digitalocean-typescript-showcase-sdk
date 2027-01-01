@@ -7,13 +7,7 @@ import { type ResponseCheck, checkItems } from "../response-checks";
 
 import { checkDatabaseClusterRead } from "./databases-database-shared";
 
-/**
- * Typed representation of the `DatabaseClusters` API schema.
- */
 export interface DatabaseClusters {
-  /**
-   * Optional array value serialized in the `databases` wire field.
-   */
   databases?: DatabaseClusterRead[];
   [key: string]: any;
 }

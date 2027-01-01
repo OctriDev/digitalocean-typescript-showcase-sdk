@@ -37,17 +37,7 @@ export function inferenceCreateSystemone(
         method: "POST",
         path: `/v1/systemone`,
         operationId: "inferenceCreateSystemone",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "422": "ApiError",
-          "424": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "502": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -58,17 +48,17 @@ export function inferenceCreateSystemone(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSystemoneResponse),
+              checkResponse(response.data, checkSystemoneResponse),
               "SystemoneResponse",
             ) as SystemoneResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

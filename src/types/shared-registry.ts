@@ -4,16 +4,10 @@
 import type { Subscription } from "./shared-subscription";
 
 export type Registry = RegistryBase & {
-  /**
-   * Optional API value serialized in the `subscription` wire field.
-   */
   subscription?: unknown & Subscription;
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `RegistryBase` API schema.
- */
 export interface RegistryBase {
   /**
    * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
@@ -48,23 +42,12 @@ export interface RegistryBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `RegistryOptionsResponse` API schema.
- */
 export interface RegistryOptionsResponse {
-  /**
-   * Optional object value serialized in the `options` wire field.
-   */
   options?: {
     /**
-     * Optional array value serialized in the `available_regions` wire field.
-     *
      * @example ["nyc3"]
      */
     availableRegions?: string[];
-    /**
-     * Optional array value serialized in the `subscription_tiers` wire field.
-     */
     subscriptionTiers?: {
       /**
        * The name of the subscription tier.

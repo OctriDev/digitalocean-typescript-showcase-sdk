@@ -59,7 +59,7 @@ export function outputViewsCreate(
 
       validateItems("fields", fields, { min: 1, max: 64 });
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 512 });
       }
 
@@ -67,15 +67,7 @@ export function outputViewsCreate(
         method: "POST",
         path: `/v2/action-gateway/output-views`,
         operationId: "outputViewsCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -89,10 +81,13 @@ export function outputViewsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "OutputViewResponse") as OutputViewResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "OutputViewResponse") as OutputViewResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -113,7 +108,7 @@ function _outputViewsList(
 ): SdkPromise<SdkResource<ListOutputViewsResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 100 });
       }
 
@@ -121,14 +116,7 @@ function _outputViewsList(
         method: "GET",
         path: `/v2/action-gateway/output-views`,
         operationId: "outputViewsList",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -140,13 +128,13 @@ function _outputViewsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListOutputViewsResponse") as ListOutputViewsResponse,
+          response,
+          () => fromWire(response.data, "ListOutputViewsResponse") as ListOutputViewsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -176,8 +164,8 @@ export async function* outputViewsList(
     const _items = _page.views ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -192,10 +180,10 @@ export async function* outputViewsListPages(
     const _page = await _outputViewsList(config, { ...params, pageToken: _cursor }, requestOptions);
     const _items = _page.views ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -227,14 +215,7 @@ export function outputViewsValidate(
         method: "POST",
         path: `/v2/action-gateway/output-views/preview`,
         operationId: "outputViewsValidate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -247,10 +228,13 @@ export function outputViewsValidate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "OutputViewResponse") as OutputViewResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "OutputViewResponse") as OutputViewResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -277,21 +261,18 @@ export function outputViewsGet(
         method: "GET",
         path: `/v2/action-gateway/output-views/${encodePathSegment(viewId, "view_id")}`,
         operationId: "outputViewsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "OutputViewResponse") as OutputViewResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "OutputViewResponse") as OutputViewResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -320,21 +301,18 @@ export function outputViewsDelete(
         method: "DELETE",
         path: `/v2/action-gateway/output-views/${encodePathSegment(viewId, "view_id")}`,
         operationId: "outputViewsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "OutputViewResponse") as OutputViewResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "OutputViewResponse") as OutputViewResponse,
+        ),
+        response.data,
       ),
   );
 }

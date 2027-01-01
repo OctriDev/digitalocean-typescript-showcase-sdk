@@ -47,21 +47,18 @@ export function registriesGetDockerCredentials(
         method: "GET",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}/docker-credentials`,
         operationId: "registriesGetDockerCredentials",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "DockerCredentials") as DockerCredentials),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "DockerCredentials") as DockerCredentials,
+        ),
+        response.data,
       ),
   );
 }

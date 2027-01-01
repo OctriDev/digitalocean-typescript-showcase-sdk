@@ -7,24 +7,13 @@ import type { MysqlAdvancedConfig } from "./databases-mysql";
 
 import type { OpensearchAdvancedConfig } from "./databases-opensearch";
 
-import type {
-  PostgresAdvancedConfig,
-  RedisAdvancedConfig,
-} from "./databases-postgres-advanced-config";
+import type { RedisAdvancedConfig, ValkeyAdvancedConfig } from "./databases-redis-advanced-config";
 
-import type { MongoAdvancedConfig } from "./databases-shared";
-
-import type { ValkeyAdvancedConfig } from "./databases-sql-mode";
+import type { MongoAdvancedConfig, PostgresAdvancedConfig } from "./databases-shared";
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `DatabaseConfigResponse` API schema.
- */
 export interface DatabaseConfigResponse {
-  /**
-   * Required API value serialized in the `config` wire field.
-   */
   config: DatabaseConfigResponseConfig;
   [key: string]: any;
 }

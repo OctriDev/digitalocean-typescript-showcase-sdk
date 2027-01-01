@@ -21,21 +21,18 @@ export function kubernetesListOptions(
         method: "GET",
         path: `/v2/kubernetes/options`,
         operationId: "kubernetesListOptions",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "KubernetesOptions") as KubernetesOptions),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "KubernetesOptions") as KubernetesOptions,
+        ),
+        response.data,
       ),
   );
 }

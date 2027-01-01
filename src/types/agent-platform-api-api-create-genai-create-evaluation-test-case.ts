@@ -3,13 +3,8 @@
 
 import type { ApiStarMetric } from "./agent-platform-api-api-star";
 
-/**
- * Typed representation of the `ApiCreateEvaluationTestCaseInputPublic` API schema.
- */
 export interface ApiCreateEvaluationTestCaseInputPublic {
   /**
-   * Optional `string` value serialized in the `agent_workspace_name` wire field.
-   *
    * @example "example name"
    */
   agentWorkspaceName?: string;
@@ -37,9 +32,6 @@ export interface ApiCreateEvaluationTestCaseInputPublic {
    * @example "example name"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `star_metric` wire field.
-   */
   starMetric?: ApiStarMetric;
   /**
    * The workspace uuid.
@@ -50,9 +42,6 @@ export interface ApiCreateEvaluationTestCaseInputPublic {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiCreateEvaluationTestCaseOutput` API schema.
- */
 export interface ApiCreateEvaluationTestCaseOutput {
   /**
    * Test‑case UUID.

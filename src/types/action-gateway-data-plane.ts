@@ -13,9 +13,6 @@ import {
 
 import { checkApiError } from "./shared";
 
-/**
- * Typed representation of the `ApprovalDecision` API schema.
- */
 export interface ApprovalDecision {
   /**
    * Whether to let the pending call run.
@@ -26,9 +23,6 @@ export interface ApprovalDecision {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApprovalDecisionResponse` API schema.
- */
 export interface ApprovalDecisionResponse {
   /**
    * The approval ID.
@@ -37,8 +31,6 @@ export interface ApprovalDecisionResponse {
    */
   id?: string;
   /**
-   * Optional enumerated value serialized in the `status` wire field.
-   *
    * @example "approved"
    */
   status?: "approved" | "denied" | (string & {});
@@ -118,9 +110,6 @@ export interface ErrorEnvelope {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ExecuteCodeRequest` API schema.
- */
 export interface ExecuteCodeRequest {
   /**
    * Python source to run. The sandbox provides `invoke_digitalocean_tool(name: str, arguments:
@@ -136,7 +125,6 @@ export interface ExecuteCodeRequest {
 export type ExecuteCodeResponse = ToolResult & {
   output?: {
     /**
-     *
      * @example "hello from Action Gateway\n"
      */
     stdout?: string;
@@ -167,9 +155,6 @@ export const checkForbidden: ResponseCheck = (value, path) => {
   }
 };
 
-/**
- * Typed representation of the `InvokeToolsItem` API schema.
- */
 export interface InvokeToolsItem {
   /**
    * The 0-based position of the call in the request.
@@ -201,9 +186,6 @@ export const checkInvokeToolsItem: ResponseCheck = (value, path) => {
   checkField(value, path, "result", checkToolResult);
 };
 
-/**
- * Typed representation of the `InvokeToolsRequest` API schema.
- */
 export interface InvokeToolsRequest {
   /**
    * One sentence explaining why the tools are being called. Values longer than 512 characters are truncated.
@@ -218,25 +200,15 @@ export interface InvokeToolsRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `InvokeToolsResponse` API schema.
- */
 export interface InvokeToolsResponse {
   /**
-   * Optional `integer` value serialized in the `total_count` wire field.
-   *
    * @example 1
    */
   totalCount?: number;
   /**
-   * Optional `integer` value serialized in the `success_count` wire field.
-   *
    * @example 1
    */
   successCount?: number;
-  /**
-   * Optional `integer` value serialized in the `error_count` wire field.
-   */
   errorCount?: number;
   /**
    * One result per call, in request order.
@@ -250,9 +222,6 @@ export const checkInvokeToolsResponse: ResponseCheck = (value, path) => {
   checkItems(value, path, "results", checkInvokeToolsItem);
 };
 
-/**
- * Typed representation of the `ListSessionToolsResponse` API schema.
- */
 export interface ListSessionToolsResponse {
   /**
    * The catalog version.
@@ -273,9 +242,6 @@ export interface ListSessionToolsResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SearchQuery` API schema.
- */
 export interface SearchQuery {
   /**
    * A normalized English description of one complete use case: the action and the intended outcome,
@@ -310,9 +276,6 @@ export interface SearchToolsGroup {
    * @example "search the public web for current information"
    */
   useCase?: string;
-  /**
-   * Optional array value serialized in the `results` wire field.
-   */
   results?: SearchToolsResult[];
   /**
    * A suggested next step. Present only when no tools matched.
@@ -323,9 +286,6 @@ export interface SearchToolsGroup {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SearchToolsRequest` API schema.
- */
 export interface SearchToolsRequest {
   /**
    * Independent search queries. Split separate actions into separate queries. Each query is searched on its own and gets its own result group.
@@ -363,20 +323,14 @@ export interface SearchToolsResult {
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `version` wire field.
-   *
    * @example "1"
    */
   version?: string;
   /**
-   * Optional `string` value serialized in the `title` wire field.
-   *
    * @example "Web Search"
    */
   title?: string;
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "Search the public web and return ranked results with titles and URLs."
    */
   description?: string;
@@ -406,14 +360,10 @@ export interface SessionTool {
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `title` wire field.
-   *
    * @example "Web Search"
    */
   title?: string;
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "Search the public web and return ranked results with titles and URLs."
    */
   description?: string;
@@ -464,16 +414,10 @@ export interface SessionTool {
    * @example true
    */
   parallelizable?: boolean;
-  /**
-   * Optional `boolean` value serialized in the `streamingSafe` wire field.
-   */
   streamingSafe?: boolean;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ToolCall` API schema.
- */
 export interface ToolCall {
   /**
    * The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
@@ -502,8 +446,6 @@ export interface ToolCall {
  */
 export interface ToolResult {
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "succeeded"
    */
   status: "succeeded" | "failed" | (string & {});
@@ -566,8 +508,6 @@ export const checkToolResult: ResponseCheck = (value, path) => {
  */
 export interface ToolResultError {
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "failed"
    */
   status: "failed" | (string & {});

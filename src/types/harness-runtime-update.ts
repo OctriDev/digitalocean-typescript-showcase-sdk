@@ -5,17 +5,8 @@ import type { CreateCronConfig } from "./harness-runtime-create";
 
 import type { TriggerOutputWrite, TriggerStatus } from "./harness-runtime-trigger";
 
-/**
- * Typed representation of the `UpdateTemplateRequest` API schema.
- */
 export interface UpdateTemplateRequest {
-  /**
-   * Optional `string` value serialized in the `source_oci_ref` wire field.
-   */
   sourceOciRef?: string;
-  /**
-   * Optional `string` value serialized in the `base_template` wire field.
-   */
   baseTemplate?: string;
   [key: string]: any;
 }
@@ -37,8 +28,6 @@ export interface UpdateTriggerRequest {
    */
   status?: TriggerStatus;
   /**
-   * Optional `string` value serialized in the `prompt_template` wire field.
-   *
    * @example "Review the latest push and summarize risks."
    */
   promptTemplate?: string;

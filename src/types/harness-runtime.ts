@@ -140,33 +140,21 @@ export interface ResolvedRule {
    */
   id?: string;
   /**
-   * Optional `string` value serialized in the `tool` wire field.
-   *
    * @example "example"
    */
   tool?: string;
-  /**
-   * Optional object value serialized in the `match` wire field.
-   */
   match?: { [key: string]: string };
   /**
-   * Optional enumerated value serialized in the `action` wire field.
-   *
    * @example "allow"
    */
   action?: "allow" | "ask" | "deny" | (string & {});
   /**
-   * Optional enumerated value serialized in the `enforcement` wire field.
-   *
    * @example "strict"
    */
   enforcement?: "strict" | "best-effort" | (string & {});
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ResolveHitlRequest` API schema.
- */
 export interface ResolveHitlRequest {
   /**
    * HITLOutcome is the user's decision on a HITL request. DEFER backs off this attempt without treating it as a rejection.
@@ -194,14 +182,10 @@ export interface ResolveHitlRequest {
  */
 export interface ReusableSession {
   /**
-   * Optional `string` value serialized in the `session_id` wire field.
-   *
    * @example "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
    */
   sessionId?: string;
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "demo-agent"
    */
   name?: string;
@@ -229,14 +213,10 @@ export interface ReusableSession {
    */
   status?: SessionStatus;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-07-27T12:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `last_event_at` wire field.
-   *
    * @example "2026-07-27T12:00:00Z"
    */
   lastEventAt?: string;
@@ -254,9 +234,6 @@ export interface RollbackToCheckpointResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `RotateSecretResponse` API schema.
- */
 export interface RotateSecretResponse {
   /**
    * The new webhook secret, shown once.
@@ -333,14 +310,10 @@ export interface SlackOutputWrite {
  */
 export interface StreamEvent {
   /**
-   * Optional `string` value serialized in the `event_id` wire field.
-   *
    * @example "example"
    */
   eventId?: string;
   /**
-   * Optional `string` value serialized in the `run_id` wire field.
-   *
    * @example "example"
    */
   runId?: string;
@@ -351,20 +324,14 @@ export interface StreamEvent {
    */
   tenantId?: string;
   /**
-   * Optional `string` value serialized in the `session_id` wire field.
-   *
    * @example "example"
    */
   sessionId?: string;
   /**
-   * Optional `string` value serialized in the `trace_parent` wire field.
-   *
    * @example "example"
    */
   traceParent?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `timestamp` wire field.
-   *
    * @example "2026-07-27T12:00:00Z"
    */
   timestamp?: string;
@@ -375,14 +342,10 @@ export interface StreamEvent {
    */
   seq?: number;
   /**
-   * Optional `string` value serialized in the `source_event_id` wire field.
-   *
    * @example "example"
    */
   sourceEventId?: string;
   /**
-   * Optional `string` value serialized in the `source_event_type` wire field.
-   *
    * @example "example"
    */
   sourceEventType?: string;
@@ -399,20 +362,14 @@ export interface StreamEvent {
    */
   producer?: "agent" | "ohr" | "ohp" | "ohs" | (string & {});
   /**
-   * Optional `string` value serialized in the `definition_id` wire field.
-   *
    * @example "example"
    */
   definitionId?: string;
   /**
-   * Optional `string` value serialized in the `revision_id` wire field.
-   *
    * @example "example"
    */
   revisionId?: string;
   /**
-   * Optional `string` value serialized in the `credential_binding_set_id` wire field.
-   *
    * @example "example"
    */
   credentialBindingSetId?: string;
@@ -473,14 +430,10 @@ export interface StreamEvent {
  */
 export interface ValidationResult {
   /**
-   * Optional `string` value serialized in the `agent` wire field.
-   *
    * @example "example"
    */
   agent?: string;
   /**
-   * Optional `string` value serialized in the `version` wire field.
-   *
    * @example "example"
    */
   version?: string;
@@ -518,9 +471,6 @@ export interface ValidationResult {
    * @example "example"
    */
   defaultActionReason?: string;
-  /**
-   * Optional array value serialized in the `verdicts` wire field.
-   */
   verdicts?: RuleVerdict[];
   [key: string]: any;
 }

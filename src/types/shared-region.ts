@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `Region` API schema.
- */
 export interface Region {
   /**
    * The display name of the region.  This will be a full name that is used in the control panel and other interfaces.

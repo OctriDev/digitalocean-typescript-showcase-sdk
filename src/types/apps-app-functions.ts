@@ -21,35 +21,21 @@ import { checkAppLogDestinationDefinition } from "./apps-app-log";
 
 import { checkAppVariableDefinition } from "./apps-app";
 
-/**
- * Typed representation of the `AppFunctionsComponentHealth` API schema.
- */
 export interface AppFunctionsComponentHealth {
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "sample_function"
    */
   name?: string;
-  /**
-   * Optional array value serialized in the `functions_component_health_metrics` wire field.
-   */
   functionsComponentHealthMetrics?: {
     /**
-     * Optional `string` value serialized in the `metric_label` wire field.
-     *
      * @example "activations_count"
      */
     metricLabel?: string;
     /**
-     * Optional `double`-formatted value serialized in the `metric_value` wire field.
-     *
      * @example 100
      */
     metricValue?: number;
     /**
-     * Optional `string` value serialized in the `time_window` wire field.
-     *
      * @example "1h"
      */
     timeWindow?: string;
@@ -58,13 +44,7 @@ export interface AppFunctionsComponentHealth {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppFunctionsSpec` API schema.
- */
 export interface AppFunctionsSpec {
-  /**
-   * Optional API value serialized in the `cors` wire field.
-   */
   cors?: AppsCorsPolicy & unknown & unknown;
   /**
    * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
@@ -82,29 +62,14 @@ export interface AppFunctionsSpec {
    * @example "path/to/dir"
    */
   sourceDir?: string;
-  /**
-   * Optional array value serialized in the `alerts` wire field.
-   */
   alerts?: AppAlertSpec[];
   /**
    * A list of environment variables made available to the component.
    */
   envs?: AppVariableDefinition[];
-  /**
-   * Optional object value serialized in the `git` wire field.
-   */
   git?: AppsGitSourceSpec;
-  /**
-   * Optional object value serialized in the `github` wire field.
-   */
   github?: AppsGithubSourceSpec;
-  /**
-   * Optional object value serialized in the `gitlab` wire field.
-   */
   gitlab?: AppsGitlabSourceSpec;
-  /**
-   * Optional object value serialized in the `bitbucket` wire field.
-   */
   bitbucket?: AppsBitbucketSourceSpec;
   /**
    * A list of configured log forwarding destinations.

@@ -49,11 +49,11 @@ export function vpcSubnetsList(
     async () => {
       validateUuid("vpc_uuid", vpcUuid);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -61,13 +61,7 @@ export function vpcSubnetsList(
         method: "GET",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets`,
         operationId: "vpcSubnetsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -77,17 +71,17 @@ export function vpcSubnetsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllVpcSubnets),
+              checkResponse(response.data, checkAllVpcSubnets),
               "AllVpcSubnets",
             ) as AllVpcSubnets,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -122,13 +116,7 @@ export function vpcSubnetsCreate(
         method: "POST",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets`,
         operationId: "vpcSubnetsCreate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -139,17 +127,17 @@ export function vpcSubnetsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSingleVpcSubnet),
+              checkResponse(response.data, checkSingleVpcSubnet),
               "SingleVpcSubnet",
             ) as SingleVpcSubnet,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -182,29 +170,23 @@ export function vpcSubnetsGet(
         method: "GET",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets/${encodePathSegment(subnetUuid, "subnet_uuid")}`,
         operationId: "vpcSubnetsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSingleVpcSubnet),
+              checkResponse(response.data, checkSingleVpcSubnet),
               "SingleVpcSubnet",
             ) as SingleVpcSubnet,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -241,13 +223,7 @@ export function vpcSubnetsUpdate(
         method: "PATCH",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets/${encodePathSegment(subnetUuid, "subnet_uuid")}`,
         operationId: "vpcSubnetsUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -257,17 +233,17 @@ export function vpcSubnetsUpdate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSingleVpcSubnet),
+              checkResponse(response.data, checkSingleVpcSubnet),
               "SingleVpcSubnet",
             ) as SingleVpcSubnet,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -300,13 +276,7 @@ export function vpcSubnetsDelete(
         method: "DELETE",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets/${encodePathSegment(subnetUuid, "subnet_uuid")}`,
         operationId: "vpcSubnetsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -357,11 +327,11 @@ export function vpcSubnetsListMembers(
 
       validateUuid("subnet_uuid", subnetUuid);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -369,13 +339,7 @@ export function vpcSubnetsListMembers(
         method: "GET",
         path: `/v2/vpcs/${encodePathSegment(vpcUuid, "vpc_uuid")}/subnets/${encodePathSegment(subnetUuid, "subnet_uuid")}/members`,
         operationId: "vpcSubnetsListMembers",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -386,17 +350,17 @@ export function vpcSubnetsListMembers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVpcSubnetMembers),
+              checkResponse(response.data, checkVpcSubnetMembers),
               "VpcSubnetMembers",
             ) as VpcSubnetMembers,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

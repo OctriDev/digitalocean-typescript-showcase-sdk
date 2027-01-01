@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `MysqlAdvancedConfig` API schema.
- */
 export interface MysqlAdvancedConfig {
   /**
    * The hour of day (in UTC) when backup for the service starts. New backup only starts if previous backup has already completed.
@@ -338,9 +335,6 @@ export interface MysqlIncrementalBackup {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `MysqlSettings` API schema.
- */
 export interface MysqlSettings {
   /**
    * A string specifying the authentication method to be used for connections

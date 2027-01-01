@@ -20,9 +20,6 @@ export const checkAllCertificates: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `Certificate` API schema.
- */
 export interface Certificate {
   /**
    * A unique ID that can be used to identify and reference a certificate.
@@ -76,9 +73,6 @@ export interface Certificate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CertificateCreateBase` API schema.
- */
 export interface CertificateCreateBase {
   /**
    * A unique human-readable name referring to a certificate.
@@ -137,24 +131,12 @@ export type CertificateRequestLetsEncrypt = CertificateCreateBase & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `ExistingCertificate` API schema.
- */
 export interface ExistingCertificate {
-  /**
-   * Optional object value serialized in the `certificate` wire field.
-   */
   certificate?: Certificate;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `NewCertificate` API schema.
- */
 export interface NewCertificate {
-  /**
-   * Optional object value serialized in the `certificate` wire field.
-   */
   certificate?: Certificate;
   [key: string]: any;
 }

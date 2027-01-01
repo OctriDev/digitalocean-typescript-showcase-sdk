@@ -27,18 +27,18 @@ export function registriesGetOptions(
         method: "GET",
         path: `/v2/registries/options`,
         operationId: "registriesGetOptions",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "RegistryOptionsResponse") as RegistryOptionsResponse,
+          response,
+          () => fromWire(response.data, "RegistryOptionsResponse") as RegistryOptionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -9,9 +9,6 @@ import { type ResponseCheck } from "../response-checks";
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `AffectedResource` API schema.
- */
 export interface AffectedResource {
   /**
    * The URN for the affected resource.
@@ -34,13 +31,7 @@ export interface AffectedResource {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AffectedResources` API schema.
- */
 export interface AffectedResources {
-  /**
-   * Optional array value serialized in the `affected_resources` wire field.
-   */
   affectedResources?: AffectedResource[];
   [key: string]: any;
 }
@@ -64,9 +55,6 @@ export interface PlanDowngrades {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `Scan` API schema.
- */
 export interface Scan {
   /**
    * The unique identifier for the scan.
@@ -93,7 +81,7 @@ export interface Scan {
    */
   createdAt?: string;
   /**
-   * Optional array value serialized in the `findings` wire field.
+   * findings
    */
   findings?: {
     /**
@@ -152,19 +140,19 @@ export interface Scan {
      */
     mitigationSteps?: {
       /**
-       * Optional `integer` value serialized in the `step` wire field.
+       * step
        *
        * @example 1
        */
       step?: number;
       /**
-       * Optional `string` value serialized in the `title` wire field.
+       * title
        *
        * @example "Enable backups"
        */
       title?: string;
       /**
-       * Optional `string` value serialized in the `description` wire field.
+       * description
        *
        * @example "Turn on automated backups for this Droplet."
        */
@@ -182,13 +170,7 @@ export interface Scan {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ScanResponse` API schema.
- */
 export interface ScanResponse {
-  /**
-   * Optional object value serialized in the `scan` wire field.
-   */
   scan?: Scan;
   [key: string]: any;
 }
@@ -204,48 +186,28 @@ export const checkScans: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `Settings` API schema.
- */
 export interface Settings {
-  /**
-   * Optional object value serialized in the `settings` wire field.
-   */
   settings?: {
-    /**
-     * Optional object value serialized in the `suppressions` wire field.
-     */
     suppressions?: SuppressedResourceRoot;
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `tier_coverage` wire field.
-   */
   tierCoverage?: {
     [key: string]: {
       /**
-       *
        * @example ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
        */
       resources?: string[];
       /**
-       *
        * @example ["production"]
        */
       tags?: string[];
       [key: string]: any;
     };
   };
-  /**
-   * Optional object value serialized in the `plan_downgrades` wire field.
-   */
   planDowngrades?: { [key: string]: PlanDowngrades };
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SuppressedResource` API schema.
- */
 export interface SuppressedResource {
   /**
    * Unique identifier for the suppressed resource.
@@ -280,67 +242,38 @@ export interface SuppressedResource {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SuppressedResourceRoot` API schema.
- */
 export interface SuppressedResourceRoot {
-  /**
-   * Optional array value serialized in the `resources` wire field.
-   */
   resources?: SuppressedResource[];
-  /**
-   * Optional object value serialized in the `meta` wire field.
-   */
   meta?: {
     /**
-     * Optional `integer` value serialized in the `page` wire field.
-     *
      * @example 1
      */
     page?: number;
     /**
-     * Optional `integer` value serialized in the `pages` wire field.
-     *
      * @example 3
      */
     pages?: number;
     /**
-     * Optional `integer` value serialized in the `total` wire field.
-     *
      * @example 25
      */
     total?: number;
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `links` wire field.
-   */
   links?: {
-    /**
-     * Optional object value serialized in the `pages` wire field.
-     */
     pages?: {
       /**
-       * Optional `string` value serialized in the `first` wire field.
-       *
        * @example "https://api.digitalocean.com/v2/security/settings/suppressions?page=1"
        */
       first?: string;
       /**
-       * Optional `string` value serialized in the `prev` wire field.
-       *
        * @example "https://api.digitalocean.com/v2/security/settings/suppressions?page=1"
        */
       prev?: string;
       /**
-       * Optional `string` value serialized in the `next` wire field.
-       *
        * @example "https://api.digitalocean.com/v2/security/settings/suppressions?page=2"
        */
       next?: string;
       /**
-       * Optional `string` value serialized in the `last` wire field.
-       *
        * @example "https://api.digitalocean.com/v2/security/settings/suppressions?page=3"
        */
       last?: string;
@@ -351,22 +284,14 @@ export interface SuppressedResourceRoot {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `TierCoverage` API schema.
- */
 export interface TierCoverage {
-  /**
-   * Optional object value serialized in the `tier_coverage` wire field.
-   */
   tierCoverage?: {
     [key: string]: {
       /**
-       *
        * @example ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
        */
       resources?: string[];
       /**
-       *
        * @example ["production"]
        */
       tags?: string[];

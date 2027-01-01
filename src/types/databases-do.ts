@@ -17,9 +17,6 @@ export interface DoSettings {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DoSettingsResponse` API schema.
- */
 export interface DoSettingsResponse {
   /**
    * DigitalOcean-specific settings for the database cluster.

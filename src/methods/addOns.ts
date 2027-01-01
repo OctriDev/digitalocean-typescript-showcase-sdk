@@ -44,19 +44,22 @@ export function addonsGetApp(
         method: "GET",
         path: `/v2/add-ons/apps`,
         operationId: "addonsGetApp",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAddonsGetApp), "AddonsGetApp") as AddonsGetApp,
+            fromWire(
+              checkResponse(response.data, checkAddonsGetApp),
+              "AddonsGetApp",
+            ) as AddonsGetApp,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -84,28 +87,22 @@ export function addonsGetAppMetadata(
         method: "GET",
         path: `/v2/add-ons/apps/${encodePathSegment(appSlug, "app_slug")}/metadata`,
         operationId: "addonsGetAppMetadata",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAddonsGetAppMetadata),
+              checkResponse(response.data, checkAddonsGetAppMetadata),
               "AddonsGetAppMetadata",
             ) as AddonsGetAppMetadata,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -125,18 +122,18 @@ export function addonsList(
         method: "GET",
         path: `/v2/add-ons/saas`,
         operationId: "addonsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAddonsList), "AddonsList") as AddonsList,
+          response,
+          () => fromWire(checkResponse(response.data, checkAddonsList), "AddonsList") as AddonsList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -191,7 +188,7 @@ export function addonsCreate(
         method: "POST",
         path: `/v2/add-ons/saas`,
         operationId: "addonsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -205,14 +202,17 @@ export function addonsCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAddonsCreate), "AddonsCreate") as AddonsCreate,
+            fromWire(
+              checkResponse(response.data, checkAddonsCreate),
+              "AddonsCreate",
+            ) as AddonsCreate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -241,24 +241,18 @@ export function addonsGet(
         method: "GET",
         path: `/v2/add-ons/saas/${encodePathSegment(resourceUuid, "resource_uuid")}`,
         operationId: "addonsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAddonsGet), "AddonsGet") as AddonsGet,
+          response,
+          () => fromWire(checkResponse(response.data, checkAddonsGet), "AddonsGet") as AddonsGet,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -290,13 +284,7 @@ export function addonsDelete(
         method: "DELETE",
         path: `/v2/add-ons/saas/${encodePathSegment(resourceUuid, "resource_uuid")}`,
         operationId: "addonsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -333,13 +321,7 @@ export function addonsPatch(
         method: "PATCH",
         path: `/v2/add-ons/saas/${encodePathSegment(resourceUuid, "resource_uuid")}`,
         operationId: "addonsPatch",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -348,14 +330,17 @@ export function addonsPatch(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAddonsUpdate), "AddonsUpdate") as AddonsUpdate,
+            fromWire(
+              checkResponse(response.data, checkAddonsUpdate),
+              "AddonsUpdate",
+            ) as AddonsUpdate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -388,13 +373,7 @@ export function addonsPatchPlan(
         method: "PATCH",
         path: `/v2/add-ons/saas/${encodePathSegment(resourceUuid, "resource_uuid")}/plan`,
         operationId: "addonsPatchPlan",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -403,14 +382,17 @@ export function addonsPatchPlan(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAddonsUpdate), "AddonsUpdate") as AddonsUpdate,
+            fromWire(
+              checkResponse(response.data, checkAddonsUpdate),
+              "AddonsUpdate",
+            ) as AddonsUpdate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

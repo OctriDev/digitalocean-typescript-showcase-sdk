@@ -63,11 +63,11 @@ export function dropletsList(
 ): SdkPromise<SdkResource<AllDroplets>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -75,7 +75,7 @@ export function dropletsList(
         method: "GET",
         path: `/v2/droplets`,
         operationId: "dropletsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -88,13 +88,14 @@ export function dropletsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAllDroplets), "AllDroplets") as AllDroplets,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkAllDroplets), "AllDroplets") as AllDroplets,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -135,18 +136,18 @@ export function dropletsCreate(
         method: "POST",
         path: `/v2/droplets`,
         operationId: "dropletsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "droplets_create body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkDropletsCreateResponse),
+            checkResponse(response.data, checkDropletsCreateResponse),
             "DropletsCreateResponse",
           ) as DropletsCreateResponse,
       ),
@@ -178,13 +179,7 @@ export function dropletsDestroyByTag(
         method: "DELETE",
         path: `/v2/droplets`,
         operationId: "dropletsDestroyByTag",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {
@@ -220,29 +215,23 @@ export function dropletsGet(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}`,
         operationId: "dropletsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingDroplet),
+              checkResponse(response.data, checkExistingDroplet),
               "ExistingDroplet",
             ) as ExistingDroplet,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -273,13 +262,7 @@ export function dropletsDestroy(
         method: "DELETE",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}`,
         operationId: "dropletsDestroy",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

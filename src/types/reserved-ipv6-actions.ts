@@ -8,8 +8,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 import { checkRegion } from "./shared-region";
 
 /**
- * Typed representation of the `ReservedIpv6Action` API schema.
- *
  * @example {
  *   "action": {
  *     "id": 72531856,
@@ -51,9 +49,6 @@ import { checkRegion } from "./shared-region";
  * }
  */
 export interface ReservedIpv6Action {
-  /**
-   * Optional object value serialized in the `action` wire field.
-   */
   action?: {
     /**
      * A unique numeric ID that can be used to identify and reference an action.
@@ -97,9 +92,6 @@ export interface ReservedIpv6Action {
      * @example "reserved_ipv6"
      */
     resourceType?: string;
-    /**
-     * Optional object value serialized in the `region` wire field.
-     */
     region?: Region;
     /**
      * The slug identifier for the region the resource is located in.
@@ -129,9 +121,6 @@ export type ReservedIpv6ActionAssign = ReservedIpv6ActionType & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `ReservedIpv6ActionType` API schema.
- */
 export interface ReservedIpv6ActionType {
   /**
    * The type of action to initiate for the reserved IPv6.

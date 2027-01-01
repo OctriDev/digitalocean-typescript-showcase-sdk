@@ -47,30 +47,23 @@ export function actorLimitsGet(
         method: "GET",
         path: `/v2/action-gateway/actors/${encodePathSegment(actorId, "actor_id")}/limits`,
         operationId: "actorLimitsGet",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkGetActorLimitsResponse),
+              checkResponse(response.data, checkGetActorLimitsResponse),
               "GetActorLimitsResponse",
             ) as GetActorLimitsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -103,14 +96,7 @@ export function actorLimitsDelete(
         method: "POST",
         path: `/v2/action-gateway/actors/${encodePathSegment(actorId, "actor_id")}/limits:clear`,
         operationId: "actorLimitsDelete",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -120,7 +106,7 @@ export function actorLimitsDelete(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -154,14 +140,7 @@ export function actorLimitsUpdate(
         method: "POST",
         path: `/v2/action-gateway/actors/${encodePathSegment(actorId, "actor_id")}/limits:set`,
         operationId: "actorLimitsUpdate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -171,6 +150,6 @@ export function actorLimitsUpdate(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

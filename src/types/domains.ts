@@ -25,21 +25,13 @@ export const checkAllDomainsResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `CreateDomainResponse` API schema.
- *
  * @example {"domain":{"name":"example.com","ttl":1800,"zone_file":null}}
  */
 export interface CreateDomainResponse {
-  /**
-   * Optional object value serialized in the `domain` wire field.
-   */
   domain?: Domain;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `Domain` API schema.
- */
 export interface Domain {
   /**
    * The name of the domain itself. This should follow the standard domain format of domain.TLD. For instance, `example.com` is a valid domain name.
@@ -69,9 +61,6 @@ export interface Domain {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DomainRequest` API schema.
- */
 export interface DomainRequest {
   /**
    * The name of the domain itself. This should follow the standard domain format of domain.TLD. For instance, `example.com` is a valid domain name.
@@ -89,8 +78,6 @@ export interface DomainRequest {
 }
 
 /**
- * Typed representation of the `ExistingDomain` API schema.
- *
  * @example {
  *   "domain": {
  *     "name": "example.com",
@@ -103,9 +90,6 @@ export interface DomainRequest {
  * }
  */
 export interface ExistingDomain {
-  /**
-   * Optional object value serialized in the `domain` wire field.
-   */
   domain?: Domain;
   [key: string]: any;
 }

@@ -3,22 +3,13 @@
 
 import type { Registry, RegistryBase } from "./shared-registry";
 
-/**
- * Typed representation of the `AllRegistriesInfo` API schema.
- */
 export interface AllRegistriesInfo {
-  /**
-   * Optional array value serialized in the `registries` wire field.
-   */
   registries?: Registry[];
   [key: string]: any;
 }
 
 export type Multiregistry = RegistryBase;
 
-/**
- * Typed representation of the `MultiregistryCreate` API schema.
- */
 export interface MultiregistryCreate {
   /**
    * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
@@ -41,13 +32,7 @@ export interface MultiregistryCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `MultiregistryInfo` API schema.
- */
 export interface MultiregistryInfo {
-  /**
-   * Optional object value serialized in the `registry` wire field.
-   */
   registry?: Multiregistry;
   [key: string]: any;
 }

@@ -15,9 +15,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkSandboxTemplate, checkSandboxTemplateBuild } from "./harness-runtime-sandbox";
 
-/**
- * Typed representation of the `GetCheckpointResponse` API schema.
- */
 export interface GetCheckpointResponse {
   /**
    * Checkpoint is a durable capture of a session's live sandbox machine state bound to the
@@ -28,9 +25,6 @@ export interface GetCheckpointResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `GetIngressUrlResponse` API schema.
- */
 export interface GetIngressUrlResponse {
   /**
    * A publicly routable HTTPS URL to one guest port of the session's sandbox. The hostname is
@@ -42,9 +36,6 @@ export interface GetIngressUrlResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `GetSessionResponse` API schema.
- */
 export interface GetSessionResponse {
   /**
    * Session is the user-facing record of a environment session + sandbox pair.
@@ -53,13 +44,7 @@ export interface GetSessionResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `GetTemplateBuildResponse` API schema.
- */
 export interface GetTemplateBuildResponse {
-  /**
-   * Optional object value serialized in the `build` wire field.
-   */
   build?: SandboxTemplateBuild;
   [key: string]: any;
 }
@@ -69,13 +54,7 @@ export const checkGetTemplateBuildResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "build", checkSandboxTemplateBuild);
 };
 
-/**
- * Typed representation of the `GetTemplateResponse` API schema.
- */
 export interface GetTemplateResponse {
-  /**
-   * Optional object value serialized in the `template` wire field.
-   */
   template?: SandboxTemplate;
   [key: string]: any;
 }
@@ -85,9 +64,6 @@ export const checkGetTemplateResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "template", checkSandboxTemplate);
 };
 
-/**
- * Typed representation of the `GetTriggerExecutionResponse` API schema.
- */
 export interface GetTriggerExecutionResponse {
   /**
    * One row per firing (webhook delivery or cron tick).
@@ -96,9 +72,6 @@ export interface GetTriggerExecutionResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `GetTriggerResponse` API schema.
- */
 export interface GetTriggerResponse {
   /**
    * A single automation bound to exactly one agent/session (agent == session in v1). The nested

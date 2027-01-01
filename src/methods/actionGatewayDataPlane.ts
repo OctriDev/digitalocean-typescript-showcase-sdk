@@ -53,7 +53,7 @@ function _gatewayToolsList(
     async () => {
       validateUuid("X-Session-Id", xSessionId);
 
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 100 });
       }
 
@@ -83,13 +83,13 @@ function _gatewayToolsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListSessionToolsResponse") as ListSessionToolsResponse,
+          response,
+          () => fromWire(response.data, "ListSessionToolsResponse") as ListSessionToolsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -124,8 +124,8 @@ export async function* gatewayToolsList(
     const _items = _page.tools ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -144,10 +144,10 @@ export async function* gatewayToolsListPages(
     );
     const _items = _page.tools ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -188,7 +188,7 @@ export function gatewayToolsListSearch(
 
       validateItems("queries", queries, { min: 1, max: 5 });
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1 });
       }
 
@@ -222,17 +222,17 @@ export function gatewayToolsListSearch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDataPlaneSearchToolsResponse),
+              checkResponse(response.data, checkDataPlaneSearchToolsResponse),
               "DataPlaneSearchToolsResponse",
             ) as DataPlaneSearchToolsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -301,17 +301,17 @@ export function gatewayToolsRun(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkInvokeToolsResponse),
+              checkResponse(response.data, checkInvokeToolsResponse),
               "InvokeToolsResponse",
             ) as InvokeToolsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -377,17 +377,17 @@ export function gatewayCodeRun(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExecuteCodeResponse),
+              checkResponse(response.data, checkExecuteCodeResponse),
               "ExecuteCodeResponse",
             ) as ExecuteCodeResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -450,13 +450,13 @@ export function gatewaySessionApprovalsUpdate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApprovalDecisionResponse") as ApprovalDecisionResponse,
+          response,
+          () => fromWire(response.data, "ApprovalDecisionResponse") as ApprovalDecisionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -520,13 +520,13 @@ export function gatewayApprovalsUpdate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApprovalDecisionResponse") as ApprovalDecisionResponse,
+          response,
+          () => fromWire(response.data, "ApprovalDecisionResponse") as ApprovalDecisionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

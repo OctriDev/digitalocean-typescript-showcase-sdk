@@ -86,13 +86,7 @@ export function genaiUpdateAttachedAgent(
         method: "PUT",
         path: `/v2/gen-ai/agents/${encodePathSegment(parentAgentUuid, "parent_agent_uuid")}/child_agents/${encodePathSegment(childAgentUuid, "child_agent_uuid")}`,
         operationId: "genaiUpdateAttachedAgent",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -105,13 +99,13 @@ export function genaiUpdateAttachedAgent(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiUpdateLinkedAgentOutput") as ApiUpdateLinkedAgentOutput,
+          response,
+          () => fromWire(response.data, "ApiUpdateLinkedAgentOutput") as ApiUpdateLinkedAgentOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -140,24 +134,18 @@ export function genaiDetachAgent(
         method: "DELETE",
         path: `/v2/gen-ai/agents/${encodePathSegment(parentAgentUuid, "parent_agent_uuid")}/child_agents/${encodePathSegment(childAgentUuid, "child_agent_uuid")}`,
         operationId: "genaiDetachAgent",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiUnlinkAgentOutput") as ApiUnlinkAgentOutput,
+          response,
+          () => fromWire(response.data, "ApiUnlinkAgentOutput") as ApiUnlinkAgentOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -184,21 +172,18 @@ export function genaiGetAgent(
         method: "GET",
         path: `/v2/gen-ai/agents/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiGetAgent",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ApiGetAgentOutput") as ApiGetAgentOutput),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ApiGetAgentOutput") as ApiGetAgentOutput,
+        ),
+        response.data,
       ),
   );
 }
@@ -217,8 +202,6 @@ export type GenaiUpdateAgentParams = ApiUpdateAgentInputPublic & {
  * To update an agent, send a PUT request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object containing the agent.
  *
  * @param uuid - Unique agent id
- * @param agentLogInsightsEnabled - Optional `boolean` value serialized in the
- *   `agent_log_insights_enabled` wire field.
  * @param allowedDomains - Optional list of allowed domains for the chatbot -
  *   Must use fully qualified domain name (FQDN) such as https://example.com
  * @param anthropicKeyUuid - Optional anthropic key uuid for use with anthropic
@@ -229,8 +212,8 @@ export type GenaiUpdateAgentParams = ApiUpdateAgentInputPublic & {
  * @param description - Agent description
  * @param instruction - Agent instruction. Instructions help your agent to
  *   perform its job effectively. See [Write Effective Agent
- *   Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/b
- *   est-practices/#agent-instructions) for best practices.
+ *   Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
+ *   for best practices.
  * @param k - How many results should be considered from an attached knowledge
  *   base
  * @param maxTokens - Specifies the maximum number of tokens the model can
@@ -240,30 +223,20 @@ export type GenaiUpdateAgentParams = ApiUpdateAgentInputPublic & {
  *   agent
  * @param modelProviderKeyUuid - Optional Model Provider uuid for use with
  *   provider models
- * @param modelRouterUuid - Optional `string` value serialized in the
- *   `model_router_uuid` wire field.
  * @param modelUuid - Identifier for the foundation model.
  * @param name - Agent name
  * @param openAiKeyUuid - Optional OpenAI key uuid for use with OpenAI models
  * @param projectId - The id of the DigitalOcean project this agent will belong
  *   to
- * @param provideCitations - Optional `boolean` value serialized in the
- *   `provide_citations` wire field.
- * @param reasoningEffort - Optional `string` value serialized in the
- *   `reasoning_effort` wire field.
  * @param retrievalMethod - - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is
  *   unknown - RETRIEVAL_METHOD_REWRITE: The retrieval method is rewrite -
  *   RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step back -
  *   RETRIEVAL_METHOD_SUB_QUERIES: The retrieval method is sub queries -
  *   RETRIEVAL_METHOD_NONE: The retrieval method is none
- * @param routerPresetSlug - Optional `string` value serialized in the
- *   `router_preset_slug` wire field.
  * @param tags - A set of abitrary tags to organize your agent
  * @param temperature - Controls the model’s creativity, specified as a number
  *   between 0 and 1. Lower values produce more predictable and conservative
  *   responses, while higher values encourage creativity and variation.
- * @param thinkingTokenBudget - Optional `int64`-formatted value serialized in
- *   the `thinking_token_budget` wire field.
  * @param topP - Defines the cumulative probability threshold for word selection,
  *   specified as a number between 0 and 1. Higher values allow for more diverse
  *   outputs, while lower values ensure focused and coherent responses.
@@ -316,13 +289,7 @@ export function genaiUpdateAgent(
         method: "PUT",
         path: `/v2/gen-ai/agents/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiUpdateAgent",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -357,13 +324,13 @@ export function genaiUpdateAgent(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiUpdateAgentOutput") as ApiUpdateAgentOutput,
+          response,
+          () => fromWire(response.data, "ApiUpdateAgentOutput") as ApiUpdateAgentOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -390,24 +357,18 @@ export function genaiDeleteAgent(
         method: "DELETE",
         path: `/v2/gen-ai/agents/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiDeleteAgent",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiDeleteAgentOutput") as ApiDeleteAgentOutput,
+          response,
+          () => fromWire(response.data, "ApiDeleteAgentOutput") as ApiDeleteAgentOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -434,24 +395,18 @@ export function genaiGetAgentChildren(
         method: "GET",
         path: `/v2/gen-ai/agents/${encodePathSegment(uuid, "uuid")}/child_agents`,
         operationId: "genaiGetAgentChildren",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiGetChildrenOutput") as ApiGetChildrenOutput,
+          response,
+          () => fromWire(response.data, "ApiGetChildrenOutput") as ApiGetChildrenOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -486,13 +441,7 @@ export function genaiUpdateAgentDeploymentVisibility(
         method: "PUT",
         path: `/v2/gen-ai/agents/${encodePathSegment(uuid, "uuid")}/deployment_visibility`,
         operationId: "genaiUpdateAgentDeploymentVisibility",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -502,17 +451,17 @@ export function genaiUpdateAgentDeploymentVisibility(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiUpdateAgentDeploymentVisbilityOutput",
             ) as ApiUpdateAgentDeploymentVisbilityOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -544,13 +493,7 @@ export function genaiGetAgentUsage(
         method: "GET",
         path: `/v2/gen-ai/agents/${encodePathSegment(uuid, "uuid")}/usage`,
         operationId: "genaiGetAgentUsage",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -559,13 +502,13 @@ export function genaiGetAgentUsage(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiGetAgentUsageOutput") as ApiGetAgentUsageOutput,
+          response,
+          () => fromWire(response.data, "ApiGetAgentUsageOutput") as ApiGetAgentUsageOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -596,13 +539,7 @@ export function genaiListAgentVersions(
         method: "GET",
         path: `/v2/gen-ai/agents/${encodePathSegment(uuid, "uuid")}/versions`,
         operationId: "genaiListAgentVersions",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -611,13 +548,13 @@ export function genaiListAgentVersions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListAgentVersionsOutput") as ApiListAgentVersionsOutput,
+          response,
+          () => fromWire(response.data, "ApiListAgentVersionsOutput") as ApiListAgentVersionsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -646,13 +583,7 @@ export function genaiRollbackToAgentVersion(
         method: "PUT",
         path: `/v2/gen-ai/agents/${encodePathSegment(uuid, "uuid")}/versions`,
         operationId: "genaiRollbackToAgentVersion",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -662,17 +593,17 @@ export function genaiRollbackToAgentVersion(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiRollbackToAgentVersionOutput",
             ) as ApiRollbackToAgentVersionOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -701,13 +632,7 @@ export function genaiListAnthropicApiKeys(
         method: "GET",
         path: `/v2/gen-ai/anthropic/keys`,
         operationId: "genaiListAnthropicApiKeys",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -716,14 +641,17 @@ export function genaiListAnthropicApiKeys(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ApiListAnthropicAPIKeysOutput") as ApiListAnthropicAPIKeysOutput,
+            fromWire(
+              response.data,
+              "ApiListAnthropicAPIKeysOutput",
+            ) as ApiListAnthropicAPIKeysOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -749,13 +677,7 @@ export function genaiCreateAnthropicApiKey(
         method: "POST",
         path: `/v2/gen-ai/anthropic/keys`,
         operationId: "genaiCreateAnthropicApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -765,17 +687,17 @@ export function genaiCreateAnthropicApiKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateAnthropicAPIKeyOutput",
             ) as ApiCreateAnthropicAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -802,24 +724,19 @@ export function genaiGetAnthropicApiKey(
         method: "GET",
         path: `/v2/gen-ai/anthropic/keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}`,
         operationId: "genaiGetAnthropicApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiGetAnthropicAPIKeyOutput") as ApiGetAnthropicAPIKeyOutput,
+          response,
+          () =>
+            fromWire(response.data, "ApiGetAnthropicAPIKeyOutput") as ApiGetAnthropicAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -855,13 +772,7 @@ export function genaiUpdateAnthropicApiKey(
         method: "PUT",
         path: `/v2/gen-ai/anthropic/keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}`,
         operationId: "genaiUpdateAnthropicApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -872,17 +783,17 @@ export function genaiUpdateAnthropicApiKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiUpdateAnthropicAPIKeyOutput",
             ) as ApiUpdateAnthropicAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -909,28 +820,22 @@ export function genaiDeleteAnthropicApiKey(
         method: "DELETE",
         path: `/v2/gen-ai/anthropic/keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}`,
         operationId: "genaiDeleteAnthropicApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiDeleteAnthropicAPIKeyOutput",
             ) as ApiDeleteAnthropicAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -963,13 +868,7 @@ export function genaiListAgentsByAnthropicKey(
         method: "GET",
         path: `/v2/gen-ai/anthropic/keys/${encodePathSegment(uuid, "uuid")}/agents`,
         operationId: "genaiListAgentsByAnthropicKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -978,17 +877,17 @@ export function genaiListAgentsByAnthropicKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListAgentsByAnthropicKeyOutput",
             ) as ApiListAgentsByAnthropicKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

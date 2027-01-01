@@ -5,9 +5,6 @@ import type { KafkaTopicBase } from "./databases-kafka-databases-list-kafka-topi
 
 import type { KafkaTopicConfig } from "./databases-kafka-shared";
 
-/**
- * Typed representation of the `KafkaSchemaVersionVerbose` API schema.
- */
 export interface KafkaSchemaVersionVerbose {
   /**
    * The id for schema.

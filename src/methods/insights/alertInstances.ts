@@ -55,15 +55,15 @@ export function insightsListAlertInstances(
 ): SdkPromise<SdkResource<ListAlertInstancesResponse>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (ruleId != null) {
+      if (ruleId !== undefined) {
         validateUuid("rule_id", ruleId);
       }
 
@@ -71,13 +71,7 @@ export function insightsListAlertInstances(
         method: "GET",
         path: `/v2/insights/alert-instances`,
         operationId: "insightsListAlertInstances",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -90,17 +84,17 @@ export function insightsListAlertInstances(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListAlertInstancesResponse),
+              checkResponse(response.data, checkListAlertInstancesResponse),
               "ListAlertInstancesResponse",
             ) as ListAlertInstancesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -129,29 +123,23 @@ export function insightsGetAlertInstance(
         method: "GET",
         path: `/v2/insights/alert-instances/${encodePathSegment(id, "id")}`,
         operationId: "insightsGetAlertInstance",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAlertInstanceResponse),
+              checkResponse(response.data, checkAlertInstanceResponse),
               "AlertInstanceResponse",
             ) as AlertInstanceResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

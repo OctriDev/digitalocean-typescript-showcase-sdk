@@ -3,9 +3,6 @@
 
 import type { ApiModelEvaluationRunSummary } from "./agent-platform-api-api-model-shared";
 
-/**
- * Typed representation of the `ApiUpdateModelEvaluationRunInputPublic` API schema.
- */
 export interface ApiUpdateModelEvaluationRunInputPublic {
   /**
    * UUID of the model evaluation run to update. Returned by `CreateModelEvaluationRun`
@@ -23,9 +20,6 @@ export interface ApiUpdateModelEvaluationRunInputPublic {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiUpdateModelEvaluationRunOutput` API schema.
- */
 export interface ApiUpdateModelEvaluationRunOutput {
   /**
    * Model Evaluation Run Summary - lightweight view used in run history list.

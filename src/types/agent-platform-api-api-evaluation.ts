@@ -3,7 +3,7 @@
 
 import type { ApiCustomEvaluationMetricConfig } from "./agent-platform-api-api-custom";
 
-import type { ApiTraceSpan } from "./agent-platform-api-api-llm-span";
+import type { ApiTraceSpan } from "./agent-platform-api-api-meta";
 
 import type { ApiModelPricingEntry } from "./agent-platform-api-api-model-genai-get-model-evaluation-run";
 
@@ -17,9 +17,6 @@ import type { ApiTokenPricing } from "./agent-platform-api-api-token";
 
 import type { ApiTraceSpanType } from "./agent-platform-api-api-trace";
 
-/**
- * Typed representation of the `ApiEvaluationDataset` API schema.
- */
 export interface ApiEvaluationDataset {
   /**
    * Time created at.
@@ -41,8 +38,6 @@ export interface ApiEvaluationDataset {
    */
   datasetParadigm?: ApiEvaluationDatasetParadigm;
   /**
-   * Optional enumerated value serialized in the `dataset_type` wire field.
-   *
    * @example "EVALUATION_DATASET_TYPE_UNKNOWN"
    */
   datasetType?: ApiEvaluationDatasetType;
@@ -85,9 +80,6 @@ export type ApiEvaluationDatasetType =
   | "EVALUATION_DATASET_TYPE_MODEL"
   | (string & {});
 
-/**
- * Typed representation of the `ApiEvaluationMetric` API schema.
- */
 export interface ApiEvaluationMetric {
   /**
    * Saved model evaluation presets that reference this metric. Populated for
@@ -96,8 +88,6 @@ export interface ApiEvaluationMetric {
    */
   associatedPresets?: ApiAssociatedModelEvaluationPreset[];
   /**
-   * Optional enumerated value serialized in the `category` wire field.
-   *
    * @example "METRIC_CATEGORY_UNSPECIFIED"
    */
   category?: ApiEvaluationMetricCategory;
@@ -107,8 +97,6 @@ export interface ApiEvaluationMetric {
    */
   customEvalConfig?: ApiCustomEvaluationMetricConfig;
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "example string"
    */
   description?: string;
@@ -126,38 +114,26 @@ export interface ApiEvaluationMetric {
    */
   inverted?: boolean;
   /**
-   * Optional `boolean` value serialized in the `is_metric_goal` wire field.
-   *
    * @example true
    */
   isMetricGoal?: boolean;
   /**
-   * Optional `string` value serialized in the `metric_name` wire field.
-   *
    * @example "example name"
    */
   metricName?: string;
   /**
-   * Optional `int64`-formatted value serialized in the `metric_rank` wire field.
-   *
    * @example 123
    */
   metricRank?: number;
   /**
-   * Optional enumerated value serialized in the `metric_type` wire field.
-   *
    * @example "METRIC_TYPE_UNSPECIFIED"
    */
   metricType?: ApiEvaluationMetricType;
   /**
-   * Optional `string` value serialized in the `metric_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   metricUuid?: string;
   /**
-   * Optional enumerated value serialized in the `metric_value_type` wire field.
-   *
    * @example "METRIC_VALUE_TYPE_UNSPECIFIED"
    */
   metricValueType?: ApiEvaluationMetricValueType;
@@ -192,9 +168,6 @@ export type ApiEvaluationMetricCategory =
   | "METRIC_CATEGORY_CONVERSATIONAL"
   | (string & {});
 
-/**
- * Typed representation of the `ApiEvaluationMetricResult` API schema.
- */
 export interface ApiEvaluationMetricResult {
   /**
    * Error description if the metric could not be calculated.
@@ -215,8 +188,6 @@ export interface ApiEvaluationMetricResult {
    */
   metricUuid?: string;
   /**
-   * Optional enumerated value serialized in the `metric_value_type` wire field.
-   *
    * @example "METRIC_VALUE_TYPE_UNSPECIFIED"
    */
   metricValueType?: ApiEvaluationMetricValueType;
@@ -302,9 +273,6 @@ export interface ApiEvaluationPricing {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiEvaluationRun` API schema.
- */
 export interface ApiEvaluationRun {
   /**
    * Whether agent is deleted
@@ -343,14 +311,10 @@ export interface ApiEvaluationRun {
    */
   agentWorkspaceUuid?: string;
   /**
-   * Optional `string` value serialized in the `created_by_user_email` wire field.
-   *
    * @example "example@example.com"
    */
   createdByUserEmail?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `created_by_user_id` wire field.
-   *
    * @example "12345"
    */
   createdByUserId?: string;
@@ -390,9 +354,6 @@ export interface ApiEvaluationRun {
    * @example "2023-01-01T00:00:00Z"
    */
   queuedAt?: string;
-  /**
-   * Optional array value serialized in the `run_level_metric_results` wire field.
-   */
   runLevelMetricResults?: ApiEvaluationMetricResult[];
   /**
    * Run name.
@@ -400,9 +361,6 @@ export interface ApiEvaluationRun {
    * @example "example name"
    */
   runName?: string;
-  /**
-   * Optional object value serialized in the `star_metric_result` wire field.
-   */
   starMetricResult?: ApiEvaluationMetricResult;
   /**
    * Run start time.
@@ -461,122 +419,75 @@ export type ApiEvaluationScope =
   | "EVALUATION_SCOPE_MODEL"
   | (string & {});
 
-/**
- * Typed representation of the `ApiEvaluationTestCase` API schema.
- */
 export interface ApiEvaluationTestCase {
   /**
-   * Optional `date-time`-formatted value serialized in the `archived_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   archivedAt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `string` value serialized in the `created_by_user_email` wire field.
-   *
    * @example "example@example.com"
    */
   createdByUserEmail?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `created_by_user_id` wire field.
-   *
    * @example "12345"
    */
   createdByUserId?: string;
-  /**
-   * Optional object value serialized in the `dataset` wire field.
-   */
   dataset?: ApiEvaluationDataset;
   /**
-   * Optional `string` value serialized in the `dataset_name` wire field.
-   *
    * @example "example name"
    */
   datasetName?: string;
   /**
-   * Optional `string` value serialized in the `dataset_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   datasetUuid?: string;
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "example string"
    */
   description?: string;
   /**
-   * Optional `int32`-formatted value serialized in the `latest_version_number_of_runs` wire field.
-   *
    * @example 123
    */
   latestVersionNumberOfRuns?: number;
-  /**
-   * Optional array value serialized in the `metrics` wire field.
-   */
   metrics?: ApiEvaluationMetric[];
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "example name"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `star_metric` wire field.
-   */
   starMetric?: ApiStarMetric;
   /**
-   * Optional `string` value serialized in the `test_case_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   testCaseUuid?: string;
   /**
-   * Optional `int32`-formatted value serialized in the `total_runs` wire field.
-   *
    * @example 123
    */
   totalRuns?: number;
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   updatedAt?: string;
   /**
-   * Optional `string` value serialized in the `updated_by_user_email` wire field.
-   *
    * @example "example@example.com"
    */
   updatedByUserEmail?: string;
   /**
-   * Optional `uint64`-formatted value serialized in the `updated_by_user_id` wire field.
-   *
    * @example "12345"
    */
   updatedByUserId?: string;
   /**
-   * Optional `int64`-formatted value serialized in the `version` wire field.
-   *
    * @example 123
    */
   version?: number;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiEvaluationTestCaseMetricList` API schema.
- */
 export interface ApiEvaluationTestCaseMetricList {
   /**
-   * Optional array value serialized in the `metric_uuids` wire field.
-   *
    * @example ["example string"]
    */
   metricUuids?: string[];

@@ -39,9 +39,6 @@ export const checkAllMembers: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `AutoscalePool` API schema.
- */
 export interface AutoscalePool {
   /**
    * A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool creation.
@@ -59,13 +56,7 @@ export interface AutoscalePool {
    * The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource utilization or static configuration).
    */
   config: AutoscalePoolConfig;
-  /**
-   * Required object value serialized in the `droplet_template` wire field.
-   */
   dropletTemplate: AutoscalePoolDropletTemplate;
-  /**
-   * Optional object value serialized in the `current_utilization` wire field.
-   */
   currentUtilization?: CurrentUtilization;
   /**
    * A time value given in ISO8601 combined date and time format that represents when the autoscale pool was created.
@@ -119,9 +110,6 @@ export const checkAutoscalePoolConfig: ResponseCheck = (value, path) => {
   }
 };
 
-/**
- * Typed representation of the `AutoscalePoolCreate` API schema.
- */
 export interface AutoscalePoolCreate {
   /**
    * The human-readable name of the autoscale pool. This field cannot be updated
@@ -133,22 +121,13 @@ export interface AutoscalePoolCreate {
    * The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource utilization or static configuration).
    */
   config: AutoscalePoolCreateConfig;
-  /**
-   * Required object value serialized in the `droplet_template` wire field.
-   */
   dropletTemplate: AutoscalePoolDropletTemplate;
   [key: string]: any;
 }
 
 export type AutoscalePoolCreateConfig = AutoscalePoolStaticConfig | AutoscalePoolDynamicConfig;
 
-/**
- * Typed representation of the `AutoscalePoolCreateResponse` API schema.
- */
 export interface AutoscalePoolCreateResponse {
-  /**
-   * Optional object value serialized in the `autoscale_pool` wire field.
-   */
   autoscalePool?: AutoscalePool;
   [key: string]: any;
 }
@@ -158,9 +137,6 @@ export const checkAutoscalePoolCreateResponse: ResponseCheck = (value, path) => 
   checkField(value, path, "autoscale_pool", checkAutoscalePool);
 };
 
-/**
- * Typed representation of the `AutoscalePoolDropletTemplate` API schema.
- */
 export interface AutoscalePoolDropletTemplate {
   /**
    * The name(s) to be applied to all Droplets in the autoscale pool.
@@ -267,9 +243,6 @@ export const checkAutoscalePoolDropletTemplate: ResponseCheck = (value, path) =>
   requireFields(value, path, ["region", "image", "size", "ssh_keys"]);
 };
 
-/**
- * Typed representation of the `AutoscalePoolDynamicConfig` API schema.
- */
 export interface AutoscalePoolDynamicConfig {
   /**
    * The minimum number of Droplets in an autoscale pool.
@@ -309,9 +282,6 @@ export const checkAutoscalePoolDynamicConfig: ResponseCheck = (value, path) => {
   requireFields(value, path, ["min_instances", "max_instances"]);
 };
 
-/**
- * Typed representation of the `AutoscalePoolStaticConfig` API schema.
- */
 export interface AutoscalePoolStaticConfig {
   /**
    * Fixed number of instances in an autoscale pool.
@@ -327,9 +297,6 @@ export const checkAutoscalePoolStaticConfig: ResponseCheck = (value, path) => {
   requireFields(value, path, ["target_number_instances"]);
 };
 
-/**
- * Typed representation of the `CurrentUtilization` API schema.
- */
 export interface CurrentUtilization {
   /**
    * The average memory utilization of the autoscale pool.
@@ -346,13 +313,7 @@ export interface CurrentUtilization {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ExistingAutoscalePool` API schema.
- */
 export interface ExistingAutoscalePool {
-  /**
-   * Optional object value serialized in the `autoscale_pool` wire field.
-   */
   autoscalePool?: AutoscalePool;
   [key: string]: any;
 }
@@ -362,9 +323,6 @@ export const checkExistingAutoscalePool: ResponseCheck = (value, path) => {
   checkField(value, path, "autoscale_pool", checkAutoscalePool);
 };
 
-/**
- * Typed representation of the `History` API schema.
- */
 export interface History {
   /**
    * The unique identifier of the history event.
@@ -436,9 +394,6 @@ export const checkHistoryEvents: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `Member` API schema.
- */
 export interface Member {
   /**
    * The unique identifier of the Droplet.
@@ -477,9 +432,6 @@ export interface Member {
    * @example "active"
    */
   status: "provisioning" | "active" | "deleting" | "off" | (string & {});
-  /**
-   * Required object value serialized in the `current_utilization` wire field.
-   */
   currentUtilization: MemberCurrentUtilization;
   [key: string]: any;
 }
@@ -496,9 +448,6 @@ export const checkMember: ResponseCheck = (value, path) => {
   ]);
 };
 
-/**
- * Typed representation of the `MemberCurrentUtilization` API schema.
- */
 export interface MemberCurrentUtilization {
   /**
    * The memory utilization average of the individual Droplet.

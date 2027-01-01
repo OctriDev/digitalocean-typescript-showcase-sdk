@@ -61,25 +61,22 @@ export function genaiGetSimulationEpisode(
         method: "GET",
         path: `/v2/gen-ai/simulation_runs/${encodePathSegment(runUuid, "run_uuid")}/episodes/${encodePathSegment(episodeUuid, "episode_uuid")}`,
         operationId: "genaiGetSimulationEpisode",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ApiGetSimulationEpisodeOutput") as ApiGetSimulationEpisodeOutput,
+            fromWire(
+              response.data,
+              "ApiGetSimulationEpisodeOutput",
+            ) as ApiGetSimulationEpisodeOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -110,28 +107,22 @@ export function genaiGetSimulationEpisodeTrajectory(
         method: "GET",
         path: `/v2/gen-ai/simulation_runs/${encodePathSegment(runUuid, "run_uuid")}/episodes/${encodePathSegment(episodeUuid, "episode_uuid")}/trajectory`,
         operationId: "genaiGetSimulationEpisodeTrajectory",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiGetSimulationEpisodeTrajectoryOutput",
             ) as ApiGetSimulationEpisodeTrajectoryOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -160,28 +151,22 @@ export function genaiGetSimulationEpisodeTrajectoryUrl(
         method: "GET",
         path: `/v2/gen-ai/simulation_runs/${encodePathSegment(runUuid, "run_uuid")}/episodes/${encodePathSegment(episodeUuid, "episode_uuid")}/trajectory_url`,
         operationId: "genaiGetSimulationEpisodeTrajectoryUrl",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiGetSimulationEpisodeTrajectoryURLOutput",
             ) as ApiGetSimulationEpisodeTrajectoryURLOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -201,24 +186,18 @@ export function genaiListWorkspaces(
         method: "GET",
         path: `/v2/gen-ai/workspaces`,
         operationId: "genaiListWorkspaces",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListWorkspacesOutput") as ApiListWorkspacesOutput,
+          response,
+          () => fromWire(response.data, "ApiListWorkspacesOutput") as ApiListWorkspacesOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -245,13 +224,7 @@ export function genaiCreateWorkspace(
         method: "POST",
         path: `/v2/gen-ai/workspaces`,
         operationId: "genaiCreateWorkspace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -262,13 +235,13 @@ export function genaiCreateWorkspace(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiCreateWorkspaceOutput") as ApiCreateWorkspaceOutput,
+          response,
+          () => fromWire(response.data, "ApiCreateWorkspaceOutput") as ApiCreateWorkspaceOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -295,24 +268,18 @@ export function genaiGetWorkspace(
         method: "GET",
         path: `/v2/gen-ai/workspaces/${encodePathSegment(workspaceUuid, "workspace_uuid")}`,
         operationId: "genaiGetWorkspace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiGetWorkspaceOutput") as ApiGetWorkspaceOutput,
+          response,
+          () => fromWire(response.data, "ApiGetWorkspaceOutput") as ApiGetWorkspaceOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -348,13 +315,7 @@ export function genaiUpdateWorkspace(
         method: "PUT",
         path: `/v2/gen-ai/workspaces/${encodePathSegment(workspaceUuid, "workspace_uuid")}`,
         operationId: "genaiUpdateWorkspace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -365,13 +326,13 @@ export function genaiUpdateWorkspace(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiUpdateWorkspaceOutput") as ApiUpdateWorkspaceOutput,
+          response,
+          () => fromWire(response.data, "ApiUpdateWorkspaceOutput") as ApiUpdateWorkspaceOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -398,24 +359,18 @@ export function genaiDeleteWorkspace(
         method: "DELETE",
         path: `/v2/gen-ai/workspaces/${encodePathSegment(workspaceUuid, "workspace_uuid")}`,
         operationId: "genaiDeleteWorkspace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiDeleteWorkspaceOutput") as ApiDeleteWorkspaceOutput,
+          response,
+          () => fromWire(response.data, "ApiDeleteWorkspaceOutput") as ApiDeleteWorkspaceOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -448,13 +403,7 @@ export function genaiListAgentsByWorkspace(
         method: "GET",
         path: `/v2/gen-ai/workspaces/${encodePathSegment(workspaceUuid, "workspace_uuid")}/agents`,
         operationId: "genaiListAgentsByWorkspace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -464,17 +413,17 @@ export function genaiListAgentsByWorkspace(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListAgentsByWorkspaceOutput",
             ) as ApiListAgentsByWorkspaceOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -508,13 +457,7 @@ export function genaiUpdateAgentsWorkspace(
         method: "PUT",
         path: `/v2/gen-ai/workspaces/${encodePathSegment(workspaceUuid, "workspace_uuid")}/agents`,
         operationId: "genaiUpdateAgentsWorkspace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -524,17 +467,17 @@ export function genaiUpdateAgentsWorkspace(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiMoveAgentsToWorkspaceOutput",
             ) as ApiMoveAgentsToWorkspaceOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -561,28 +504,22 @@ export function genaiListEvaluationTestCasesByWorkspace(
         method: "GET",
         path: `/v2/gen-ai/workspaces/${encodePathSegment(workspaceUuid, "workspace_uuid")}/evaluation_test_cases`,
         operationId: "genaiListEvaluationTestCasesByWorkspace",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListEvaluationTestCasesByWorkspaceOutput",
             ) as ApiListEvaluationTestCasesByWorkspaceOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

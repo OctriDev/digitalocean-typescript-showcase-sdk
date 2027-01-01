@@ -5,9 +5,6 @@ import type { MysqlSettings } from "./databases-mysql";
 
 import type { UserSettings } from "./databases-user";
 
-/**
- * Typed representation of the `DatabaseUserRequest` API schema.
- */
 export interface DatabaseUserRequest {
   /**
    * The name of a database user.
@@ -15,13 +12,7 @@ export interface DatabaseUserRequest {
    * @example "app-01"
    */
   name: string;
-  /**
-   * Optional object value serialized in the `mysql_settings` wire field.
-   */
   mysqlSettings?: MysqlSettings;
-  /**
-   * Optional object value serialized in the `settings` wire field.
-   */
   settings?: UserSettings;
   [key: string]: any;
 }

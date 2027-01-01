@@ -28,21 +28,15 @@ export function registryGet(
         method: "GET",
         path: `/v2/registry`,
         operationId: "registryGet",
-        errors: {
-          "401": "ApiError",
-          "412": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "RegistryInfo") as RegistryInfo),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "RegistryInfo") as RegistryInfo),
+        response.data,
       ),
   );
 }
@@ -81,7 +75,7 @@ export function registryCreate(
         method: "POST",
         path: `/v2/registry`,
         operationId: "registryCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -93,10 +87,10 @@ export function registryCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "RegistryInfo") as RegistryInfo),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "RegistryInfo") as RegistryInfo),
+        response.data,
       ),
   );
 }
@@ -122,14 +116,7 @@ export function registryDelete(
         method: "DELETE",
         path: `/v2/registry`,
         operationId: "registryDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "412": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

@@ -19,7 +19,6 @@ import {
 import { configureClient } from "../../../dist/client.js";
 import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
 import {
-  harnessGetSession,
   harnessUpdateSession,
   harnessListSessionCheckpoints,
   harnessCreateSessionCheckpoint,
@@ -34,7 +33,8 @@ import {
   harnessPostSessionSandboxExec,
   harnessGetSessionWorkspaceDownload,
   harnessCreateSessionWorkspaceTransfer,
-} from "../../../dist/methods/harnessRuntime/harnessGetSession.js";
+  harnessGetSessionWorkspaceTransfer,
+} from "../../../dist/methods/harnessRuntime/harnessUpdateSession.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -46,12 +46,6 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
-  harnessGetSession: {
-    route: "harness_get_session",
-    endpoint: "GET /v2/agents/sessions/{session_id}",
-    mediaType: null,
-    invoke: (bag) => harnessGetSession(config, { sessionId: bag["session_id"] }),
-  },
   harnessUpdateSession: {
     route: "harness_update_session",
     endpoint: "PATCH /v2/agents/sessions/{session_id}",
@@ -212,9 +206,20 @@ const CALL = {
         sessionId: bag["session_id"],
       }),
   },
+  harnessGetSessionWorkspaceTransfer: {
+    route: "harness_get_session_workspace_transfer",
+    endpoint: "GET /v2/agents/sessions/{session_id}/workspace/transfers/{transfer_id}",
+    mediaType: null,
+    renamedKeys: ["transfer_id", "bytes_written", "download_url", "expires_at", "error_message"],
+    invoke: (bag) =>
+      harnessGetSessionWorkspaceTransfer(config, {
+        sessionId: bag["session_id"],
+        transferId: bag["transfer_id"],
+      }),
+  },
 };
 
-test("harnessRuntime/harnessGetSession methods reach the mock server and decode its responses", async (t) => {
+test("harnessRuntime/harnessUpdateSession methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

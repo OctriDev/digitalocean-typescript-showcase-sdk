@@ -19,9 +19,6 @@ import { checkAppLogDestinationDefinition } from "./apps-app-log";
 
 import { checkAppVariableDefinition } from "./apps-app";
 
-/**
- * Typed representation of the `AppComponentBase` API schema.
- */
 export interface AppComponentBase {
   /**
    * The name. Must be unique across all components within the same app.
@@ -29,25 +26,10 @@ export interface AppComponentBase {
    * @example "api"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `git` wire field.
-   */
   git?: AppsGitSourceSpec;
-  /**
-   * Optional object value serialized in the `github` wire field.
-   */
   github?: AppsGithubSourceSpec;
-  /**
-   * Optional object value serialized in the `gitlab` wire field.
-   */
   gitlab?: AppsGitlabSourceSpec;
-  /**
-   * Optional object value serialized in the `bitbucket` wire field.
-   */
   bitbucket?: AppsBitbucketSourceSpec;
-  /**
-   * Optional object value serialized in the `image` wire field.
-   */
   image?: AppsImageSourceSpec;
   /**
    * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build
@@ -97,52 +79,34 @@ export const checkAppComponentBase: ResponseCheck = (value, path) => {
   checkItems(value, path, "log_destinations", checkAppLogDestinationDefinition);
 };
 
-/**
- * Typed representation of the `AppComponentHealth` API schema.
- */
 export interface AppComponentHealth {
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "sample_app"
    */
   name?: string;
   /**
-   * Optional `double`-formatted value serialized in the `cpu_usage_percent` wire field.
-   *
    * @example 30
    */
   cpuUsagePercent?: number;
   /**
-   * Optional `double`-formatted value serialized in the `memory_usage_percent` wire field.
-   *
    * @example 25
    */
   memoryUsagePercent?: number;
   /**
-   * Optional `int64`-formatted value serialized in the `replicas_desired` wire field.
-   *
    * @example 1
    */
   replicasDesired?: number;
   /**
-   * Optional `int64`-formatted value serialized in the `replicas_ready` wire field.
-   *
    * @example 1
    */
   replicasReady?: number;
   /**
-   * Optional enumerated value serialized in the `state` wire field.
-   *
    * @example "HEALTHY"
    */
   state?: "UNKNOWN" | "HEALTHY" | "UNHEALTHY" | (string & {});
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppComponentInstanceBase` API schema.
- */
 export interface AppComponentInstanceBase {
   /**
    * The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.

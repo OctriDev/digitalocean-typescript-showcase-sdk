@@ -46,29 +46,23 @@ export function databasesGetConfig(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/config`,
         operationId: "databasesGetConfig",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseConfigResponse),
+              checkResponse(response.data, checkDatabaseConfigResponse),
               "DatabaseConfigResponse",
             ) as DatabaseConfigResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -87,7 +81,6 @@ export type DatabasesPatchConfigParams = DatabaseConfig & {
  * To update the configuration for an existing database cluster, send a PATCH request to `/v2/databases/$DATABASE_ID/config`.
  *
  * @param databaseClusterUuid - A unique identifier for a database cluster.
- * @param config_ - Optional API value serialized in the `config` wire field.
  */
 export function databasesPatchConfig(
   config: ClientConfig,
@@ -102,13 +95,7 @@ export function databasesPatchConfig(
         method: "PATCH",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/config`,
         operationId: "databasesPatchConfig",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

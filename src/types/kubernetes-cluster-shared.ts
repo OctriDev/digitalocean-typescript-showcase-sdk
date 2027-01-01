@@ -27,9 +27,6 @@ import { type ResponseCheck, checkItems, requireFields } from "../response-check
 
 import { checkKubernetesNodePool } from "./kubernetes-kubernetes";
 
-/**
- * Typed representation of the `Cluster` API schema.
- */
 export interface Cluster {
   /**
    * A unique ID that can be used to identify and reference a Kubernetes cluster.
@@ -296,9 +293,6 @@ export type ClusterAutoscalerConfiguration = {
   [key: string]: any;
 } | null;
 
-/**
- * Typed representation of the `ClusterRead` API schema.
- */
 export interface ClusterRead {
   /**
    * A unique ID that can be used to identify and reference a Kubernetes cluster.
@@ -530,9 +524,6 @@ export const checkClusterRead: ResponseCheck = (value, path) => {
   checkItems(value, path, "node_pools", checkKubernetesNodePool);
 };
 
-/**
- * Typed representation of the `ClusterRegistries` API schema.
- */
 export interface ClusterRegistries {
   /**
    * An array containing the UUIDs of Kubernetes clusters.
@@ -549,9 +540,6 @@ export interface ClusterRegistries {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ClusterRegistry` API schema.
- */
 export interface ClusterRegistry {
   /**
    * An array containing the UUIDs of Kubernetes clusters.

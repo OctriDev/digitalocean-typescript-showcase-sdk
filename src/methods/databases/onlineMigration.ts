@@ -38,22 +38,16 @@ export function databasesGetMigrationStatus(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/online-migration`,
         operationId: "databasesGetMigrationStatus",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "OnlineMigration") as OnlineMigration),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "OnlineMigration") as OnlineMigration),
+        response.data,
       ),
   );
 }
@@ -82,7 +76,6 @@ export type DatabasesUpdateOnlineMigrationParams = SourceDatabase & {
  * [Valkey](https://docs.digitalocean.com/products/databases/valkey/how-to/migrate/) clusters.
  *
  * @param databaseClusterUuid - A unique identifier for a database cluster.
- * @param source - Required object value serialized in the `source` wire field.
  * @param disableSsl - Enables SSL encryption when connecting to the source
  *   database.
  * @param ignoreDbs - List of databases that should be ignored during migration.
@@ -106,13 +99,7 @@ export function databasesUpdateOnlineMigration(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/online-migration`,
         operationId: "databasesUpdateOnlineMigration",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -124,10 +111,10 @@ export function databasesUpdateOnlineMigration(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "OnlineMigration") as OnlineMigration),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "OnlineMigration") as OnlineMigration),
+        response.data,
       ),
   );
 }
@@ -160,13 +147,7 @@ export function databasesDeleteOnlineMigration(
         method: "DELETE",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/online-migration/${encodePathSegment(migrationId, "migration_id")}`,
         operationId: "databasesDeleteOnlineMigration",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

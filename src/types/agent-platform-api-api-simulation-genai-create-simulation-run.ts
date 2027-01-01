@@ -19,9 +19,6 @@ export interface ApiSimulationEvaluationConfig {
    * @example ["example string"]
    */
   metricUuids?: string[];
-  /**
-   * Optional object value serialized in the `star_metric` wire field.
-   */
   starMetric?: ApiStarMetric;
   [key: string]: any;
 }

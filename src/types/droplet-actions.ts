@@ -128,13 +128,7 @@ export type DropletActionResize = DropletAction & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `DropletActionResponse` API schema.
- */
 export interface DropletActionResponse {
-  /**
-   * Optional object value serialized in the `action` wire field.
-   */
   action?: Action;
   [key: string]: any;
 }
@@ -164,13 +158,7 @@ export type DropletActionSnapshot = DropletAction & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `DropletActionsResponse` API schema.
- */
 export interface DropletActionsResponse {
-  /**
-   * Optional array value serialized in the `actions` wire field.
-   */
   actions?: Action[];
   [key: string]: any;
 }

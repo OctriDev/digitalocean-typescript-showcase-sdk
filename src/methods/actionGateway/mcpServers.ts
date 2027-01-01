@@ -100,7 +100,7 @@ export function mcpServersCreate(
     async () => {
       validatePattern("serverRef", serverRef, "^[a-z][a-z0-9-]{0,63}$");
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 1024 });
       }
 
@@ -108,14 +108,7 @@ export function mcpServersCreate(
         method: "POST",
         path: `/v2/action-gateway/mcp-servers`,
         operationId: "mcpServersCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -137,10 +130,13 @@ export function mcpServersCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "McpServerResponse") as McpServerResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "McpServerResponse") as McpServerResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -160,18 +156,18 @@ export function mcpServersList(
         method: "GET",
         path: `/v2/action-gateway/mcp-servers`,
         operationId: "mcpServersList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListMcpServersResponse") as ListMcpServersResponse,
+          response,
+          () => fromWire(response.data, "ListMcpServersResponse") as ListMcpServersResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -199,21 +195,18 @@ export function mcpServersGet(
         method: "GET",
         path: `/v2/action-gateway/mcp-servers/${encodePathSegment(serverRef, "server_ref")}`,
         operationId: "mcpServersGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "McpServerResponse") as McpServerResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "McpServerResponse") as McpServerResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -245,7 +238,7 @@ export function mcpServersPatch(
 ): SdkPromise<SdkResource<McpServerResponse>> {
   return sdkPromise(
     async () => {
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 1024 });
       }
 
@@ -253,14 +246,7 @@ export function mcpServersPatch(
         method: "PATCH",
         path: `/v2/action-gateway/mcp-servers/${encodePathSegment(serverRef, "server_ref")}`,
         operationId: "mcpServersPatch",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -270,10 +256,13 @@ export function mcpServersPatch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "McpServerResponse") as McpServerResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "McpServerResponse") as McpServerResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -305,21 +294,18 @@ export function mcpServersDelete(
         method: "DELETE",
         path: `/v2/action-gateway/mcp-servers/${encodePathSegment(serverRef, "server_ref")}`,
         operationId: "mcpServersDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "McpServerResponse") as McpServerResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "McpServerResponse") as McpServerResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -359,14 +345,7 @@ export function mcpServersRunResync(
         method: "POST",
         path: `/v2/action-gateway/mcp-servers/${encodePathSegment(serverRef, "server_ref")}/resync`,
         operationId: "mcpServersRunResync",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -375,13 +354,13 @@ export function mcpServersRunResync(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ResyncMcpServerResponse") as ResyncMcpServerResponse,
+          response,
+          () => fromWire(response.data, "ResyncMcpServerResponse") as ResyncMcpServerResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -409,18 +388,12 @@ export function mcpServersListTools(
         method: "GET",
         path: `/v2/action-gateway/mcp-servers/${encodePathSegment(serverRef, "server_ref")}/tools`,
         operationId: "mcpServersListTools",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -460,14 +433,7 @@ export function mcpServersUpdateTools(
         method: "PUT",
         path: `/v2/action-gateway/mcp-servers/${encodePathSegment(serverRef, "server_ref")}/tools`,
         operationId: "mcpServersUpdateTools",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -477,6 +443,6 @@ export function mcpServersUpdateTools(
         },
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }

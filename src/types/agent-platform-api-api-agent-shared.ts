@@ -49,8 +49,6 @@ export interface ApiAgentAPIKeyInfo {
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `secret_key` wire field.
-   *
    * @example "example string"
    */
   secretKey?: string;
@@ -105,20 +103,13 @@ export interface ApiAgentFunction {
    */
   description?: string;
   /**
-   * Optional `string` value serialized in the `faas_name` wire field.
-   *
    * @example "example name"
    */
   faasName?: string;
   /**
-   * Optional `string` value serialized in the `faas_namespace` wire field.
-   *
    * @example "example name"
    */
   faasNamespace?: string;
-  /**
-   * Optional object value serialized in the `input_schema` wire field.
-   */
   inputSchema?: { [key: string]: unknown };
   /**
    * Name
@@ -126,9 +117,6 @@ export interface ApiAgentFunction {
    * @example "example name"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `output_schema` wire field.
-   */
   outputSchema?: { [key: string]: unknown };
   /**
    * Last modified
@@ -156,87 +144,57 @@ export interface ApiAgentFunction {
  */
 export interface ApiAgentGuardrail {
   /**
-   * Optional `string` value serialized in the `agent_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   agentUuid?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `string` value serialized in the `default_response` wire field.
-   *
    * @example "example string"
    */
   defaultResponse?: string;
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "example string"
    */
   description?: string;
   /**
-   * Optional `string` value serialized in the `guardrail_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   guardrailUuid?: string;
   /**
-   * Optional `boolean` value serialized in the `is_attached` wire field.
-   *
    * @example true
    */
   isAttached?: boolean;
   /**
-   * Optional `boolean` value serialized in the `is_default` wire field.
-   *
    * @example true
    */
   isDefault?: boolean;
-  /**
-   * Optional object value serialized in the `metadata` wire field.
-   */
   metadata?: { [key: string]: unknown };
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "example name"
    */
   name?: string;
   /**
-   * Optional `int32`-formatted value serialized in the `priority` wire field.
-   *
    * @example 123
    */
   priority?: number;
   /**
-   * Optional enumerated value serialized in the `type` wire field.
-   *
    * @example "GUARDRAIL_TYPE_UNKNOWN"
    */
   type?: ApiGuardrailType;
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   updatedAt?: string;
   /**
-   * Optional `string` value serialized in the `uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   uuid?: string;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiAgentLoggingConfig` API schema.
- */
 export interface ApiAgentLoggingConfig {
   /**
    * Galileo project identifier
@@ -393,9 +351,6 @@ export interface ApiAgentTemplate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiAgentTemplateGuardrail` API schema.
- */
 export interface ApiAgentTemplateGuardrail {
   /**
    * Priority of the guardrail

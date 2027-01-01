@@ -15,7 +15,7 @@ import type {
   ApiMeta,
   ApiScheduledIndexingInfo,
   ApiWorkspace,
-} from "./agent-platform-api-api-llm-span";
+} from "./agent-platform-api-api-meta";
 
 import type { ApiModelCatalogCard } from "./agent-platform-api-api-model-genai-get-model-catalog-card";
 
@@ -24,7 +24,7 @@ import type {
   ApiModelEvaluationRunDetail,
 } from "./agent-platform-api-api-model-genai-get-model-evaluation-run";
 
-import type { ApiModelRouter } from "./agent-platform-api-api-model-pricing";
+import type { ApiModelRouter } from "./agent-platform-api-api-model-provider-key-info";
 
 import type { ApiModelEvaluationPreset } from "./agent-platform-api-api-model-shared";
 
@@ -76,9 +76,6 @@ export interface ApiGetAgentUsageOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetAnthropicAPIKeyOutput` API schema.
- */
 export interface ApiGetAnthropicAPIKeyOutput {
   /**
    * Anthropic API Key Info
@@ -128,24 +125,12 @@ export interface ApiGetEvaluationDatasetDownloadURLOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetEvaluationRunOutput` API schema.
- */
 export interface ApiGetEvaluationRunOutput {
-  /**
-   * Optional object value serialized in the `evaluation_run` wire field.
-   */
   evaluationRun?: ApiEvaluationRun;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetEvaluationRunPromptResultsOutput` API schema.
- */
 export interface ApiGetEvaluationRunPromptResultsOutput {
-  /**
-   * Optional object value serialized in the `prompt` wire field.
-   */
   prompt?: ApiPrompt;
   [key: string]: any;
 }
@@ -154,9 +139,6 @@ export interface ApiGetEvaluationRunPromptResultsOutput {
  * Gets the full results of an evaluation run with all prompts.
  */
 export interface ApiGetEvaluationRunResultsOutput {
-  /**
-   * Optional object value serialized in the `evaluation_run` wire field.
-   */
   evaluationRun?: ApiEvaluationRun;
   /**
    * Links to other pages
@@ -173,20 +155,11 @@ export interface ApiGetEvaluationRunResultsOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetEvaluationTestCaseOutput` API schema.
- */
 export interface ApiGetEvaluationTestCaseOutput {
-  /**
-   * Optional object value serialized in the `evaluation_test_case` wire field.
-   */
   evaluationTestCase?: ApiEvaluationTestCase;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetIndexingJobDetailsSignedURLOutput` API schema.
- */
 export interface ApiGetIndexingJobDetailsSignedURLOutput {
   /**
    * The signed url for downloading the indexing job details
@@ -213,8 +186,6 @@ export interface ApiGetKnowledgeBaseIndexingJobOutput {
  */
 export interface ApiGetKnowledgeBaseOutput {
   /**
-   * Optional enumerated value serialized in the `database_status` wire field.
-   *
    * @example "CREATING"
    */
   databaseStatus?: DbaasClusterStatus;
@@ -225,9 +196,6 @@ export interface ApiGetKnowledgeBaseOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetModelCatalogCardOutput` API schema.
- */
 export interface ApiGetModelCatalogCardOutput {
   /**
    * Detail view for GetModelCatalogCard
@@ -236,9 +204,6 @@ export interface ApiGetModelCatalogCardOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetModelEvaluationPresetOutput` API schema.
- */
 export interface ApiGetModelEvaluationPresetOutput {
   /**
    * Model Evaluation Preset - a saved, reusable configuration for model
@@ -252,9 +217,6 @@ export interface ApiGetModelEvaluationPresetOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetModelEvaluationRunOutput` API schema.
- */
 export interface ApiGetModelEvaluationRunOutput {
   /**
    * Links to other pages
@@ -305,9 +267,6 @@ export interface ApiGetModelRouterOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetOpenAIAPIKeyOutput` API schema.
- */
 export interface ApiGetOpenAIAPIKeyOutput {
   /**
    * OpenAI API Key Info
@@ -346,9 +305,6 @@ export interface ApiGetScenarioSetOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetScheduledIndexingOutput` API schema.
- */
 export interface ApiGetScheduledIndexingOutput {
   /**
    * Metadata for scheduled indexing entries
@@ -413,13 +369,7 @@ export interface ApiGetSimulationRunOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiGetWorkspaceOutput` API schema.
- */
 export interface ApiGetWorkspaceOutput {
-  /**
-   * Optional object value serialized in the `workspace` wire field.
-   */
   workspace?: ApiWorkspace;
   [key: string]: any;
 }

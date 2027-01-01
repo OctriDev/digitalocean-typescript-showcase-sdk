@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkField, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `AcceleratorConfigSpec` API schema.
- */
 export interface AcceleratorConfigSpec {
   /**
    * Number of accelerator instances.
@@ -39,9 +36,6 @@ export const checkAcceleratorConfigSpec: ResponseCheck = (value, path) => {
   requireFields(value, path, ["scale", "type", "accelerator_slug"]);
 };
 
-/**
- * Typed representation of the `AcceleratorConfigSpecRequest` API schema.
- */
 export interface AcceleratorConfigSpecRequest {
   /**
    * Number of accelerator instances.
@@ -100,9 +94,6 @@ export interface DedicatedInference {
    * Pending deployment when status is provisioning or updating.
    */
   pendingDeploymentSpec?: PendingDeploymentSpec;
-  /**
-   * Optional object value serialized in the `endpoints` wire field.
-   */
   endpoints?: {
     /**
      * Public FQDN of the Dedicated Inference instance.
@@ -174,8 +165,6 @@ export interface DedicatedInferenceAccelerator {
    */
   status?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2024-01-09T20:44:32Z"
    */
   createdAt?: string;
@@ -205,8 +194,6 @@ export interface DedicatedInferenceAccessToken {
    */
   value?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2024-01-09T20:44:32Z"
    */
   createdAt?: string;
@@ -217,9 +204,6 @@ export interface DedicatedInferenceAccessToken {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DedicatedInferenceCreateRequest` API schema.
- */
 export interface DedicatedInferenceCreateRequest {
   /**
    * Structured configuration for a Dedicated Inference deployment.
@@ -256,9 +240,6 @@ export interface DedicatedInferenceSpec {
    * @example "atl1"
    */
   region: "atl1" | "nyc2" | "tor1" | (string & {});
-  /**
-   * Required object value serialized in the `vpc` wire field.
-   */
   vpc: {
     /**
      * VPC UUID for the Dedicated Inference.
@@ -317,9 +298,6 @@ export interface DedicatedInferenceSpecRequest {
    * @example "atl1"
    */
   region: "atl1" | "nyc2" | "tor1" | (string & {});
-  /**
-   * Required object value serialized in the `vpc` wire field.
-   */
   vpc: {
     /**
      * VPC UUID for the Dedicated Inference.
@@ -340,9 +318,6 @@ export interface DedicatedInferenceSpecRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DedicatedInferenceUpdateRequest` API schema.
- */
 export interface DedicatedInferenceUpdateRequest {
   /**
    * Structured configuration for a Dedicated Inference deployment.
@@ -452,14 +427,9 @@ export interface PendingDeploymentSpec {
    */
   name?: string;
   /**
-   * Optional enumerated value serialized in the `status` wire field.
-   *
    * @example "provisioning"
    */
   status?: "provisioning" | "updating" | (string & {});
-  /**
-   * Optional object value serialized in the `vpc` wire field.
-   */
   vpc?: {
     /**
      * VPC UUID for the Dedicated Inference.
@@ -478,14 +448,10 @@ export interface PendingDeploymentSpec {
    */
   modelDeployments?: ModelDeploymentSpec[];
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2024-01-09T20:44:32Z"
    */
   createdAt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2024-01-09T20:44:32Z"
    */
   updatedAt?: string;

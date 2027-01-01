@@ -36,6 +36,7 @@ import {
   genaiRunEvaluationTestCase,
   genaiGetEvaluationRun,
   genaiGetEvaluationRunResults,
+  genaiGetEvaluationRunPromptResults,
 } from "../../../dist/methods/agentPlatformApi/genaiListCustomModels.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
@@ -218,6 +219,16 @@ const CALL = {
         evaluationRunUuid: bag["evaluation_run_uuid"],
         page: bag["page"],
         perPage: bag["per_page"],
+      }),
+  },
+  genaiGetEvaluationRunPromptResults: {
+    route: "genai_get_evaluation_run_prompt_results",
+    endpoint: "GET /v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results/{prompt_id}",
+    mediaType: null,
+    invoke: (bag) =>
+      genaiGetEvaluationRunPromptResults(config, {
+        evaluationRunUuid: bag["evaluation_run_uuid"],
+        promptId: bag["prompt_id"],
       }),
   },
 };

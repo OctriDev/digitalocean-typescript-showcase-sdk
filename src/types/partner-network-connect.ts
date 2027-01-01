@@ -31,9 +31,6 @@ export const checkAllPartnerAttachments: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `PartnerAttachment` API schema.
- */
 export interface PartnerAttachment {
   /**
    * A unique ID that can be used to identify and reference the partner attachment.
@@ -128,9 +125,6 @@ export interface PartnerAttachment {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `PartnerAttachmentRemoteRoute` API schema.
- */
 export interface PartnerAttachmentRemoteRoute {
   /**
    * A CIDR block representing a remote route.
@@ -194,9 +188,6 @@ export type PartnerAttachmentUpdatable =
       [key: string]: any;
     };
 
-/**
- * Typed representation of the `PartnerAttachmentWritable` API schema.
- */
 export interface PartnerAttachmentWritable {
   /**
    * The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and periods.
@@ -217,8 +208,6 @@ export interface PartnerAttachmentWritable {
    */
   region: "nyc" | "sfo" | "fra" | "ams" | "sgp" | (string & {});
   /**
-   * Required `string` value serialized in the `naas_provider` wire field.
-   *
    * @example "megaport"
    */
   naasProvider: string;

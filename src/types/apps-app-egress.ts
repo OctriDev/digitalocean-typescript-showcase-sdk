@@ -6,7 +6,7 @@
  */
 export interface AppEgressSpec {
   /**
-   * Optional enumerated value serialized in the `type` wire field.
+   * The app egress type.
    *
    * @example "AUTOASSIGN"
    */

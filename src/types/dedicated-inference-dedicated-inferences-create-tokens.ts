@@ -3,9 +3,6 @@
 
 import type { DedicatedInferenceAccessToken } from "./dedicated-inference-shared";
 
-/**
- * Typed representation of the `DedicatedInferenceTokenCreateRequest` API schema.
- */
 export interface DedicatedInferenceTokenCreateRequest {
   /**
    * Name for the new token.
@@ -16,9 +13,6 @@ export interface DedicatedInferenceTokenCreateRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `TokenCreated` API schema.
- */
 export interface TokenCreated {
   /**
    * Access token for authenticating to Dedicated Inference endpoints.

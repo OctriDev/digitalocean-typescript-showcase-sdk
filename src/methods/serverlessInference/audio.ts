@@ -46,7 +46,7 @@ export function inferenceCreateSpeech(
         method: "POST",
         path: `/v1/audio/speech`,
         operationId: "inferenceCreateSpeech",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -60,17 +60,17 @@ export function inferenceCreateSpeech(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSpeechResponse),
+              checkResponse(response.data, checkSpeechResponse),
               "SpeechResponse",
             ) as SpeechResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

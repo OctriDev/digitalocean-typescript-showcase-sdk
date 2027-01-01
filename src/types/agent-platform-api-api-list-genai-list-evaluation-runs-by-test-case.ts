@@ -3,9 +3,6 @@
 
 import type { ApiEvaluationRun } from "./agent-platform-api-api-evaluation";
 
-/**
- * Typed representation of the `ApiListEvaluationRunsByTestCaseOutput` API schema.
- */
 export interface ApiListEvaluationRunsByTestCaseOutput {
   /**
    * List of evaluation runs.
