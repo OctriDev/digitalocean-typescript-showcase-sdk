@@ -3,9 +3,6 @@
 
 import type { ApiAgentAPIKeyInfo } from "./agent-platform-api-api-agent-shared";
 
-/**
- * Typed representation of the `ApiCreateAgentAPIKeyInputPublic` API schema.
- */
 export interface ApiCreateAgentAPIKeyInputPublic {
   /**
    * Agent id
@@ -22,9 +19,6 @@ export interface ApiCreateAgentAPIKeyInputPublic {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiCreateAgentAPIKeyOutput` API schema.
- */
 export interface ApiCreateAgentAPIKeyOutput {
   /**
    * Agent API Key Info

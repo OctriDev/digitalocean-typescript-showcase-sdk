@@ -2,13 +2,16 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import type {
-  ApiModelPricing,
-  ApiModelProvider,
   ApiModelSetting,
   ApiModelVersion,
-} from "./agent-platform-api-api-model-pricing";
+} from "./agent-platform-api-api-model-provider-key-info";
 
-import type { ApiModelEndpoint, ApiModelModalities } from "./agent-platform-api-api-model-shared";
+import type {
+  ApiModelEndpoint,
+  ApiModelModalities,
+  ApiModelPricing,
+  ApiModelProvider,
+} from "./agent-platform-api-api-model-shared";
 
 import type { ApiAgreement } from "./agent-platform-api-api-shared";
 
@@ -121,8 +124,6 @@ export interface ApiModelPublic {
    */
   pricing?: ApiModelPricing;
   /**
-   * Optional enumerated value serialized in the `provider` wire field.
-   *
    * @example "MODEL_PROVIDER_DIGITALOCEAN"
    */
   provider?: ApiModelProvider;

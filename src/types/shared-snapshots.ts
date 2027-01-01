@@ -41,9 +41,6 @@ export const checkSnapshots: ResponseCheck = (value, path) => {
   nullWhenMissing(value, ["tags"]);
 };
 
-/**
- * Typed representation of the `SnapshotsBase` API schema.
- */
 export interface SnapshotsBase {
   /**
    * A human-readable name for the snapshot.

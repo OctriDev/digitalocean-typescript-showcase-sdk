@@ -46,11 +46,11 @@ export function certificatesList(
 ): SdkPromise<SdkResource<AllCertificates>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -58,7 +58,7 @@ export function certificatesList(
         method: "GET",
         path: `/v2/certificates`,
         operationId: "certificatesList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -69,17 +69,17 @@ export function certificatesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllCertificates),
+              checkResponse(response.data, checkAllCertificates),
               "AllCertificates",
             ) as AllCertificates,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -109,16 +109,16 @@ export function certificatesCreate(
         method: "POST",
         path: `/v2/certificates`,
         operationId: "certificatesCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "certificates_create body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "NewCertificate") as NewCertificate),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "NewCertificate") as NewCertificate),
+        response.data,
       ),
   );
 }
@@ -147,22 +147,19 @@ export function certificatesGet(
         method: "GET",
         path: `/v2/certificates/${encodePathSegment(certificateId, "certificate_id")}`,
         operationId: "certificatesGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingCertificate") as ExistingCertificate),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ExistingCertificate") as ExistingCertificate,
+        ),
+        response.data,
       ),
   );
 }
@@ -191,13 +188,7 @@ export function certificatesDelete(
         method: "DELETE",
         path: `/v2/certificates/${encodePathSegment(certificateId, "certificate_id")}`,
         operationId: "certificatesDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

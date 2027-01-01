@@ -45,28 +45,22 @@ export function floatingIpsActionList(
         method: "GET",
         path: `/v2/floating_ips/${encodePathSegment(floatingIp, "floating_ip")}/actions`,
         operationId: "floatingIpsActionList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFloatingIpActions),
+              checkResponse(response.data, checkFloatingIpActions),
               "FloatingIpActions",
             ) as FloatingIpActions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -101,29 +95,23 @@ export function floatingIpsActionPost(
         method: "POST",
         path: `/v2/floating_ips/${encodePathSegment(floatingIp, "floating_ip")}/actions`,
         operationId: "floatingIpsActionPost",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "FloatingIpActionAssign"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFloatingIpAction),
+              checkResponse(response.data, checkFloatingIpAction),
               "FloatingIpAction",
             ) as FloatingIpAction,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -155,29 +143,23 @@ export function floatingIpsActionGet(
         method: "GET",
         path: `/v2/floating_ips/${encodePathSegment(floatingIp, "floating_ip")}/actions/${encodePathSegment(actionId, "action_id")}`,
         operationId: "floatingIpsActionGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFloatingIpAction),
+              checkResponse(response.data, checkFloatingIpAction),
               "FloatingIpAction",
             ) as FloatingIpAction,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -49,11 +49,11 @@ export function vpcsList(
 ): SdkPromise<SdkResource<AllVpcs>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -61,13 +61,7 @@ export function vpcsList(
         method: "GET",
         path: `/v2/vpcs`,
         operationId: "vpcsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -77,13 +71,13 @@ export function vpcsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAllVpcs), "AllVpcs") as AllVpcs,
+          response,
+          () => fromWire(checkResponse(response.data, checkAllVpcs), "AllVpcs") as AllVpcs,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -107,16 +101,16 @@ export function vpcsCreate(
         method: "POST",
         path: `/v2/vpcs`,
         operationId: "vpcsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "vpcs_create body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingVpc") as ExistingVpc),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingVpc") as ExistingVpc),
+        response.data,
       ),
   );
 }
@@ -145,22 +139,16 @@ export function vpcsGet(
         method: "GET",
         path: `/v2/vpcs/${encodePathSegment(vpcId, "vpc_id")}`,
         operationId: "vpcsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingVpc") as ExistingVpc),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingVpc") as ExistingVpc),
+        response.data,
       ),
   );
 }
@@ -189,23 +177,17 @@ export function vpcsUpdate(
         method: "PUT",
         path: `/v2/vpcs/${encodePathSegment(vpcId, "vpc_id")}`,
         operationId: "vpcsUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingVpc") as ExistingVpc),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingVpc") as ExistingVpc),
+        response.data,
       ),
   );
 }
@@ -234,23 +216,17 @@ export function vpcsPatch(
         method: "PATCH",
         path: `/v2/vpcs/${encodePathSegment(vpcId, "vpc_id")}`,
         operationId: "vpcsPatch",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingVpc") as ExistingVpc),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingVpc") as ExistingVpc),
+        response.data,
       ),
   );
 }
@@ -283,13 +259,7 @@ export function vpcsDelete(
         method: "DELETE",
         path: `/v2/vpcs/${encodePathSegment(vpcId, "vpc_id")}`,
         operationId: "vpcsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -337,11 +307,11 @@ export function vpcsListMembers(
     async () => {
       validateUuid("vpc_id", vpcId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -349,13 +319,7 @@ export function vpcsListMembers(
         method: "GET",
         path: `/v2/vpcs/${encodePathSegment(vpcId, "vpc_id")}/members`,
         operationId: "vpcsListMembers",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -366,13 +330,13 @@ export function vpcsListMembers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkVpcMembers), "VpcMembers") as VpcMembers,
+          response,
+          () => fromWire(checkResponse(response.data, checkVpcMembers), "VpcMembers") as VpcMembers,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -401,11 +365,11 @@ export function vpcsListPeerings(
     async () => {
       validateUuid("vpc_id", vpcId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -413,13 +377,7 @@ export function vpcsListPeerings(
         method: "GET",
         path: `/v2/vpcs/${encodePathSegment(vpcId, "vpc_id")}/peerings`,
         operationId: "vpcsListPeerings",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -429,13 +387,14 @@ export function vpcsListPeerings(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkVpcPeerings), "VpcPeerings") as VpcPeerings,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkVpcPeerings), "VpcPeerings") as VpcPeerings,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -474,13 +433,7 @@ export function vpcsCreatePeerings(
         method: "POST",
         path: `/v2/vpcs/${encodePathSegment(vpcId, "vpc_id")}/peerings`,
         operationId: "vpcsCreatePeerings",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -491,10 +444,13 @@ export function vpcsCreatePeerings(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "VpcPeeringResponse") as VpcPeeringResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "VpcPeeringResponse") as VpcPeeringResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -533,13 +489,7 @@ export function vpcsPatchPeerings(
         method: "PATCH",
         path: `/v2/vpcs/${encodePathSegment(vpcId, "vpc_id")}/peerings/${encodePathSegment(vpcPeeringId, "vpc_peering_id")}`,
         operationId: "vpcsPatchPeerings",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -549,10 +499,13 @@ export function vpcsPatchPeerings(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "VpcPeeringResponse") as VpcPeeringResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "VpcPeeringResponse") as VpcPeeringResponse,
+        ),
+        response.data,
       ),
   );
 }

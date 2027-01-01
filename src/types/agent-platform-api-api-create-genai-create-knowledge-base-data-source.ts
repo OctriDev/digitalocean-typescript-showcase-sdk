@@ -7,10 +7,7 @@ import type { ApiChunkingAlgorithm, ApiChunkingOptions } from "./agent-platform-
 
 import type { ApiKnowledgeBaseDataSource } from "./agent-platform-api-api-knowledge";
 
-import type {
-  ApiSpacesDataSource,
-  ApiWebCrawlerDataSource,
-} from "./agent-platform-api-api-llm-span";
+import type { ApiSpacesDataSource, ApiWebCrawlerDataSource } from "./agent-platform-api-api-meta";
 
 /**
  * Data to create a knowledge base data source
@@ -21,14 +18,9 @@ export interface ApiCreateKnowledgeBaseDataSourceInputPublic {
    */
   awsDataSource?: ApiAWSDataSource;
   /**
-   * Optional enumerated value serialized in the `chunking_algorithm` wire field.
-   *
    * @example "CHUNKING_ALGORITHM_UNKNOWN"
    */
   chunkingAlgorithm?: ApiChunkingAlgorithm;
-  /**
-   * Optional object value serialized in the `chunking_options` wire field.
-   */
   chunkingOptions?: ApiChunkingOptions;
   /**
    * Knowledge base id

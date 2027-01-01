@@ -7,17 +7,11 @@ import { type ResponseCheck, checkField, checkItems, requireFields } from "../re
 
 import { checkDedicatedInference } from "./dedicated-inference-shared";
 
-/**
- * Typed representation of the `AllDedicatedInferences` API schema.
- */
 export interface AllDedicatedInferences {
   /**
    * Array of Dedicated Inference instances.
    */
   dedicatedInferences: DedicatedInference[];
-  /**
-   * Required object value serialized in the `links` wire field.
-   */
   links: {
     /**
      * Pagination links (first, prev, next, last).
@@ -25,9 +19,6 @@ export interface AllDedicatedInferences {
     pages?: { [key: string]: string };
     [key: string]: any;
   };
-  /**
-   * Required object value serialized in the `meta` wire field.
-   */
   meta: {
     /**
      * Total number of results.

@@ -140,35 +140,35 @@ export function inferenceCreateChatCompletion(
     async () => {
       validateItems("messages", messages, { min: 1 });
 
-      if (maxTokens != null) {
+      if (maxTokens !== undefined && maxTokens !== null) {
         validateRange("max_tokens", maxTokens, { min: 0 });
       }
 
-      if (maxCompletionTokens != null) {
+      if (maxCompletionTokens !== undefined && maxCompletionTokens !== null) {
         validateRange("max_completion_tokens", maxCompletionTokens, { min: 256 });
       }
 
-      if (frequencyPenalty != null) {
+      if (frequencyPenalty !== undefined && frequencyPenalty !== null) {
         validateRange("frequency_penalty", frequencyPenalty, { min: -2, max: 2 });
       }
 
-      if (presencePenalty != null) {
+      if (presencePenalty !== undefined && presencePenalty !== null) {
         validateRange("presence_penalty", presencePenalty, { min: -2, max: 2 });
       }
 
-      if (topLogprobs != null) {
+      if (topLogprobs !== undefined && topLogprobs !== null) {
         validateRange("top_logprobs", topLogprobs, { min: 0, max: 20 });
       }
 
-      if (n != null) {
+      if (n !== undefined && n !== null) {
         validateRange("n", n, { min: 1, max: 128 });
       }
 
-      if (temperature != null) {
+      if (temperature !== undefined && temperature !== null) {
         validateRange("temperature", temperature, { min: 0, max: 2 });
       }
 
-      if (topP != null) {
+      if (topP !== undefined && topP !== null) {
         validateRange("top_p", topP, { min: 0, max: 1 });
       }
 
@@ -176,7 +176,7 @@ export function inferenceCreateChatCompletion(
         method: "POST",
         path: `/v1/chat/completions`,
         operationId: "inferenceCreateChatCompletion",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -206,17 +206,17 @@ export function inferenceCreateChatCompletion(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkChatCompletionResponse),
+              checkResponse(response.data, checkChatCompletionResponse),
               "ChatCompletionResponse",
             ) as ChatCompletionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -357,7 +357,7 @@ export async function* inferenceCreateChatCompletionStream(
     method: "POST",
     path: `/v1/chat/completions`,
     operationId: "inferenceCreateChatCompletionStream",
-    errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError" },
+    errors: "ApiError",
     ...requestOptions,
     body: {
       ..._bodyExtras,
@@ -384,6 +384,7 @@ export async function* inferenceCreateChatCompletionStream(
       stream: true,
     },
     config,
+    errorFrames: true,
     accept: "text/event-stream",
   })) {
     if ((_ev.data as unknown) === "[DONE]") return;

@@ -23,13 +23,7 @@ export const checkAllVpcSubnets: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `SingleVpcSubnet` API schema.
- */
 export interface SingleVpcSubnet {
-  /**
-   * Optional object value serialized in the `vpc_subnet` wire field.
-   */
   vpcSubnet?: VpcSubnet;
   [key: string]: any;
 }
@@ -39,9 +33,6 @@ export const checkSingleVpcSubnet: ResponseCheck = (value, path) => {
   checkField(value, path, "vpc_subnet", checkVpcSubnet);
 };
 
-/**
- * Typed representation of the `VpcSubnet` API schema.
- */
 export interface VpcSubnet {
   /**
    * The unique identifier of the VPC subnet.
@@ -103,9 +94,6 @@ export const checkVpcSubnet: ResponseCheck = (value, path) => {
   requireFields(value, path, ["id", "urn", "name", "ip_range", "type", "region", "created_at"]);
 };
 
-/**
- * Typed representation of the `VpcSubnetCreate` API schema.
- */
 export interface VpcSubnetCreate {
   /**
    * The human-readable name of the VPC subnet.
@@ -163,9 +151,6 @@ export interface VpcSubnetStatistics {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VpcSubnetUpdate` API schema.
- */
 export interface VpcSubnetUpdate {
   /**
    * The new human-readable name of the VPC subnet.

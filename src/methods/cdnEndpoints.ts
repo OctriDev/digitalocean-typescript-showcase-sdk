@@ -44,11 +44,11 @@ export function cdnListEndpoints(
 ): SdkPromise<SdkResource<AllCdnEndpoints>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -56,7 +56,7 @@ export function cdnListEndpoints(
         method: "GET",
         path: `/v2/cdn/endpoints`,
         operationId: "cdnListEndpoints",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -66,17 +66,17 @@ export function cdnListEndpoints(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllCdnEndpoints),
+              checkResponse(response.data, checkAllCdnEndpoints),
               "AllCdnEndpoints",
             ) as AllCdnEndpoints,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -109,7 +109,7 @@ export function cdnCreateEndpoint(
 ): SdkPromise<SdkResource<ExistingEndpoint>> {
   return sdkPromise(
     async () => {
-      if (certificateId != null) {
+      if (certificateId !== undefined) {
         validateUuid("certificate_id", certificateId);
       }
 
@@ -117,7 +117,7 @@ export function cdnCreateEndpoint(
         method: "POST",
         path: `/v2/cdn/endpoints`,
         operationId: "cdnCreateEndpoint",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -130,17 +130,17 @@ export function cdnCreateEndpoint(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingEndpoint),
+              checkResponse(response.data, checkExistingEndpoint),
               "ExistingEndpoint",
             ) as ExistingEndpoint,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -169,29 +169,23 @@ export function cdnGetEndpoint(
         method: "GET",
         path: `/v2/cdn/endpoints/${encodePathSegment(cdnId, "cdn_id")}`,
         operationId: "cdnGetEndpoint",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingEndpoint),
+              checkResponse(response.data, checkExistingEndpoint),
               "ExistingEndpoint",
             ) as ExistingEndpoint,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -223,7 +217,7 @@ export function cdnUpdateEndpoints(
     async () => {
       validateUuid("cdn_id", cdnId);
 
-      if (certificateId != null) {
+      if (certificateId !== undefined) {
         validateUuid("certificate_id", certificateId);
       }
 
@@ -231,13 +225,7 @@ export function cdnUpdateEndpoints(
         method: "PUT",
         path: `/v2/cdn/endpoints/${encodePathSegment(cdnId, "cdn_id")}`,
         operationId: "cdnUpdateEndpoints",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -249,17 +237,17 @@ export function cdnUpdateEndpoints(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingEndpoint),
+              checkResponse(response.data, checkExistingEndpoint),
               "ExistingEndpoint",
             ) as ExistingEndpoint,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -290,13 +278,7 @@ export function cdnDeleteEndpoint(
         method: "DELETE",
         path: `/v2/cdn/endpoints/${encodePathSegment(cdnId, "cdn_id")}`,
         operationId: "cdnDeleteEndpoint",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -339,13 +321,7 @@ export function cdnPurgeCache(
         method: "DELETE",
         path: `/v2/cdn/endpoints/${encodePathSegment(cdnId, "cdn_id")}/cache`,
         operationId: "cdnPurgeCache",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

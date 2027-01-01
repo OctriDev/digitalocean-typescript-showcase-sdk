@@ -3,7 +3,7 @@
 
 import type { OpensearchLogsink } from "./databases-opensearch";
 
-import type { RsyslogLogsink } from "./databases-postgres-advanced-config";
+import type { RsyslogLogsink } from "./databases-redis-advanced-config";
 
 import type { DatadogLogsink, ElasticsearchLogsink } from "./databases-shared";
 
@@ -13,15 +13,9 @@ import { checkDatadogLogsink, checkElasticsearchLogsink } from "./databases-shar
 
 import { checkOpensearchLogsink } from "./databases-opensearch";
 
-import { checkRsyslogLogsink } from "./databases-postgres-advanced-config";
+import { checkRsyslogLogsink } from "./databases-redis-advanced-config";
 
-/**
- * Typed representation of the `Logsink` API schema.
- */
 export interface Logsink {
-  /**
-   * Optional object value serialized in the `sink` wire field.
-   */
   sink?: LogsinkSchema;
   [key: string]: any;
 }
@@ -31,9 +25,6 @@ export const checkLogsink: ResponseCheck = (value, path) => {
   checkField(value, path, "sink", checkLogsinkSchema);
 };
 
-/**
- * Typed representation of the `LogsinkSchema` API schema.
- */
 export interface LogsinkSchema {
   /**
    * A unique identifier for Logsink
@@ -48,14 +39,10 @@ export interface LogsinkSchema {
    */
   sinkName: string;
   /**
-   * Optional enumerated value serialized in the `sink_type` wire field.
-   *
    * @example "rsyslog"
    */
   sinkType: "rsyslog" | "elasticsearch" | "opensearch" | (string & {});
   /**
-   * Required API value serialized in the `config` wire field.
-   *
    * @example {"config":{"server":"192.168.0.1","port":514,"tls":false,"format":"rfc5424"}}
    */
   config: RsyslogLogsink | ElasticsearchLogsink | OpensearchLogsink | DatadogLogsink;
@@ -77,13 +64,7 @@ export const checkLogsinkSchema: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `LogsinkUpdate` API schema.
- */
 export interface LogsinkUpdate {
-  /**
-   * Required API value serialized in the `config` wire field.
-   */
   config: LogsinkUpdateConfig;
   [key: string]: any;
 }

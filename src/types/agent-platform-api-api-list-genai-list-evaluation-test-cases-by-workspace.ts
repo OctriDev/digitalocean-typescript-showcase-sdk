@@ -3,13 +3,7 @@
 
 import type { ApiEvaluationTestCase } from "./agent-platform-api-api-evaluation";
 
-/**
- * Typed representation of the `ApiListEvaluationTestCasesByWorkspaceOutput` API schema.
- */
 export interface ApiListEvaluationTestCasesByWorkspaceOutput {
-  /**
-   * Optional array value serialized in the `evaluation_test_cases` wire field.
-   */
   evaluationTestCases?: ApiEvaluationTestCase[];
   [key: string]: any;
 }

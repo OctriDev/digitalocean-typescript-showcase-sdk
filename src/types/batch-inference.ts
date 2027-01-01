@@ -29,8 +29,6 @@ export interface Batch {
     | "cancelled"
     | (string & {});
   /**
-   * Required enumerated value serialized in the `provider` wire field.
-   *
    * @example "openai"
    */
   provider: "openai" | "anthropic" | (string & {});
@@ -41,8 +39,6 @@ export interface Batch {
    */
   endpoint?: string;
   /**
-   * Required enumerated value serialized in the `completion_window` wire field.
-   *
    * @example "24h"
    */
   completionWindow: "24h" | (string & {});
@@ -65,18 +61,10 @@ export interface Batch {
    */
   requestCounts?: {
     /**
-     * Optional `integer` value serialized in the `total` wire field.
-     *
      * @example 10000
      */
     total?: number;
-    /**
-     * Optional `integer` value serialized in the `completed` wire field.
-     */
     completed?: number;
-    /**
-     * Optional `integer` value serialized in the `failed` wire field.
-     */
     failed?: number;
     [key: string]: any;
   };
@@ -96,14 +84,10 @@ export interface Batch {
   errors?:
     | {
         /**
-         * Optional `string` value serialized in the `code` wire field.
-         *
          * @example "invalid_input_file"
          */
         code?: string;
         /**
-         * Optional `string` value serialized in the `message` wire field.
-         *
          * @example "Line 42: missing required field 'custom_id'."
          */
         message?: string;
@@ -117,26 +101,18 @@ export interface Batch {
       }[]
     | null;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-04-24T19:19:19Z"
    */
   createdAt: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `in_progress_at` wire field.
-   *
    * @example "2026-04-24T19:20:05Z"
    */
   inProgressAt?: string | null;
   /**
-   * Optional `date-time`-formatted value serialized in the `finalizing_at` wire field.
-   *
    * @example "2026-04-24T20:10:42Z"
    */
   finalizingAt?: string | null;
   /**
-   * Optional `date-time`-formatted value serialized in the `completed_at` wire field.
-   *
    * @example "2026-04-24T20:15:30Z"
    */
   completedAt?: string | null;
@@ -147,14 +123,10 @@ export interface Batch {
    */
   expiresAt?: string | null;
   /**
-   * Optional `date-time`-formatted value serialized in the `cancelled_at` wire field.
-   *
    * @example "2026-04-24T19:45:11Z"
    */
   cancelledAt?: string | null;
   /**
-   * Optional `date-time`-formatted value serialized in the `failed_at` wire field.
-   *
    * @example "2026-04-24T19:50:00Z"
    */
   failedAt?: string | null;
@@ -311,8 +283,6 @@ export const checkBatchListResponse: ResponseCheck = (value, path) => {
  */
 export interface BatchResultsResponse {
   /**
-   * Required `uuid`-formatted value serialized in the `batch_id` wire field.
-   *
    * @example "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
    */
   batchId: string;

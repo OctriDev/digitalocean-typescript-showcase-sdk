@@ -65,8 +65,6 @@ export interface ApiImportCustomModelInputPublic {
  */
 export interface ApiImportCustomModelOutputPublic {
   /**
-   * Optional `string` value serialized in the `error` wire field.
-   *
    * @example "example string"
    */
   error?: string;

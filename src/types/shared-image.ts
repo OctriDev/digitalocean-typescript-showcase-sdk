@@ -3,9 +3,6 @@
 
 import type { Distribution, RegionsArray, TagsArray } from "./shared";
 
-/**
- * Typed representation of the `Image` API schema.
- */
 export interface Image {
   /**
    * A unique number that can be used to identify and reference a specific image.

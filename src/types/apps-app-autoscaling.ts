@@ -39,9 +39,6 @@ export interface AppAutoscalingSpec {
 }
 
 export type AppAutoscalingSpecService = AppAutoscalingSpec & {
-  /**
-   * Optional object value serialized in the `metrics` wire field.
-   */
   metrics?: {
     /**
      * Settings for scaling the component based on requests per second.

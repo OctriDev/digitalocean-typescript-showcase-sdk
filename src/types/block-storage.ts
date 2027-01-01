@@ -20,8 +20,6 @@ import { checkSnapshots } from "./shared-snapshots";
 export type TagsArrayRead = string[] | null;
 
 /**
- * Typed representation of the `Volume` API schema.
- *
  * @example {
  *   "volume": {
  *     "id": "506f78a4-e098-11e5-ad9f-000f53306ae1",
@@ -63,9 +61,6 @@ export type TagsArrayRead = string[] | null;
  * }
  */
 export interface Volume {
-  /**
-   * Optional object value serialized in the `volume` wire field.
-   */
   volume?: VolumeFull;
   [key: string]: any;
 }
@@ -75,9 +70,6 @@ export const checkVolume: ResponseCheck = (value, path) => {
   checkField(value, path, "volume", checkVolumeFull);
 };
 
-/**
- * Typed representation of the `VolumeBase` API schema.
- */
 export interface VolumeBase {
   /**
    * The unique identifier for the block storage volume.
@@ -125,9 +117,6 @@ export interface VolumeBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VolumeBaseRead` API schema.
- */
 export interface VolumeBaseRead {
   /**
    * The unique identifier for the block storage volume.
@@ -175,9 +164,6 @@ export interface VolumeBaseRead {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VolumeBaseRequest` API schema.
- */
 export interface VolumeBaseRequest {
   /**
    * A human-readable name for the block storage volume. Must be lowercase and be composed only of
@@ -292,8 +278,6 @@ export type VolumesExt4Request = VolumeBaseRequest &
   };
 
 /**
- * Typed representation of the `VolumeSnapshot` API schema.
- *
  * @example {
  *   "snapshot": {
  *     "id": "8fa70202-873f-11e6-8b68-000f533176b1",
@@ -313,9 +297,6 @@ export type VolumesExt4Request = VolumeBaseRequest &
  * }
  */
 export interface VolumeSnapshot {
-  /**
-   * Optional API value serialized in the `snapshot` wire field.
-   */
   snapshot?: Snapshots;
   [key: string]: any;
 }
@@ -325,9 +306,6 @@ export const checkVolumeSnapshot: ResponseCheck = (value, path) => {
   checkField(value, path, "snapshot", checkSnapshots);
 };
 
-/**
- * Typed representation of the `VolumeSnapshotId` API schema.
- */
 export interface VolumeSnapshotId {
   /**
    * The unique identifier for the volume snapshot from which to create the volume.
@@ -365,9 +343,6 @@ export type VolumesXfs = VolumeBase &
 
 export type VolumeWriteFileSystemLabel = string;
 
-/**
- * Typed representation of the `VolumeWriteFileSystemType` API schema.
- */
 export interface VolumeWriteFileSystemType {
   /**
    * The name of the filesystem type to be used on the volume. When provided, the volume will

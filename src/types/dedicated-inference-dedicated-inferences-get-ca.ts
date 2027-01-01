@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `CaCertificate` API schema.
- */
 export interface CaCertificate {
   /**
    * Base64-encoded CA certificate.

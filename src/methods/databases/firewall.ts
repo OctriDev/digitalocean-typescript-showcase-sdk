@@ -45,29 +45,23 @@ export function databasesListFirewallRules(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/firewall`,
         operationId: "databasesListFirewallRules",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFirewallRulesResponse),
+              checkResponse(response.data, checkFirewallRulesResponse),
               "FirewallRulesResponse",
             ) as FirewallRulesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -111,13 +105,7 @@ export function databasesUpdateFirewallRules(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/firewall`,
         operationId: "databasesUpdateFirewallRules",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

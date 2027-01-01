@@ -44,22 +44,16 @@ export function databasesListKafkaTopics(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/topics`,
         operationId: "databasesListKafkaTopics",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "KafkaTopics") as KafkaTopics),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "KafkaTopics") as KafkaTopics),
+        response.data,
       ),
   );
 }
@@ -109,13 +103,7 @@ export function databasesCreateKafkaTopic(
         method: "POST",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/topics`,
         operationId: "databasesCreateKafkaTopic",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -128,10 +116,13 @@ export function databasesCreateKafkaTopic(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "KafkaTopicResponse") as KafkaTopicResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "KafkaTopicResponse") as KafkaTopicResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -164,22 +155,19 @@ export function databasesGetKafkaTopic(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/topics/${encodePathSegment(topicName, "topic_name")}`,
         operationId: "databasesGetKafkaTopic",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "KafkaTopicResponse") as KafkaTopicResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "KafkaTopicResponse") as KafkaTopicResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -214,23 +202,20 @@ export function databasesUpdateKafkaTopic(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/topics/${encodePathSegment(topicName, "topic_name")}`,
         operationId: "databasesUpdateKafkaTopic",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "KafkaTopicUpdate"),
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "KafkaTopicResponse") as KafkaTopicResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "KafkaTopicResponse") as KafkaTopicResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -263,13 +248,7 @@ export function databasesDeleteKafkaTopic(
         method: "DELETE",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/topics/${encodePathSegment(topicName, "topic_name")}`,
         operationId: "databasesDeleteKafkaTopic",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

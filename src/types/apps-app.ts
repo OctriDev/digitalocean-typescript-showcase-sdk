@@ -32,61 +32,61 @@ import { checkAppsDomain } from "./apps-apps-domain";
  */
 export interface App {
   /**
-   * Optional object value serialized in the `active_deployment` wire field.
+   * An app deployment
    */
   activeDeployment?: AppsDeployment;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
+   * The creation time of the app
    *
    * @example "2020-11-19T20:27:18Z"
    */
   createdAt?: string;
   /**
-   * Optional `string` value serialized in the `default_ingress` wire field.
+   * The default hostname on which the app is accessible
    *
    * @example "digitalocean.com"
    */
   defaultIngress?: string;
   /**
-   * Optional array value serialized in the `domains` wire field.
+   * Contains all domains for the app
    */
   domains?: AppsDomain[];
   /**
-   * Optional `string` value serialized in the `id` wire field.
+   * The ID of the application
    *
    * @example "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
    */
   id?: string;
   /**
-   * Optional object value serialized in the `in_progress_deployment` wire field.
+   * An app deployment
    */
   inProgressDeployment?: AppsDeployment;
   /**
-   * Optional `date-time`-formatted value serialized in the `last_deployment_created_at` wire field.
+   * The creation time of the last deployment
    *
    * @example "2020-11-19T20:27:18Z"
    */
   lastDeploymentCreatedAt?: string;
   /**
-   * Optional `string` value serialized in the `live_domain` wire field.
+   * The live domain of the app
    *
    * @example "live_domain"
    */
   liveDomain?: string;
   /**
-   * Optional `string` value serialized in the `live_url` wire field.
+   * The live URL of the app
    *
    * @example "google.com"
    */
   liveUrl?: string;
   /**
-   * Optional `string` value serialized in the `live_url_base` wire field.
+   * The live URL base of the app, the URL excluding the path
    *
    * @example "digitalocean.com"
    */
   liveUrlBase?: string;
   /**
-   * Optional `string` value serialized in the `owner_uuid` wire field.
+   * The ID of the account to which the application belongs
    *
    * @example "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
    */
@@ -102,7 +102,7 @@ export interface App {
    */
   projectId?: string;
   /**
-   * Optional object value serialized in the `region` wire field.
+   * Geographical information about an app origin
    */
   region?: AppsRegion;
   /**
@@ -110,13 +110,13 @@ export interface App {
    */
   spec: AppSpec;
   /**
-   * Optional `string` value serialized in the `tier_slug` wire field.
+   * The current pricing tier slug of the app
    *
    * @example "basic"
    */
   tierSlug?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
+   * Time of the app's last configuration update
    *
    * @example "2020-12-01T00:42:16Z"
    */
@@ -126,12 +126,9 @@ export interface App {
    */
   pinnedDeployment?: AppsDeployment;
   /**
-   * Optional array value serialized in the `dedicated_ips` wire field.
+   * The dedicated egress IP addresses associated with the app.
    */
   dedicatedIps?: AppsDedicatedEgressIp[];
-  /**
-   * Optional object value serialized in the `vpc` wire field.
-   */
   vpc?: AppsVpc;
   [key: string]: any;
 }
@@ -147,9 +144,6 @@ export const checkApp: ResponseCheck = (value, path) => {
   checkField(value, path, "pinned_deployment", checkAppsDeployment);
 };
 
-/**
- * Typed representation of the `AppDatabaseSpec` API schema.
- */
 export interface AppDatabaseSpec {
   /**
    * The name of the underlying DigitalOcean DBaaS cluster. This is required for production
@@ -217,12 +211,9 @@ export const checkAppDatabaseSpec: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name"]);
 };
 
-/**
- * Typed representation of the `AppEvent` API schema.
- */
 export interface AppEvent {
   /**
-   * Optional `string` value serialized in the `id` wire field.
+   * The ID of the event (UUID)
    *
    * @example "ba32b134-569c-4c0c-ba02-8ffdb0492ece"
    */
@@ -234,7 +225,7 @@ export interface AppEvent {
    */
   type?: "UNKNOWN" | "DEPLOYMENT" | "AUTOSCALING" | (string & {});
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
+   * When the event was created
    *
    * @example "2023-10-01T12:00:00Z"
    */
@@ -246,7 +237,7 @@ export interface AppEvent {
    */
   deploymentId?: string;
   /**
-   * Optional object value serialized in the `deployment` wire field.
+   * An app deployment
    */
   deployment?: AppsDeployment;
   /**
@@ -316,9 +307,6 @@ export const checkAppEvents: ResponseCheck = (value, path) => {
   checkItems(value, path, "events", checkAppEvent);
 };
 
-/**
- * Typed representation of the `AppInstance` API schema.
- */
 export interface AppInstance {
   /**
    * Name of the component, from the app spec.
@@ -347,13 +335,7 @@ export interface AppInstance {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppInstances` API schema.
- */
 export interface AppInstances {
-  /**
-   * Optional array value serialized in the `instances` wire field.
-   */
   instances?: AppInstance[];
   [key: string]: any;
 }
@@ -383,9 +365,6 @@ export interface AppMaintenanceSpec {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppResponse` API schema.
- */
 export interface AppResponse {
   /**
    * An application's configuration and status.
@@ -399,9 +378,6 @@ export const checkAppResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "app", checkApp);
 };
 
-/**
- * Typed representation of the `AppRollbackValidationCondition` API schema.
- */
 export interface AppRollbackValidationCondition {
   /**
    * A code identifier that represents the failing condition.
@@ -437,8 +413,6 @@ export interface AppRollbackValidationCondition {
    */
   message?: string;
   /**
-   * Optional array value serialized in the `components` wire field.
-   *
    * @example ["www"]
    */
   components?: string[];
@@ -446,7 +420,7 @@ export interface AppRollbackValidationCondition {
 }
 
 /**
- * Typed representation of the `AppRouteSpec` API schema.
+ * A criterion for routing HTTP traffic to a component.
  */
 export interface AppRouteSpec {
   /**
@@ -496,9 +470,6 @@ export type AppStaticSiteSpec = AppComponentBase & {
    * @example "dist/"
    */
   outputDir?: string;
-  /**
-   * Optional API value serialized in the `cors` wire field.
-   */
   cors?: AppsCorsPolicy & unknown & unknown;
   /**
    * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
@@ -536,9 +507,6 @@ export type AppStaticSiteSpec = AppComponentBase & {
          * @example "dist/"
          */
         outputDir?: string;
-        /**
-         * Optional API value serialized in the `cors` wire field.
-         */
         cors?: AppsCorsPolicy & unknown & unknown;
         /**
          * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
@@ -556,9 +524,6 @@ export const checkAppStaticSiteSpec: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name"]);
 };
 
-/**
- * Typed representation of the `AppVariableDefinition` API schema.
- */
 export interface AppVariableDefinition {
   /**
    * The variable name

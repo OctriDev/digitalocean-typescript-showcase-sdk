@@ -3,9 +3,6 @@
 
 import type { ApiAuditHeader } from "./agent-platform-api-api-genai-rollback-to-agent-version";
 
-/**
- * Typed representation of the `ApiRollbackToAgentVersionInputPublic` API schema.
- */
 export interface ApiRollbackToAgentVersionInputPublic {
   /**
    * Agent unique identifier
@@ -22,9 +19,6 @@ export interface ApiRollbackToAgentVersionInputPublic {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiRollbackToAgentVersionOutput` API schema.
- */
 export interface ApiRollbackToAgentVersionOutput {
   /**
    * An alternative way to provide auth information. for internal use only.

@@ -13,13 +13,7 @@ import { checkMeta } from "./shared-meta";
 
 import { checkSnapshots } from "./shared-snapshots";
 
-/**
- * Typed representation of the `SnapshotsExisting` API schema.
- */
 export interface SnapshotsExisting {
-  /**
-   * Optional API value serialized in the `snapshot` wire field.
-   */
   snapshot?: Snapshots;
   [key: string]: any;
 }

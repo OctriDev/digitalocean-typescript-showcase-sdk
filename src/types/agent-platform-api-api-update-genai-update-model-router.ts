@@ -4,7 +4,7 @@
 import type {
   ApiModelRouter,
   ApiModelRouterTaskPolicy,
-} from "./agent-platform-api-api-model-pricing";
+} from "./agent-platform-api-api-model-provider-key-info";
 
 /**
  * Information about updating a model router
@@ -16,9 +16,6 @@ export interface ApiUpdateModelRouterInputPublic {
    * @example "\"My Model Router Description\""
    */
   description?: string;
-  /**
-   * Optional array value serialized in the `fallback_models` wire field.
-   */
   fallbackModels?: { [key: string]: unknown }[];
   /**
    * Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens

@@ -3,11 +3,6 @@
 
 import { ApiError, checkApiError } from "../../types/shared";
 import {
-  ApiGetModelCatalogCardOutput,
-  ApiGetModelEvaluationRunResultsDownloadURLOutput,
-  ApiGetModelRouterOutput,
-} from "../../types/agent-platform-api-api-get";
-import {
   ApiListModelAPIKeysOutput,
   ApiListModelCatalogOutput,
   ApiListModelRouterPresetsOutput,
@@ -31,6 +26,14 @@ import {
   ApiDeleteModelRouterOutput,
 } from "../../types/agent-platform-api-api-delete";
 import { ApiRegenerateModelAPIKeyOutput } from "../../types/agent-platform-api-api-regenerate";
+import {
+  ApiGetModelCatalogCardOutput,
+  ApiGetModelRouterOutput,
+} from "../../types/agent-platform-api-api-get";
+import {
+  ApiDropboxOauth2GetTokensInput,
+  ApiDropboxOauth2GetTokensOutput,
+} from "../../types/agent-platform-api-api-dropbox";
 import { checkResponse } from "../../response-checks";
 import type { ClientConfig, RequestOptions, SdkPromise, SdkResource } from "../../client";
 import {
@@ -43,55 +46,6 @@ import {
   sdkResource,
   toWire,
 } from "../../client";
-
-export type GenaiGetModelEvaluationRunResultsDownloadUrlError = ApiError;
-
-export interface GenaiGetModelEvaluationRunResultsDownloadUrlParams {
-  evalRunUuid: string;
-}
-
-/**
- * To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send a
- * GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
- *
- * @param evalRunUuid - UUID of the evaluation run.
- */
-export function genaiGetModelEvaluationRunResultsDownloadUrl(
-  config: ClientConfig,
-  { evalRunUuid }: GenaiGetModelEvaluationRunResultsDownloadUrlParams,
-  requestOptions?: RequestOptions,
-): SdkPromise<SdkResource<ApiGetModelEvaluationRunResultsDownloadURLOutput>> {
-  return sdkPromise(
-    () =>
-      sdkRequest<ApiGetModelEvaluationRunResultsDownloadURLOutput>({
-        method: "GET",
-        path: `/v2/gen-ai/model_evaluation_runs/${encodePathSegment(evalRunUuid, "eval_run_uuid")}/results/download_url`,
-        operationId: "genaiGetModelEvaluationRunResultsDownloadUrl",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
-        responseDecoder: "json",
-        ...requestOptions,
-        config,
-      }),
-    (_resp) =>
-      sdkResource(
-        sdkDecode(
-          _resp,
-          () =>
-            fromWire(
-              _resp.data,
-              "ApiGetModelEvaluationRunResultsDownloadURLOutput",
-            ) as ApiGetModelEvaluationRunResultsDownloadURLOutput,
-        ),
-        _resp.data,
-      ),
-  );
-}
 
 export type GenaiListModelsError = ApiError;
 
@@ -137,13 +91,7 @@ export function genaiListModels(
         method: "GET",
         path: `/v2/gen-ai/models`,
         operationId: "genaiListModels",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -154,13 +102,13 @@ export function genaiListModels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListModelsOutputPublic") as ApiListModelsOutputPublic,
+          response,
+          () => fromWire(response.data, "ApiListModelsOutputPublic") as ApiListModelsOutputPublic,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -189,13 +137,7 @@ export function genaiListModelApiKeys(
         method: "GET",
         path: `/v2/gen-ai/models/api_keys`,
         operationId: "genaiListModelApiKeys",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -204,13 +146,13 @@ export function genaiListModelApiKeys(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListModelAPIKeysOutput") as ApiListModelAPIKeysOutput,
+          response,
+          () => fromWire(response.data, "ApiListModelAPIKeysOutput") as ApiListModelAPIKeysOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -240,13 +182,7 @@ export function genaiCreateModelApiKey(
         method: "POST",
         path: `/v2/gen-ai/models/api_keys`,
         operationId: "genaiCreateModelApiKey",
-        errors: {
-          "401": "ApiError",
-          "410": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -255,13 +191,13 @@ export function genaiCreateModelApiKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkApiError), "ApiError") as ApiError,
+          response,
+          () => fromWire(checkResponse(response.data, checkApiError), "ApiError") as ApiError,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -292,13 +228,7 @@ export function genaiUpdateModelApiKey(
         method: "PUT",
         path: `/v2/gen-ai/models/api_keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}`,
         operationId: "genaiUpdateModelApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -308,13 +238,13 @@ export function genaiUpdateModelApiKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiUpdateModelAPIKeyOutput") as ApiUpdateModelAPIKeyOutput,
+          response,
+          () => fromWire(response.data, "ApiUpdateModelAPIKeyOutput") as ApiUpdateModelAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -341,24 +271,18 @@ export function genaiDeleteModelApiKey(
         method: "DELETE",
         path: `/v2/gen-ai/models/api_keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}`,
         operationId: "genaiDeleteModelApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiDeleteModelAPIKeyOutput") as ApiDeleteModelAPIKeyOutput,
+          response,
+          () => fromWire(response.data, "ApiDeleteModelAPIKeyOutput") as ApiDeleteModelAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -385,28 +309,22 @@ export function genaiRegenerateModelApiKey(
         method: "PUT",
         path: `/v2/gen-ai/models/api_keys/${encodePathSegment(apiKeyUuid, "api_key_uuid")}/regenerate`,
         operationId: "genaiRegenerateModelApiKey",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiRegenerateModelAPIKeyOutput",
             ) as ApiRegenerateModelAPIKeyOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -514,13 +432,7 @@ export function genaiListModelCatalog(
         method: "GET",
         path: `/v2/gen-ai/models/catalog`,
         operationId: "genaiListModelCatalog",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -538,13 +450,13 @@ export function genaiListModelCatalog(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListModelCatalogOutput") as ApiListModelCatalogOutput,
+          response,
+          () => fromWire(response.data, "ApiListModelCatalogOutput") as ApiListModelCatalogOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -577,13 +489,7 @@ export function genaiGetModelCatalogCard(
         method: "GET",
         path: `/v2/gen-ai/models/catalog/${encodePathSegment(id, "id")}`,
         operationId: "genaiGetModelCatalogCard",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -591,14 +497,14 @@ export function genaiGetModelCatalogCard(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ApiGetModelCatalogCardOutput") as ApiGetModelCatalogCardOutput,
+            fromWire(response.data, "ApiGetModelCatalogCardOutput") as ApiGetModelCatalogCardOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -627,13 +533,7 @@ export function genaiListModelRouters(
         method: "GET",
         path: `/v2/gen-ai/models/routers`,
         operationId: "genaiListModelRouters",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -642,13 +542,13 @@ export function genaiListModelRouters(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListModelRoutersOutput") as ApiListModelRoutersOutput,
+          response,
+          () => fromWire(response.data, "ApiListModelRoutersOutput") as ApiListModelRoutersOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -687,13 +587,7 @@ export function genaiCreateModelRouter(
         method: "POST",
         path: `/v2/gen-ai/models/routers`,
         operationId: "genaiCreateModelRouter",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -706,13 +600,13 @@ export function genaiCreateModelRouter(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiCreateModelRouterOutput") as ApiCreateModelRouterOutput,
+          response,
+          () => fromWire(response.data, "ApiCreateModelRouterOutput") as ApiCreateModelRouterOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -741,13 +635,7 @@ export function genaiListModelRouterPresets(
         method: "GET",
         path: `/v2/gen-ai/models/routers/presets`,
         operationId: "genaiListModelRouterPresets",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -756,17 +644,17 @@ export function genaiListModelRouterPresets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListModelRouterPresetsOutput",
             ) as ApiListModelRouterPresetsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -795,13 +683,7 @@ export function genaiListModelRouterTaskPresets(
         method: "GET",
         path: `/v2/gen-ai/models/routers/tasks/presets`,
         operationId: "genaiListModelRouterTaskPresets",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -810,17 +692,17 @@ export function genaiListModelRouterTaskPresets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListModelRouterTaskPresetsOutput",
             ) as ApiListModelRouterTaskPresetsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -847,24 +729,18 @@ export function genaiGetModelRouter(
         method: "GET",
         path: `/v2/gen-ai/models/routers/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiGetModelRouter",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiGetModelRouterOutput") as ApiGetModelRouterOutput,
+          response,
+          () => fromWire(response.data, "ApiGetModelRouterOutput") as ApiGetModelRouterOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -884,8 +760,6 @@ export type GenaiUpdateModelRouterParams = ApiUpdateModelRouterInputPublic & {
  *
  * @param uuid - Model router id
  * @param description - Model router description
- * @param fallbackModels - Optional array value serialized in the
- *   `fallback_models` wire field.
  * @param name - Model router name: lowercase, at most 255 characters, only a-z,
  *   0-9, and hyphens
  * @param policies - Router policies
@@ -913,13 +787,7 @@ export function genaiUpdateModelRouter(
         method: "PUT",
         path: `/v2/gen-ai/models/routers/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiUpdateModelRouter",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -933,13 +801,13 @@ export function genaiUpdateModelRouter(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiUpdateModelRouterOutput") as ApiUpdateModelRouterOutput,
+          response,
+          () => fromWire(response.data, "ApiUpdateModelRouterOutput") as ApiUpdateModelRouterOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -966,17 +834,59 @@ export function genaiDeleteModelRouter(
         method: "DELETE",
         path: `/v2/gen-ai/models/routers/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiDeleteModelRouter",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
+  );
+}
+
+export type GenaiCreateOauth2DropboxTokensError = ApiError;
+
+export type GenaiCreateOauth2DropboxTokensParams = ApiDropboxOauth2GetTokensInput;
+
+/**
+ * To obtain the refresh token, needed for creation of data sources, send a GET request to
+ * `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field
+ * 'code'
+ *
+ * @param code - The oauth2 code from google
+ * @param redirectUrl - Redirect url
+ */
+export function genaiCreateOauth2DropboxTokens(
+  config: ClientConfig,
+  { code, redirectUrl, ..._bodyExtras }: GenaiCreateOauth2DropboxTokensParams = {},
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<ApiDropboxOauth2GetTokensOutput>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<ApiDropboxOauth2GetTokensOutput>({
+        method: "POST",
+        path: `/v2/gen-ai/oauth2/dropbox/tokens`,
+        operationId: "genaiCreateOauth2DropboxTokens",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        body: {
+          ..._bodyExtras,
+          code,
+          redirect_url: redirectUrl,
+        },
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () =>
+            fromWire(
+              response.data,
+              "ApiDropboxOauth2GetTokensOutput",
+            ) as ApiDropboxOauth2GetTokensOutput,
+        ),
+        response.data,
+      ),
   );
 }

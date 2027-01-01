@@ -7,13 +7,7 @@ import { type ResponseCheck, checkField, checkItems } from "../response-checks";
 
 import { checkExportJob } from "./signals-shared";
 
-/**
- * Typed representation of the `ListExportsResponse` API schema.
- */
 export interface ListExportsResponse {
-  /**
-   * Optional array value serialized in the `edges` wire field.
-   */
   edges?: {
     /**
      * An opaque cursor for pagination.
@@ -27,9 +21,6 @@ export interface ListExportsResponse {
     node?: ExportJob;
     [key: string]: any;
   }[];
-  /**
-   * Optional object value serialized in the `page_info` wire field.
-   */
   pageInfo?: {
     /**
      * Whether there are more results after this page.

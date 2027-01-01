@@ -21,9 +21,6 @@ export const checkAllCdnEndpoints: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `CdnEndpoint` API schema.
- */
 export interface CdnEndpoint {
   /**
    * A unique ID that can be used to identify and reference a CDN endpoint.
@@ -75,9 +72,6 @@ export const checkCdnEndpoint: ResponseCheck = (value, path) => {
   requireFields(value, path, ["origin"]);
 };
 
-/**
- * Typed representation of the `CdnEndpointRequest` API schema.
- */
 export interface CdnEndpointRequest {
   /**
    * The fully qualified domain name (FQDN) for the origin server which provides the content for the CDN. This is currently restricted to a Space.
@@ -106,13 +100,7 @@ export interface CdnEndpointRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ExistingEndpoint` API schema.
- */
 export interface ExistingEndpoint {
-  /**
-   * Optional object value serialized in the `endpoint` wire field.
-   */
   endpoint?: CdnEndpoint;
   [key: string]: any;
 }
@@ -122,9 +110,6 @@ export const checkExistingEndpoint: ResponseCheck = (value, path) => {
   checkField(value, path, "endpoint", checkCdnEndpoint);
 };
 
-/**
- * Typed representation of the `PurgeCache` API schema.
- */
 export interface PurgeCache {
   /**
    * An array of strings containing the path to the content to be purged from the CDN cache.
@@ -135,9 +120,6 @@ export interface PurgeCache {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `UpdateEndpoint` API schema.
- */
 export interface UpdateEndpoint {
   /**
    * The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600, 86400, or 604800. Defaults to 3600 (one hour) when excluded.

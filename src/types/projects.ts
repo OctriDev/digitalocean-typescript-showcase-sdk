@@ -10,8 +10,6 @@ import { type ResponseCheck } from "../response-checks";
 import { checkMeta } from "./shared-meta";
 
 /**
- * Typed representation of the `DefaultProject` API schema.
- *
  * @example {
  *   "project": {
  *     "id": "addb4547-6bab-419a-8542-76263a033cf6",
@@ -28,20 +26,11 @@ import { checkMeta } from "./shared-meta";
  * }
  */
 export interface DefaultProject {
-  /**
-   * Optional API value serialized in the `project` wire field.
-   */
   project?: Project;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ExistingProject` API schema.
- */
 export interface ExistingProject {
-  /**
-   * Optional API value serialized in the `project` wire field.
-   */
   project?: Project;
   [key: string]: any;
 }
@@ -54,9 +43,6 @@ export type Project = ProjectBase & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `ProjectBase` API schema.
- */
 export interface ProjectBase {
   /**
    * The unique universal identifier of this project.
@@ -129,9 +115,6 @@ export interface ProjectBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ProjectBaseRequest` API schema.
- */
 export interface ProjectBaseRequest {
   /**
    * The human-readable name for the project. The maximum length is 175 characters and the name must be unique.

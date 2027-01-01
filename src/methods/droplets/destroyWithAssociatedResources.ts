@@ -48,25 +48,19 @@ export function dropletsListAssociatedResources(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/destroy_with_associated_resources`,
         operationId: "dropletsListAssociatedResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AssociatedResourcesList") as AssociatedResourcesList,
+          response,
+          () => fromWire(response.data, "AssociatedResourcesList") as AssociatedResourcesList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -121,13 +115,7 @@ export function dropletsDestroyWithAssociatedResourcesSelective(
         method: "DELETE",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/destroy_with_associated_resources/selective`,
         operationId: "dropletsDestroyWithAssociatedResourcesSelective",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -178,13 +166,7 @@ export function dropletsDestroyWithAssociatedResourcesDangerous(
         method: "DELETE",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/destroy_with_associated_resources/dangerous`,
         operationId: "dropletsDestroyWithAssociatedResourcesDangerous",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         headers: { ...serializeHeaders({ "X-Dangerous": xDangerous }), ...requestOptions?.headers },
@@ -220,25 +202,19 @@ export function dropletsGetDestroyAssociatedResourcesStatus(
         method: "GET",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/destroy_with_associated_resources/status`,
         operationId: "dropletsGetDestroyAssociatedResourcesStatus",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AssociatedResourceStatus") as AssociatedResourceStatus,
+          response,
+          () => fromWire(response.data, "AssociatedResourceStatus") as AssociatedResourceStatus,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -272,14 +248,7 @@ export function dropletsDestroyRetryWithAssociatedResources(
         method: "POST",
         path: `/v2/droplets/${encodePathSegment(dropletId, "droplet_id")}/destroy_with_associated_resources/retry`,
         operationId: "dropletsDestroyRetryWithAssociatedResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

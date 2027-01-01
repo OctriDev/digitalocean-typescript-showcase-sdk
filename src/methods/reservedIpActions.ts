@@ -45,28 +45,22 @@ export function reservedIpsActionsList(
         method: "GET",
         path: `/v2/reserved_ips/${encodePathSegment(reservedIp, "reserved_ip")}/actions`,
         operationId: "reservedIpsActionsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkReservedIpActions),
+              checkResponse(response.data, checkReservedIpActions),
               "ReservedIpActions",
             ) as ReservedIpActions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -101,29 +95,23 @@ export function reservedIpsActionsPost(
         method: "POST",
         path: `/v2/reserved_ips/${encodePathSegment(reservedIp, "reserved_ip")}/actions`,
         operationId: "reservedIpsActionsPost",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "ReservedIpActionAssign"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkReservedIpAction),
+              checkResponse(response.data, checkReservedIpAction),
               "ReservedIpAction",
             ) as ReservedIpAction,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -155,29 +143,23 @@ export function reservedIpsActionsGet(
         method: "GET",
         path: `/v2/reserved_ips/${encodePathSegment(reservedIp, "reserved_ip")}/actions/${encodePathSegment(actionId, "action_id")}`,
         operationId: "reservedIpsActionsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkReservedIpAction),
+              checkResponse(response.data, checkReservedIpAction),
               "ReservedIpAction",
             ) as ReservedIpAction,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

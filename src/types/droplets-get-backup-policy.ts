@@ -3,13 +3,7 @@
 
 import type { DropletBackupPolicyRecord } from "./droplets-shared";
 
-/**
- * Typed representation of the `DropletBackupPolicyResponse` API schema.
- */
 export interface DropletBackupPolicyResponse {
-  /**
-   * Optional object value serialized in the `policy` wire field.
-   */
   policy?: DropletBackupPolicyRecord;
   [key: string]: any;
 }

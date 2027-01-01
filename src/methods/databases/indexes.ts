@@ -38,22 +38,19 @@ export function databasesListOpeasearchIndexes(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/indexes`,
         operationId: "databasesListOpeasearchIndexes",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "OpensearchIndexes") as OpensearchIndexes),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "OpensearchIndexes") as OpensearchIndexes,
+        ),
+        response.data,
       ),
   );
 }
@@ -86,13 +83,7 @@ export function databasesDeleteOpensearchIndex(
         method: "DELETE",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/indexes/${encodePathSegment(indexName, "index_name")}`,
         operationId: "databasesDeleteOpensearchIndex",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

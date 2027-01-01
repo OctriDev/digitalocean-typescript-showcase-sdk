@@ -11,13 +11,7 @@ import { checkClusterRead } from "./kubernetes-cluster-shared";
 
 import { checkKubernetesNodePool } from "./kubernetes-kubernetes";
 
-/**
- * Typed representation of the `ExistingCluster` API schema.
- */
 export interface ExistingCluster {
-  /**
-   * Optional object value serialized in the `kubernetes_cluster` wire field.
-   */
   kubernetesCluster?: ClusterRead;
   [key: string]: any;
 }
@@ -28,8 +22,6 @@ export const checkExistingCluster: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ExistingNodePool` API schema.
- *
  * @example {
  *   "node_pool": {
  *     "id": "cdda885e-7663-40c8-bc74-3a036c66545d",
@@ -93,9 +85,6 @@ export const checkExistingCluster: ResponseCheck = (value, path) => {
  * }
  */
 export interface ExistingNodePool {
-  /**
-   * Optional object value serialized in the `node_pool` wire field.
-   */
   nodePool?: KubernetesNodePool;
   [key: string]: any;
 }

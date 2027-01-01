@@ -126,14 +126,10 @@ export interface ApiMetricResultSummary {
    */
   avgAtKPercent?: number;
   /**
-   * Optional `double`-formatted value serialized in the `cons_at_k_percent` wire field.
-   *
    * @example 123
    */
   consAtKPercent?: number;
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "example string"
    */
   description?: string;
@@ -144,26 +140,18 @@ export interface ApiMetricResultSummary {
    */
   failCount?: number;
   /**
-   * Optional `double`-formatted value serialized in the `fail_percent` wire field.
-   *
    * @example 123
    */
   failPercent?: number;
   /**
-   * Optional `string` value serialized in the `metric_name` wire field.
-   *
    * @example "example name"
    */
   metricName?: string;
   /**
-   * Optional `string` value serialized in the `metric_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   metricUuid?: string;
   /**
-   * Optional `double`-formatted value serialized in the `pass_at_k_percent` wire field.
-   *
    * @example 123
    */
   passAtKPercent?: number;
@@ -174,8 +162,6 @@ export interface ApiMetricResultSummary {
    */
   passCount?: number;
   /**
-   * Optional `double`-formatted value serialized in the `pass_percent` wire field.
-   *
    * @example 123
    */
   passPercent?: number;
@@ -204,9 +190,6 @@ export interface ApiPerformanceMetrics {
    * Latency metrics for candidate model invocations (in milliseconds).
    */
   candidateLatency?: ApiLatencyMetrics;
-  /**
-   * Optional object value serialized in the `token_usage` wire field.
-   */
   tokenUsage?: ApiTokenUsage;
   [key: string]: any;
 }

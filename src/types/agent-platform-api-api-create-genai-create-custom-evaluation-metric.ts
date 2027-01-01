@@ -5,9 +5,6 @@ import type { ApiCustomEvaluationMetricConfig } from "./agent-platform-api-api-c
 
 import type { ApiEvaluationMetric } from "./agent-platform-api-api-evaluation";
 
-/**
- * Typed representation of the `ApiCreateCustomEvaluationMetricInputPublic` API schema.
- */
 export interface ApiCreateCustomEvaluationMetricInputPublic {
   /**
    * Configuration for a custom model-evaluation metric scored by an LLM judge.
@@ -15,27 +12,17 @@ export interface ApiCreateCustomEvaluationMetricInputPublic {
    */
   config?: ApiCustomEvaluationMetricConfig;
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "\"Scores adherence to our support macros\""
    */
   description?: string;
   /**
-   * Optional `string` value serialized in the `metric_name` wire field.
-   *
    * @example "\"My domain tone metric\""
    */
   metricName?: string;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiCreateCustomEvaluationMetricOutput` API schema.
- */
 export interface ApiCreateCustomEvaluationMetricOutput {
-  /**
-   * Optional object value serialized in the `metric` wire field.
-   */
   metric?: ApiEvaluationMetric;
   [key: string]: any;
 }

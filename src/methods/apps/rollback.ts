@@ -51,13 +51,7 @@ export function appsCreateRollback(
         method: "POST",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/rollback`,
         operationId: "appsCreateRollback",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -67,17 +61,17 @@ export function appsCreateRollback(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAppsDeploymentResponse),
+              checkResponse(response.data, checkAppsDeploymentResponse),
               "AppsDeploymentResponse",
             ) as AppsDeploymentResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -114,13 +108,7 @@ export function appsValidateRollback(
         method: "POST",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/rollback/validate`,
         operationId: "appsValidateRollback",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -130,7 +118,7 @@ export function appsValidateRollback(
         },
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -156,13 +144,7 @@ export function appsCommitRollback(
         method: "POST",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/rollback/commit`,
         operationId: "appsCommitRollback",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -194,28 +176,22 @@ export function appsRevertRollback(
         method: "POST",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/rollback/revert`,
         operationId: "appsRevertRollback",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAppsDeploymentResponse),
+              checkResponse(response.data, checkAppsDeploymentResponse),
               "AppsDeploymentResponse",
             ) as AppsDeploymentResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

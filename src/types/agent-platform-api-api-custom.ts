@@ -14,8 +14,6 @@ import type {
  */
 export interface ApiCustomEvaluationMetricConfig {
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   createdAt?: string;
@@ -39,8 +37,6 @@ export interface ApiCustomEvaluationMetricConfig {
    */
   scoringPrompt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   updatedAt?: string;

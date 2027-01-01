@@ -7,13 +7,7 @@ import { type ResponseCheck, checkField, checkItems } from "../response-checks";
 
 import { checkDeletionJob } from "./signals-shared";
 
-/**
- * Typed representation of the `ListDeletionsResponse` API schema.
- */
 export interface ListDeletionsResponse {
-  /**
-   * Optional array value serialized in the `edges` wire field.
-   */
   edges?: {
     /**
      * An opaque cursor for pagination.
@@ -29,9 +23,6 @@ export interface ListDeletionsResponse {
     node?: DeletionJob;
     [key: string]: any;
   }[];
-  /**
-   * Optional object value serialized in the `page_info` wire field.
-   */
   pageInfo?: {
     /**
      * Whether there are more results after this page.

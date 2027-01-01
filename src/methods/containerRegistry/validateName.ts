@@ -37,13 +37,7 @@ export function registryValidateName(
         method: "POST",
         path: `/v2/registry/validate-name`,
         operationId: "registryValidateName",
-        errors: {
-          "401": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

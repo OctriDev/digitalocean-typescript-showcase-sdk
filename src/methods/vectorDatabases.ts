@@ -58,13 +58,7 @@ export function vectorDatabasesList(
         method: "GET",
         path: `/v2/vector-databases`,
         operationId: "vectorDatabasesList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -73,14 +67,17 @@ export function vectorDatabasesList(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "VectordbListVectorDBsResponse") as VectordbListVectorDBsResponse,
+            fromWire(
+              response.data,
+              "VectordbListVectorDBsResponse",
+            ) as VectordbListVectorDBsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -112,13 +109,7 @@ export function vectorDatabasesCreate(
         method: "POST",
         path: `/v2/vector-databases`,
         operationId: "vectorDatabasesCreate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -131,17 +122,17 @@ export function vectorDatabasesCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "VectordbCreateVectorDBResponse",
             ) as VectordbCreateVectorDBResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -171,24 +162,19 @@ export function vectorDatabasesGet(
         method: "GET",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}`,
         operationId: "vectorDatabasesGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "VectordbGetVectorDBResponse") as VectordbGetVectorDBResponse,
+          response,
+          () =>
+            fromWire(response.data, "VectordbGetVectorDBResponse") as VectordbGetVectorDBResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -219,13 +205,7 @@ export function vectorDatabasesUpdate(
         method: "PUT",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}`,
         operationId: "vectorDatabasesUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -236,17 +216,17 @@ export function vectorDatabasesUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "VectordbUpdateVectorDBResponse",
             ) as VectordbUpdateVectorDBResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -274,13 +254,7 @@ export function vectorDatabasesDelete(
         method: "DELETE",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}`,
         operationId: "vectorDatabasesDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -311,24 +285,19 @@ export function vectorDatabasesListBackups(
         method: "GET",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}/backups`,
         operationId: "vectorDatabasesListBackups",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "VectordbListBackupsResponse") as VectordbListBackupsResponse,
+          response,
+          () =>
+            fromWire(response.data, "VectordbListBackupsResponse") as VectordbListBackupsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -359,28 +328,22 @@ export function vectorDatabasesGetRestoreStatus(
         method: "GET",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}/backups/${encodePathSegment(backupId, "backup_id")}/restore`,
         operationId: "vectorDatabasesGetRestoreStatus",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "VectordbGetRestoreStatusResponse",
             ) as VectordbGetRestoreStatusResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -419,13 +382,7 @@ export function vectorDatabasesPostRestoreBackup(
         method: "POST",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}/backups/${encodePathSegment(backupId, "backup_id")}/restore`,
         operationId: "vectorDatabasesPostRestoreBackup",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -435,14 +392,17 @@ export function vectorDatabasesPostRestoreBackup(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "VectordbRestoreBackupResponse") as VectordbRestoreBackupResponse,
+            fromWire(
+              response.data,
+              "VectordbRestoreBackupResponse",
+            ) as VectordbRestoreBackupResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -471,28 +431,22 @@ export function vectorDatabasesGetCredentials(
         method: "GET",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}/credentials`,
         operationId: "vectorDatabasesGetCredentials",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "VectordbGetVectorDBAdminCredentialsResponse",
             ) as VectordbGetVectorDBAdminCredentialsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -523,13 +477,7 @@ export function vectorDatabasesPostResize(
         method: "POST",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}/resize`,
         operationId: "vectorDatabasesPostResize",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -539,17 +487,17 @@ export function vectorDatabasesPostResize(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "VectordbResizeVectorDBResponse",
             ) as VectordbResizeVectorDBResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -578,13 +526,7 @@ export function vectorDatabasesUpdateTags(
         method: "PUT",
         path: `/v2/vector-databases/${encodePathSegment(id, "id")}/tags`,
         operationId: "vectorDatabasesUpdateTags",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -594,17 +536,17 @@ export function vectorDatabasesUpdateTags(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "VectordbUpdateVectorDBTagsResponse",
             ) as VectordbUpdateVectorDBTagsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

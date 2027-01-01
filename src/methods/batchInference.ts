@@ -55,15 +55,7 @@ export function inferenceCreateBatchFile(
         method: "POST",
         path: `/v1/batches/files`,
         operationId: "inferenceCreateBatchFile",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -73,17 +65,17 @@ export function inferenceCreateBatchFile(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBatchFileCreateResponse),
+              checkResponse(response.data, checkBatchFileCreateResponse),
               "BatchFileCreateResponse",
             ) as BatchFileCreateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -118,7 +110,7 @@ export function inferenceUploadBatchFile(
         method: "PUT",
         path: `/<upload_url>`,
         operationId: "inferenceUploadBatchFile",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body,
@@ -174,17 +166,7 @@ export function inferenceCreateBatch(
         method: "POST",
         path: `/v1/batches`,
         operationId: "inferenceCreateBatch",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -199,10 +181,13 @@ export function inferenceCreateBatch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkBatch), "Batch") as Batch),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkBatch), "Batch") as Batch,
+        ),
+        response.data,
       ),
   );
 }
@@ -231,11 +216,11 @@ function _inferenceListBatches(
 ): SdkPromise<SdkResource<BatchListResponse>> {
   return sdkPromise(
     async () => {
-      if (after != null) {
+      if (after !== undefined) {
         validateUuid("after", after);
       }
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -243,13 +228,7 @@ function _inferenceListBatches(
         method: "GET",
         path: `/v1/batches`,
         operationId: "inferenceListBatches",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -260,17 +239,17 @@ function _inferenceListBatches(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBatchListResponse),
+              checkResponse(response.data, checkBatchListResponse),
               "BatchListResponse",
             ) as BatchListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -301,8 +280,8 @@ export async function* inferenceListBatches(
     for (const item of _items) yield item;
     if (!_page.hasMore) break;
 
-    const _next = _page.lastId;
-    if (_next == null || _next === _cursor) break;
+    const _next = _page.lastId ?? null;
+    if (_next === null || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -321,10 +300,10 @@ export async function* inferenceListBatchesPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.lastId;
-    const _hasMore = !(!_page.hasMore || _next == null || _next === _cursor);
+    const _next = _page.lastId ?? null;
+    const _hasMore = !(!_page.hasMore || _next === null || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -353,23 +332,19 @@ export function inferenceGetBatch(
         method: "GET",
         path: `/v1/batches/${encodePathSegment(batchId, "batch_id")}`,
         operationId: "inferenceGetBatch",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkBatch), "Batch") as Batch),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkBatch), "Batch") as Batch,
+        ),
+        response.data,
       ),
   );
 }
@@ -402,31 +377,23 @@ export function inferenceGetBatchResults(
         method: "GET",
         path: `/v1/batches/${encodePathSegment(batchId, "batch_id")}/results`,
         operationId: "inferenceGetBatchResults",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "412": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBatchResultsResponse),
+              checkResponse(response.data, checkBatchResultsResponse),
               "BatchResultsResponse",
             ) as BatchResultsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -460,24 +427,19 @@ export function inferenceCancelBatch(
         method: "POST",
         path: `/v1/batches/${encodePathSegment(batchId, "batch_id")}/cancel`,
         operationId: "inferenceCancelBatch",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkBatch), "Batch") as Batch),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkBatch), "Batch") as Batch,
+        ),
+        response.data,
       ),
   );
 }

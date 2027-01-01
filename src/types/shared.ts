@@ -29,9 +29,6 @@ export const checkAllRepositoriesV2: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ApiError` API schema.
- */
 export interface ApiError {
   /**
    * A short identifier corresponding to the HTTP status code returned. For  example, the ID for a response returning a 404 status code would be "not_found."
@@ -123,9 +120,6 @@ export const checkCompletionUsage: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `DiskInfo` API schema.
- */
 export interface DiskInfo {
   /**
    * The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
@@ -133,9 +127,6 @@ export interface DiskInfo {
    * @example "local"
    */
   type?: "local" | "boot" | "scratch" | (string & {});
-  /**
-   * Optional object value serialized in the `size` wire field.
-   */
   size?: {
     /**
      * The amount of space allocated to the disk.
@@ -170,17 +161,8 @@ export type Distribution =
   | "Unknown"
   | (string & {});
 
-/**
- * Typed representation of the `DockerCredentials` API schema.
- */
 export interface DockerCredentials {
-  /**
-   * Optional object value serialized in the `auths` wire field.
-   */
   auths?: {
-    /**
-     * Optional object value serialized in the `registry.digitalocean.com` wire field.
-     */
     registryDigitaloceanCom?: {
       /**
        * A base64 encoded string containing credentials for the container registry.
@@ -199,9 +181,6 @@ export type ExistingTagsArray = string[] | null;
 
 export type ForwardLinks = LinkToLastPage & LinkToNextPage;
 
-/**
- * Typed representation of the `FunctionObject` API schema.
- */
 export interface FunctionObject {
   /**
    * The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
@@ -238,9 +217,6 @@ export interface GpuInfo {
    * @example "nvidia_h100"
    */
   model?: string;
-  /**
-   * Optional object value serialized in the `vram` wire field.
-   */
   vram?: {
     /**
      * The amount of VRAM allocated to the GPU.
@@ -355,13 +331,8 @@ export const checkNfsAction2: ResponseCheck = (value, path) => {
   ]);
 };
 
-/**
- * Typed representation of the `PageLinks` API schema.
- */
 export interface PageLinks {
   /**
-   * Optional API value serialized in the `pages` wire field.
-   *
    * @example {
    *   "pages": {
    *     "first": "https://api.digitalocean.com/v2/account/keys?page=1",
@@ -373,22 +344,13 @@ export interface PageLinks {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `PagesPagination` API schema.
- */
 export interface PagesPagination {
-  /**
-   * Optional object value serialized in the `links` wire field.
-   */
   links?: PageLinks;
   [key: string]: any;
 }
 
 export type RegionsArray = RegionSlug[];
 
-/**
- * Typed representation of the `Size` API schema.
- */
 export interface Size {
   /**
    * A human-readable string that is used to uniquely identify each size.
@@ -514,9 +476,6 @@ export type ToolAnnotations = {
   [key: string]: any;
 } | null;
 
-/**
- * Typed representation of the `UpdateRegistry` API schema.
- */
 export interface UpdateRegistry {
   /**
    * A boolean value indicating that the garbage collection should be cancelled.
@@ -529,9 +488,6 @@ export interface UpdateRegistry {
 
 export type Urn = string;
 
-/**
- * Typed representation of the `ValidateRegistry` API schema.
- */
 export interface ValidateRegistry {
   /**
    * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.

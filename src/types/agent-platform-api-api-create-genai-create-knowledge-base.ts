@@ -5,7 +5,7 @@ import type { ApiKBDataSource } from "./agent-platform-api-api-genai-create-know
 
 import type { ApiKnowledgeBase } from "./agent-platform-api-api-knowledge";
 
-import type { ApiRerankingConfiguration } from "./agent-platform-api-api-llm-span";
+import type { ApiRerankingConfiguration } from "./agent-platform-api-api-meta";
 
 import type { ApiOpenSearchPlanSize } from "./agent-platform-api-api-open";
 
@@ -58,8 +58,6 @@ export interface ApiCreateKnowledgeBaseInputPublic {
    */
   rerankingConfig?: ApiRerankingConfiguration;
   /**
-   * Optional enumerated value serialized in the `size` wire field.
-   *
    * @example "OPEN_SEARCH_PLAN_SIZE_UNSPECIFIED"
    */
   size?: ApiOpenSearchPlanSize;

@@ -67,13 +67,7 @@ export function kubernetesUpgradeCluster(
         method: "POST",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/upgrade`,
         operationId: "kubernetesUpgradeCluster",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -112,26 +106,23 @@ export function kubernetesListNodePools(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/node_pools`,
         operationId: "kubernetesListNodePools",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAllNodePools), "AllNodePools") as AllNodePools,
+            fromWire(
+              checkResponse(response.data, checkAllNodePools),
+              "AllNodePools",
+            ) as AllNodePools,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -161,30 +152,24 @@ export function kubernetesAddNodePool(
         method: "POST",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/node_pools`,
         operationId: "kubernetesAddNodePool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "KubernetesNodePoolRequest"),
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNodePoolCreate),
+              checkResponse(response.data, checkNodePoolCreate),
               "NodePoolCreate",
             ) as NodePoolCreate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -219,29 +204,23 @@ export function kubernetesGetNodePool(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/node_pools/${encodePathSegment(nodePoolId, "node_pool_id")}`,
         operationId: "kubernetesGetNodePool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingNodePool),
+              checkResponse(response.data, checkExistingNodePool),
               "ExistingNodePool",
             ) as ExistingNodePool,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -309,13 +288,7 @@ export function kubernetesUpdateNodePool(
         method: "PUT",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/node_pools/${encodePathSegment(nodePoolId, "node_pool_id")}`,
         operationId: "kubernetesUpdateNodePool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -332,17 +305,17 @@ export function kubernetesUpdateNodePool(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNodePoolUpdate),
+              checkResponse(response.data, checkNodePoolUpdate),
               "NodePoolUpdate",
             ) as NodePoolUpdate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -380,13 +353,7 @@ export function kubernetesDeleteNodePool(
         method: "DELETE",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/node_pools/${encodePathSegment(nodePoolId, "node_pool_id")}`,
         operationId: "kubernetesDeleteNodePool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -442,11 +409,11 @@ export function kubernetesDeleteNode(
 
       validateUuid("node_id", nodeId);
 
-      if (skipDrain != null) {
+      if (skipDrain !== undefined) {
         validateRange("skip_drain", skipDrain, { min: 0, max: 1 });
       }
 
-      if (replace != null) {
+      if (replace !== undefined) {
         validateRange("replace", replace, { min: 0, max: 1 });
       }
 
@@ -457,13 +424,7 @@ export function kubernetesDeleteNode(
           `/node_pools/${encodePathSegment(nodePoolId, "node_pool_id")}` +
           `/nodes/${encodePathSegment(nodeId, "node_id")}`,
         operationId: "kubernetesDeleteNode",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {
@@ -516,13 +477,7 @@ export function kubernetesRecycleNodePool(
         method: "POST",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/node_pools/${encodePathSegment(nodePoolId, "node_pool_id")}/recycle`,
         operationId: "kubernetesRecycleNodePool",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -561,22 +516,16 @@ export function kubernetesGetClusterUser(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/user`,
         operationId: "kubernetesGetClusterUser",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "User2") as User2),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "User2") as User2),
+        response.data,
       ),
   );
 }
@@ -627,13 +576,7 @@ export function kubernetesRunClusterLint(
         method: "POST",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/clusterlint`,
         operationId: "kubernetesRunClusterLint",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -646,10 +589,10 @@ export function kubernetesRunClusterLint(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ClusterlintRun") as ClusterlintRun),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ClusterlintRun") as ClusterlintRun),
+        response.data,
       ),
   );
 }
@@ -681,7 +624,7 @@ export function kubernetesGetClusterLintResults(
     async () => {
       validateUuid("cluster_id", clusterId);
 
-      if (runId != null) {
+      if (runId !== undefined) {
         validateUuid("run_id", runId);
       }
 
@@ -689,13 +632,7 @@ export function kubernetesGetClusterLintResults(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/clusterlint`,
         operationId: "kubernetesGetClusterLintResults",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -704,10 +641,13 @@ export function kubernetesGetClusterLintResults(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ClusterlintResults") as ClusterlintResults),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ClusterlintResults") as ClusterlintResults,
+        ),
+        response.data,
       ),
   );
 }
@@ -738,7 +678,7 @@ export function kubernetesGetStatusMessages(
     async () => {
       validateUuid("cluster_id", clusterId);
 
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -746,13 +686,7 @@ export function kubernetesGetStatusMessages(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/status_messages`,
         operationId: "kubernetesGetStatusMessages",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -761,6 +695,6 @@ export function kubernetesGetStatusMessages(
         config,
       });
     },
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }

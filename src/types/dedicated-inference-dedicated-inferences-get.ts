@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkDedicatedInference } from "./dedicated-inference-shared";
 
-/**
- * Typed representation of the `DedicatedInferenceResponse` API schema.
- */
 export interface DedicatedInferenceResponse {
   /**
    * A Dedicated Inference instance.

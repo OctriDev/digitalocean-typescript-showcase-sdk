@@ -7,13 +7,7 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkAppEvent } from "./apps-app";
 
-/**
- * Typed representation of the `CancelEvent` API schema.
- */
 export interface CancelEvent {
-  /**
-   * Optional object value serialized in the `event` wire field.
-   */
   event?: AppEvent;
   [key: string]: any;
 }
@@ -23,13 +17,7 @@ export const checkCancelEvent: ResponseCheck = (value, path) => {
   checkField(value, path, "event", checkAppEvent);
 };
 
-/**
- * Typed representation of the `GetEvent` API schema.
- */
 export interface GetEvent {
-  /**
-   * Optional object value serialized in the `event` wire field.
-   */
   event?: AppEvent;
   [key: string]: any;
 }

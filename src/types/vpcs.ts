@@ -22,13 +22,7 @@ export const checkAllVpcs: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ExistingVpc` API schema.
- */
 export interface ExistingVpc {
-  /**
-   * Optional object value serialized in the `vpc` wire field.
-   */
   vpc?: Vpc;
   [key: string]: any;
 }
@@ -37,9 +31,6 @@ export type Urn2 = string;
 
 export type Vpc = VpcUpdatable & VpcCreate & VpcDefault & VpcBase;
 
-/**
- * Typed representation of the `VpcBase` API schema.
- */
 export interface VpcBase {
   /**
    * A unique ID that can be used to identify and reference the VPC.
@@ -62,9 +53,6 @@ export interface VpcBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VpcCreate` API schema.
- */
 export interface VpcCreate {
   /**
    * The slug identifier for the region where the VPC will be created.
@@ -84,9 +72,6 @@ export interface VpcCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VpcDefault` API schema.
- */
 export interface VpcDefault {
   /**
    * A boolean value indicating whether or not the VPC is the default network for the region. All
@@ -114,8 +99,6 @@ export const checkVpcMembers: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `VpcPeeringResponse` API schema.
- *
  * @example {
  *   "peering": {
  *     "id": "6b5c619c-359c-44ca-87e2-47e98170c01d",
@@ -130,9 +113,6 @@ export const checkVpcMembers: ResponseCheck = (value, path) => {
  * }
  */
 export interface VpcPeeringResponse {
-  /**
-   * Optional object value serialized in the `peering` wire field.
-   */
   peering?: VpcPeering;
   [key: string]: any;
 }
@@ -148,9 +128,6 @@ export const checkVpcPeerings: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `VpcUpdatable` API schema.
- */
 export interface VpcUpdatable {
   /**
    * The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.

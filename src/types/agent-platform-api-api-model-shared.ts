@@ -8,14 +8,13 @@ import type {
 
 import type { ApiEvaluationMetric } from "./agent-platform-api-api-evaluation";
 
-import type { ApiPresetSaveSection } from "./agent-platform-api-api-llm-span";
+import type { ApiPresetSaveSection } from "./agent-platform-api-api-meta";
 
 import type {
-  ApiModelProvider,
   ApiModelSetting,
   ApiModelUsecase,
   ApiModelVersion,
-} from "./agent-platform-api-api-model-pricing";
+} from "./agent-platform-api-api-model-provider-key-info";
 
 import type { ApiAgreement } from "./agent-platform-api-api-shared";
 
@@ -124,8 +123,6 @@ export interface ApiModel {
    */
   parentUuid?: string;
   /**
-   * Optional enumerated value serialized in the `provider` wire field.
-   *
    * @example "MODEL_PROVIDER_DIGITALOCEAN"
    */
   provider?: ApiModelProvider;
@@ -217,8 +214,6 @@ export interface ApiModelAPIKeyInfo {
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `secret_key` wire field.
-   *
    * @example "example string"
    */
   secretKey?: string;
@@ -353,9 +348,6 @@ export interface ApiModelEvaluationPreset {
    * @example ["PRESET_SAVE_SECTION_CANDIDATE","PRESET_SAVE_SECTION_METRICS"]
    */
   savedSections?: ApiPresetSaveSection[];
-  /**
-   * Optional object value serialized in the `star_metric` wire field.
-   */
   starMetric?: ApiStarMetric;
   [key: string]: any;
 }
@@ -449,8 +441,6 @@ export interface ApiModelEvaluationRunSummary {
    */
   evalRunUuid?: string;
   /**
-   * Optional `string` value serialized in the `judge_model_name` wire field.
-   *
    * @example "example name"
    */
   judgeModelName?: string;
@@ -487,16 +477,122 @@ export interface ApiModelEvaluationRunSummary {
  */
 export interface ApiModelModalities {
   /**
-   * Optional array value serialized in the `input` wire field.
-   *
    * @example ["example string"]
    */
   input?: string[];
   /**
-   * Optional array value serialized in the `output` wire field.
-   *
    * @example ["example string"]
    */
   output?: string[];
   [key: string]: any;
 }
+
+/**
+ * Pricing per million tokens (aligns with existing ModelPrice pattern)
+ */
+export interface ApiModelPricing {
+  /**
+   * Per-million cache read rate for standard chat models (token_type "cache read input").
+   * Multimodal models use text_cache_read_input_price_per_million / image_cache_read_input_price_per_million instead.
+   *
+   * @example 0.15
+   */
+  cacheReadInputPricePerMillion?: number;
+  /**
+   * Price per million tokens written to the prompt cache with a 1-hour lifetime.
+   *
+   * @example 10
+   */
+  cacheWrite1hInputPricePerMillion?: number;
+  /**
+   * Price per million tokens written to the prompt cache with a 5-minute lifetime.
+   *
+   * @example 6.25
+   */
+  cacheWrite5mInputPricePerMillion?: number;
+  /**
+   * @example 0.08
+   */
+  imageCacheReadInputPricePerMillion?: number;
+  /**
+   * @example 0.3
+   */
+  imageInputPricePerMillion?: number;
+  /**
+   * @example 0.4
+   */
+  imageOutputPricePerMillion?: number;
+  /**
+   * Cache read input price per single token. Equivalent to
+   * cache_read_input_price_per_million.
+   *
+   * @example 0.15
+   */
+  inputCacheRead?: number;
+  /**
+   * @example 0.6
+   */
+  inputPricePerMillion?: number;
+  /**
+   * @example 0.9
+   */
+  outputPricePerMillion?: number;
+  /**
+   * @example 0.002
+   */
+  pricePerAudio?: number;
+  /**
+   * Unit-based pricing for non-token models (e.g., Fal AI image/video/audio
+   * generation, speech models). At most one of these is typically populated
+   * per model. Token-based models (chat, embeddings) leave all of these at 0
+   * and populate input_price_per_million / output_price_per_million instead.
+   *
+   * @example 0.003
+   */
+  pricePerImage?: number;
+  /**
+   * @example 0.00003
+   */
+  pricePerMegapixel?: number;
+  /**
+   * @example 0.0001
+   */
+  pricePerSecond?: number;
+  /**
+   * @example 0.015
+   */
+  pricePerThousandCharacters?: number;
+  /**
+   * @example 0.05
+   */
+  pricePerVideo?: number;
+  /**
+   * Price per million reasoning tokens. 0 if the model does not charge
+   * separately for reasoning tokens.
+   */
+  reasoningPricePerMillion?: number;
+  /**
+   * @example 0.05
+   */
+  textCacheReadInputPricePerMillion?: number;
+  /**
+   * Per-million token rates for models that bill text vs image tokens separately
+   * (e.g. OpenAI gpt-image-2). Standard chat models leave these at 0 and use
+   * input_price_per_million / output_price_per_million instead. Values align
+   * with usage token_type / internal/usage.Type string values for each meter.
+   *
+   * @example 0.1
+   */
+  textInputPricePerMillion?: number;
+  /**
+   * @example 0.2
+   */
+  textOutputPricePerMillion?: number;
+  [key: string]: any;
+}
+
+export type ApiModelProvider =
+  | "MODEL_PROVIDER_DIGITALOCEAN"
+  | "MODEL_PROVIDER_ANTHROPIC"
+  | "MODEL_PROVIDER_OPENAI"
+  | (string & {});

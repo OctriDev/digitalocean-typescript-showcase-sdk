@@ -66,7 +66,7 @@ export function sessionsCreate(
 ): SdkPromise<SdkResource<CreateSessionResponse>> {
   return sdkPromise(
     async () => {
-      if (actorId != null) {
+      if (actorId !== undefined) {
         validatePattern("actorId", actorId, "^[A-Za-z0-9._-]{1,64}$");
       }
 
@@ -74,13 +74,7 @@ export function sessionsCreate(
         method: "POST",
         path: `/v2/action-gateway/sessions`,
         operationId: "sessionsCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -96,13 +90,13 @@ export function sessionsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "CreateSessionResponse") as CreateSessionResponse,
+          response,
+          () => fromWire(response.data, "CreateSessionResponse") as CreateSessionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -130,11 +124,11 @@ export function sessionsList(
 ): SdkPromise<SdkResource<ListSessionsResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -142,7 +136,7 @@ export function sessionsList(
         method: "GET",
         path: `/v2/action-gateway/sessions`,
         operationId: "sessionsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -153,13 +147,13 @@ export function sessionsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ListSessionsResponse") as ListSessionsResponse,
+          response,
+          () => fromWire(response.data, "ListSessionsResponse") as ListSessionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -180,7 +174,7 @@ function _sessionsListSearch(
 ): SdkPromise<SdkResource<SearchSessionsResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 100 });
       }
 
@@ -188,13 +182,7 @@ function _sessionsListSearch(
         method: "GET",
         path: `/v2/action-gateway/sessions/search`,
         operationId: "sessionsListSearch",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -206,13 +194,13 @@ function _sessionsListSearch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SearchSessionsResponse") as SearchSessionsResponse,
+          response,
+          () => fromWire(response.data, "SearchSessionsResponse") as SearchSessionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -250,8 +238,8 @@ export async function* sessionsListSearch(
     const _items = _page.sessions ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -270,10 +258,10 @@ export async function* sessionsListSearchPages(
     );
     const _items = _page.sessions ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -303,18 +291,11 @@ export function sessionsDelete(
         method: "DELETE",
         path: `/v2/action-gateway/sessions/${encodePathSegment(sessionUrn, "session_urn")}`,
         operationId: "sessionsDelete",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

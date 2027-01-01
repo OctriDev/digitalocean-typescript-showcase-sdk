@@ -66,13 +66,7 @@ export function appsGetJobInvocationLogs(
           `/jobs/${encodePathSegment(jobName, "job_name")}` +
           `/invocations/${encodePathSegment(jobInvocationId, "job_invocation_id")}/logs`,
         operationId: "appsGetJobInvocationLogs",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -89,10 +83,13 @@ export function appsGetJobInvocationLogs(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AppsGetLogsResponse") as AppsGetLogsResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "AppsGetLogsResponse") as AppsGetLogsResponse,
+        ),
+        response.data,
       ),
   );
 }

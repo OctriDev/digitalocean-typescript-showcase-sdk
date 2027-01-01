@@ -9,13 +9,8 @@ export type ApiChunkingAlgorithm =
   | "CHUNKING_ALGORITHM_FIXED_LENGTH"
   | (string & {});
 
-/**
- * Typed representation of the `ApiChunkingOptions` API schema.
- */
 export interface ApiChunkingOptions {
   /**
-   * Optional `int64`-formatted value serialized in the `child_chunk_size` wire field.
-   *
    * @example 350
    */
   childChunkSize?: number;

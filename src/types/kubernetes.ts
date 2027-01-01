@@ -9,13 +9,7 @@ import { type ResponseCheck, checkBase64, checkField } from "../response-checks"
 
 import { checkCluster } from "./kubernetes-cluster-shared";
 
-/**
- * Typed representation of the `AvailableUpgrades` API schema.
- */
 export interface AvailableUpgrades {
-  /**
-   * Optional array value serialized in the `available_upgrade_versions` wire field.
-   */
   availableUpgradeVersions?: KubernetesVersion[] | null;
   [key: string]: any;
 }
@@ -52,9 +46,6 @@ export type CorednsAutoscaler = {
   [key: string]: any;
 } | null;
 
-/**
- * Typed representation of the `Credentials` API schema.
- */
 export interface Credentials {
   /**
    * The URL used to access the cluster API server.
@@ -221,13 +212,7 @@ export type Sso = {
   [key: string]: any;
 } | null;
 
-/**
- * Typed representation of the `UpdatedCluster` API schema.
- */
 export interface UpdatedCluster {
-  /**
-   * Optional object value serialized in the `kubernetes_cluster` wire field.
-   */
   kubernetesCluster?: Cluster;
   [key: string]: any;
 }
@@ -237,13 +222,7 @@ export const checkUpdatedCluster: ResponseCheck = (value, path) => {
   checkField(value, path, "kubernetes_cluster", checkCluster);
 };
 
-/**
- * Typed representation of the `User2` API schema.
- */
 export interface User2 {
-  /**
-   * Optional object value serialized in the `kubernetes_cluster_user` wire field.
-   */
   kubernetesClusterUser?: {
     /**
      * The username for the cluster admin user.

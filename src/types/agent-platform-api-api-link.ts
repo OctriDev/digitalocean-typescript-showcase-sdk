@@ -100,8 +100,6 @@ export interface ApiLinkAgentInputPublic {
    */
   childAgentUuid?: string;
   /**
-   * Optional `string` value serialized in the `if_case` wire field.
-   *
    * @example "\"use this to get weather information\""
    */
   ifCase?: string;

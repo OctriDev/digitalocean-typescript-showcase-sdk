@@ -121,9 +121,6 @@ export const checkAlertInstance: ResponseCheck = (value, path) => {
   ]);
 };
 
-/**
- * Typed representation of the `AlertInstanceResponse` API schema.
- */
 export interface AlertInstanceResponse {
   /**
    * A read-only record of an alert rule firing against a resource.
@@ -215,9 +212,6 @@ export interface AlertRuleRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AlertRuleResponse` API schema.
- */
 export interface AlertRuleResponse {
   /**
    * An Insights alert rule.

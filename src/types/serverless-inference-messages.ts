@@ -37,13 +37,7 @@ export interface MessagesApiMessageParam {
  * Error envelope for some failures from this endpoint.
  */
 export interface MessagesCreateErrorResponse {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "error" | (string & {});
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
     /**
      * Machine-readable error code.
@@ -207,8 +201,6 @@ export const checkMessagesCreateResponse: ResponseCheck = (value, path) => {
  */
 export interface MessagesImageBlockParam {
   /**
-   * Required enumerated value serialized in the `type` wire field.
-   *
    * @example "image"
    */
   type: "image";
@@ -308,8 +300,6 @@ export const checkMessagesResponseContentBlock: ResponseCheck = (value, path) =>
  */
 export interface MessagesResponseTextBlock {
   /**
-   * Required enumerated value serialized in the `type` wire field.
-   *
    * @example "text"
    */
   type: "text";
@@ -333,20 +323,14 @@ export const checkMessagesResponseTextBlock: ResponseCheck = (value, path) => {
  */
 export interface MessagesResponseToolUseBlock {
   /**
-   * Required enumerated value serialized in the `type` wire field.
-   *
    * @example "tool_use"
    */
   type: "tool_use";
   /**
-   * Required `string` value serialized in the `id` wire field.
-   *
    * @example "toolu_01ABCdefGhIjKlMnOpQrStUv"
    */
   id: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "get_weather"
    */
   name: string;
@@ -400,14 +384,10 @@ export interface MessagesStreamEvent {
    */
   usage?: {
     /**
-     * Optional `integer` value serialized in the `output_tokens` wire field.
-     *
      * @example 64
      */
     outputTokens?: number;
     /**
-     * Optional enumerated value serialized in the `speed` wire field.
-     *
      * @example "fast"
      */
     speed?: "standard" | "fast" | (string & {}) | null;
@@ -480,14 +460,10 @@ export interface MessagesToolDefinitionParam {
  */
 export interface MessagesToolResultBlockParam {
   /**
-   * Required enumerated value serialized in the `type` wire field.
-   *
    * @example "tool_result"
    */
   type: "tool_result";
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
-   *
    * @example "toolu_01ABCdefGhIjKlMnOpQrStUv"
    */
   toolUseId: string;
@@ -505,20 +481,14 @@ export interface MessagesToolResultBlockParam {
  */
 export interface MessagesToolUseBlockParam {
   /**
-   * Required enumerated value serialized in the `type` wire field.
-   *
    * @example "tool_use"
    */
   type: "tool_use";
   /**
-   * Required `string` value serialized in the `id` wire field.
-   *
    * @example "toolu_01ABCdefGhIjKlMnOpQrStUv"
    */
   id: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "get_weather"
    */
   name: string;

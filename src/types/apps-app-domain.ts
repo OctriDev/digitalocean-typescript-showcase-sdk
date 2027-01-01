@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `AppDomainSpec` API schema.
- */
 export interface AppDomainSpec {
   /**
    * The hostname for the domain
@@ -54,18 +51,15 @@ export const checkAppDomainSpec: ResponseCheck = (value, path) => {
   requireFields(value, path, ["domain"]);
 };
 
-/**
- * Typed representation of the `AppDomainValidation` API schema.
- */
 export interface AppDomainValidation {
   /**
-   * Optional `string` value serialized in the `txt_name` wire field.
+   * TXT record name
    *
    * @example "_acme-challenge.app.example.com"
    */
   txtName?: string;
   /**
-   * Optional `string` value serialized in the `txt_value` wire field.
+   * TXT record value
    *
    * @example "lXLOcN6cPv0nproViNcUHcahD9TrIPlNgdwesj0pYpk"
    */

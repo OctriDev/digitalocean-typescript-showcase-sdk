@@ -29,13 +29,7 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkCluster } from "./kubernetes-cluster-shared";
 
-/**
- * Typed representation of the `ClusterCreate` API schema.
- */
 export interface ClusterCreate {
-  /**
-   * Optional object value serialized in the `kubernetes_cluster` wire field.
-   */
   kubernetesCluster?: Cluster;
   [key: string]: any;
 }
@@ -45,9 +39,6 @@ export const checkClusterCreate: ResponseCheck = (value, path) => {
   checkField(value, path, "kubernetes_cluster", checkCluster);
 };
 
-/**
- * Typed representation of the `ClusterRequest` API schema.
- */
 export interface ClusterRequest {
   /**
    * A human-readable name for a Kubernetes cluster.

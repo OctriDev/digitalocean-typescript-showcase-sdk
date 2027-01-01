@@ -25,21 +25,15 @@ export function dropletsListNeighborsIds(
         method: "GET",
         path: `/v2/reports/droplet_neighbors_ids`,
         operationId: "dropletsListNeighborsIds",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "NeighborIds") as NeighborIds),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "NeighborIds") as NeighborIds),
+        response.data,
       ),
   );
 }

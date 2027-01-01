@@ -3,95 +3,14 @@
 
 import type { ApiEvaluationTestCase } from "./agent-platform-api-api-evaluation";
 
-import type { ApiAgent, ApiAgentSpan, ApiCrawlingOption } from "./agent-platform-api-api-shared";
+import type {
+  ApiAgent,
+  ApiAgentSpan,
+  ApiCrawlingOption,
+  ApiLLMSpan,
+} from "./agent-platform-api-api-shared";
 
 import type { ApiTraceSpanType } from "./agent-platform-api-api-trace";
-
-/**
- * LLM span
- */
-export interface ApiLLMSpan {
-  /**
-   * Common optional fields shared by all span types
-   */
-  common?: ApiSpanCommon;
-  /**
-   * Optional `string` value serialized in the `model` wire field.
-   *
-   * @example "example string"
-   */
-  model?: string;
-  /**
-   * Optional `int32`-formatted value serialized in the `num_input_tokens` wire field.
-   *
-   * @example 123
-   */
-  numInputTokens?: number;
-  /**
-   * Optional `int32`-formatted value serialized in the `num_output_tokens` wire field.
-   *
-   * @example 123
-   */
-  numOutputTokens?: number;
-  /**
-   * Optional `float`-formatted value serialized in the `temperature` wire field.
-   *
-   * @example 123
-   */
-  temperature?: number;
-  /**
-   * Optional `int64`-formatted value serialized in the `time_to_first_token_ns` wire field.
-   *
-   * @example "12345"
-   */
-  timeToFirstTokenNs?: string;
-  /**
-   * Tool definitions passed to the model
-   */
-  tools?: { [key: string]: unknown }[];
-  /**
-   * Optional `int32`-formatted value serialized in the `total_tokens` wire field.
-   *
-   * @example 123
-   */
-  totalTokens?: number;
-  [key: string]: any;
-}
-
-/**
- * McpServer defines a remote MCP server configuration for an agent.
- */
-export interface ApiMcpServer {
-  /**
-   * Optional list of allowed tool names to expose from this server
-   *
-   * @example ["example string"]
-   */
-  allowedTools?: string[];
-  /**
-   * Optional authorization header value for the MCP server
-   *
-   * @example "example string"
-   */
-  authorization?: string;
-  /**
-   * Optional additional headers to send to the MCP server
-   */
-  headers?: { [key: string]: string };
-  /**
-   * A label identifying this MCP server
-   *
-   * @example "example string"
-   */
-  serverLabel?: string;
-  /**
-   * The URL of the MCP server
-   *
-   * @example "example string"
-   */
-  serverUrl?: string;
-  [key: string]: any;
-}
 
 /**
  * Meta information about the data set
@@ -297,8 +216,6 @@ export interface ApiSpacesDataSource {
    */
   bucketName?: string;
   /**
-   * Optional `string` value serialized in the `item_path` wire field.
-   *
    * @example "example string"
    */
   itemPath?: string;
@@ -316,14 +233,10 @@ export interface ApiSpacesDataSource {
  */
 export interface ApiSpanCommon {
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `int64`-formatted value serialized in the `duration_ns` wire field.
-   *
    * @example "12345"
    */
   durationNs?: string;
@@ -332,8 +245,6 @@ export interface ApiSpanCommon {
    */
   metadata?: { [key: string]: string };
   /**
-   * Optional `int32`-formatted value serialized in the `status_code` wire field.
-   *
    * @example 123
    */
   statusCode?: number;
@@ -355,8 +266,6 @@ export interface ApiToolSpan {
    */
   common?: ApiSpanCommon;
   /**
-   * Optional `string` value serialized in the `tool_call_id` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   toolCallId?: string;
@@ -367,9 +276,6 @@ export interface ApiToolSpan {
  * Represents a span within a trace (e.g., LLM call, tool call, etc.)
  */
 export interface ApiTraceSpan {
-  /**
-   * Optional object value serialized in the `agent` wire field.
-   */
   agent?: ApiAgentSpan;
   /**
    * When the span was created
@@ -470,9 +376,6 @@ export interface ApiWorkflowSpan {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiWorkspace` API schema.
- */
 export interface ApiWorkspace {
   /**
    * Agents

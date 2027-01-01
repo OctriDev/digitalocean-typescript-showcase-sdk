@@ -23,9 +23,6 @@ import type { MaintenancePolicyRequest } from "./kubernetes-maintenance";
 
 import type { NvidiaGpuDevicePlugin, NvidiaGpuDraDriver } from "./kubernetes-nvidia";
 
-/**
- * Typed representation of the `ClusterUpdateRequest` API schema.
- */
 export interface ClusterUpdateRequest {
   /**
    * A human-readable name for a Kubernetes cluster.

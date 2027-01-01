@@ -72,13 +72,7 @@ export function signalsListConsents(
         method: "GET",
         path: `/v1/consent`,
         operationId: "signalsListConsents",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -86,14 +80,17 @@ export function signalsListConsents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkListConsents), "ListConsents") as ListConsents,
+            fromWire(
+              checkResponse(response.data, checkListConsents),
+              "ListConsents",
+            ) as ListConsents,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -131,13 +128,7 @@ export function signalsUpdateTeamConsent(
         method: "PUT",
         path: `/v1/consent`,
         operationId: "signalsUpdateTeamConsent",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -149,17 +140,17 @@ export function signalsUpdateTeamConsent(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkUpdateTeamConsentResponse),
+              checkResponse(response.data, checkUpdateTeamConsentResponse),
               "UpdateTeamConsentResponse",
             ) as UpdateTeamConsentResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -192,27 +183,23 @@ export function signalsGetConsent(
         method: "GET",
         path: `/v1/consent/${encodePathSegment(agentId, "agent_id")}`,
         operationId: "signalsGetConsent",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAgentConsent), "AgentConsent") as AgentConsent,
+            fromWire(
+              checkResponse(response.data, checkAgentConsent),
+              "AgentConsent",
+            ) as AgentConsent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -248,14 +235,7 @@ export function signalsUpdateConsent(
         method: "PUT",
         path: `/v1/consent/${encodePathSegment(agentId, "agent_id")}`,
         operationId: "signalsUpdateConsent",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -265,17 +245,17 @@ export function signalsUpdateConsent(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkUpdateConsentResponse),
+              checkResponse(response.data, checkUpdateConsentResponse),
               "UpdateConsentResponse",
             ) as UpdateConsentResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -317,15 +297,15 @@ export function signalsListAgentSessions(
     async () => {
       validateUuid("agent_id", agentId);
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (startTime != null) {
+      if (startTime !== undefined) {
         validateDateTime("start_time", startTime);
       }
 
-      if (endTime != null) {
+      if (endTime !== undefined) {
         validateDateTime("end_time", endTime);
       }
 
@@ -333,13 +313,7 @@ export function signalsListAgentSessions(
         method: "GET",
         path: `/v1/signals/agents/${encodePathSegment(agentId, "agent_id")}/sessions`,
         operationId: "signalsListAgentSessions",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -352,17 +326,17 @@ export function signalsListAgentSessions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListSessionsResponseResponse),
+              checkResponse(response.data, checkListSessionsResponseResponse),
               "ListSessionsResponseResponse",
             ) as ListSessionsResponseResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -404,15 +378,15 @@ export function signalsListSessionDialogues(
     async () => {
       validateUuid("session_id", sessionId);
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (startTime != null) {
+      if (startTime !== undefined) {
         validateDateTime("start_time", startTime);
       }
 
-      if (endTime != null) {
+      if (endTime !== undefined) {
         validateDateTime("end_time", endTime);
       }
 
@@ -420,13 +394,7 @@ export function signalsListSessionDialogues(
         method: "GET",
         path: `/v1/signals/sessions/${encodePathSegment(sessionId, "session_id")}/dialogues`,
         operationId: "signalsListSessionDialogues",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -439,17 +407,17 @@ export function signalsListSessionDialogues(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListDialoguesResponse),
+              checkResponse(response.data, checkListDialoguesResponse),
               "ListDialoguesResponse",
             ) as ListDialoguesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -475,7 +443,7 @@ export function signalsListExports(
 ): SdkPromise<SdkResource<ListExportsResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -483,7 +451,7 @@ export function signalsListExports(
         method: "GET",
         path: `/v1/signals/exports`,
         operationId: "signalsListExports",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -493,17 +461,17 @@ export function signalsListExports(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListExportsResponse),
+              checkResponse(response.data, checkListExportsResponse),
               "ListExportsResponse",
             ) as ListExportsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -553,15 +521,15 @@ export function signalsCreateExport(
 ): SdkPromise<SdkResource<ExportJob>> {
   return sdkPromise(
     async () => {
-      if (agentId != null) {
+      if (agentId !== undefined) {
         validateUuid("agent_id", agentId);
       }
 
-      if (startTime != null) {
+      if (startTime !== undefined) {
         validateDateTime("start_time", startTime);
       }
 
-      if (endTime != null) {
+      if (endTime !== undefined) {
         validateDateTime("end_time", endTime);
       }
 
@@ -569,14 +537,7 @@ export function signalsCreateExport(
         method: "POST",
         path: `/v1/signals/exports`,
         operationId: "signalsCreateExport",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -591,13 +552,13 @@ export function signalsCreateExport(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkExportJob), "ExportJob") as ExportJob,
+          response,
+          () => fromWire(checkResponse(response.data, checkExportJob), "ExportJob") as ExportJob,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -619,22 +580,22 @@ export function signalsGetExportOptions(
         method: "GET",
         path: `/v1/signals/exports/options`,
         operationId: "signalsGetExportOptions",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExportOptions),
+              checkResponse(response.data, checkExportOptions),
               "ExportOptions",
             ) as ExportOptions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -663,25 +624,19 @@ export function signalsGetExport(
         method: "GET",
         path: `/v1/signals/exports/${encodePathSegment(exportId, "export_id")}`,
         operationId: "signalsGetExport",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkExportJob), "ExportJob") as ExportJob,
+          response,
+          () => fromWire(checkResponse(response.data, checkExportJob), "ExportJob") as ExportJob,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -712,29 +667,23 @@ export function signalsGetExportDownload(
         method: "GET",
         path: `/v1/signals/exports/${encodePathSegment(exportId, "export_id")}/download`,
         operationId: "signalsGetExportDownload",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExportDownload),
+              checkResponse(response.data, checkExportDownload),
               "ExportDownload",
             ) as ExportDownload,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -762,7 +711,7 @@ export function signalsListDeletions(
 ): SdkPromise<SdkResource<ListDeletionsResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -770,13 +719,7 @@ export function signalsListDeletions(
         method: "GET",
         path: `/v1/signals/deletions`,
         operationId: "signalsListDeletions",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -786,17 +729,17 @@ export function signalsListDeletions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListDeletionsResponse),
+              checkResponse(response.data, checkListDeletionsResponse),
               "ListDeletionsResponse",
             ) as ListDeletionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -843,7 +786,7 @@ export function signalsCreateDeletion(
 ): SdkPromise<SdkResource<DeletionJob>> {
   return sdkPromise(
     async () => {
-      if (agentId != null) {
+      if (agentId !== undefined) {
         validateUuid("agent_id", agentId);
       }
 
@@ -851,15 +794,7 @@ export function signalsCreateDeletion(
         method: "POST",
         path: `/v1/signals/deletions`,
         operationId: "signalsCreateDeletion",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -870,13 +805,14 @@ export function signalsCreateDeletion(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkDeletionJob), "DeletionJob") as DeletionJob,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkDeletionJob), "DeletionJob") as DeletionJob,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -903,24 +839,19 @@ export function signalsGetDeletion(
         method: "GET",
         path: `/v1/signals/deletions/${encodePathSegment(deletionId, "deletion_id")}`,
         operationId: "signalsGetDeletion",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkDeletionJob), "DeletionJob") as DeletionJob,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkDeletionJob), "DeletionJob") as DeletionJob,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

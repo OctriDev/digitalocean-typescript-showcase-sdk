@@ -5,9 +5,6 @@ import type { ApiEvaluationTestCaseMetricList } from "./agent-platform-api-api-e
 
 import type { ApiStarMetric } from "./agent-platform-api-api-star";
 
-/**
- * Typed representation of the `ApiUpdateEvaluationTestCaseInputPublic` API schema.
- */
 export interface ApiUpdateEvaluationTestCaseInputPublic {
   /**
    * Dataset against which the test‑case is executed.
@@ -21,9 +18,6 @@ export interface ApiUpdateEvaluationTestCaseInputPublic {
    * @example "example string"
    */
   description?: string;
-  /**
-   * Optional object value serialized in the `metrics` wire field.
-   */
   metrics?: ApiEvaluationTestCaseMetricList;
   /**
    * Name of the test case.
@@ -31,9 +25,6 @@ export interface ApiUpdateEvaluationTestCaseInputPublic {
    * @example "example name"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `star_metric` wire field.
-   */
   starMetric?: ApiStarMetric;
   /**
    * Test-case UUID to update
@@ -44,13 +35,8 @@ export interface ApiUpdateEvaluationTestCaseInputPublic {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiUpdateEvaluationTestCaseOutput` API schema.
- */
 export interface ApiUpdateEvaluationTestCaseOutput {
   /**
-   * Optional `string` value serialized in the `test_case_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   testCaseUuid?: string;

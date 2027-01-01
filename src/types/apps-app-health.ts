@@ -5,24 +5,12 @@ import type { AppComponentHealth } from "./apps-app-component";
 
 import type { AppFunctionsComponentHealth } from "./apps-app-functions";
 
-/**
- * Typed representation of the `AppHealth` API schema.
- */
 export interface AppHealth {
-  /**
-   * Optional array value serialized in the `components` wire field.
-   */
   components?: AppComponentHealth[];
-  /**
-   * Optional array value serialized in the `functions_components` wire field.
-   */
   functionsComponents?: AppFunctionsComponentHealth[];
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppHealthCheckSpec` API schema.
- */
 export interface AppHealthCheckSpec {
   /**
    * The number of failed health checks before considered unhealthy.
@@ -69,13 +57,7 @@ export interface AppHealthCheckSpec {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppHealthResponse` API schema.
- */
 export interface AppHealthResponse {
-  /**
-   * Optional object value serialized in the `app_health` wire field.
-   */
   appHealth?: AppHealth;
   [key: string]: any;
 }

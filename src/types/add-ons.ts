@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkField, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `AddonsAppInfo` API schema.
- */
 export interface AddonsAppInfo {
   /**
    * The slug identifier for the application associated with the resource.
@@ -38,9 +35,6 @@ export const checkAddonsAppInfo: ResponseCheck = (value, path) => {
   checkItems(value, path, "plans", checkAddonsPlan);
 };
 
-/**
- * Typed representation of the `AddonsAppMetadata` API schema.
- */
 export interface AddonsAppMetadata {
   /**
    * Unique identifier for the addon metadata item.
@@ -73,7 +67,7 @@ export interface AddonsAppMetadata {
    */
   type: "string" | "boolean" | (string & {});
   /**
-   * Optional array value serialized in the `options` wire field.
+   * options
    *
    * @example ["US","UK","CA"]
    */
@@ -86,13 +80,7 @@ export const checkAddonsAppMetadata: ResponseCheck = (value, path) => {
   requireFields(value, path, ["id", "name", "display_name", "description", "type"]);
 };
 
-/**
- * Typed representation of the `AddonsCreate` API schema.
- */
 export interface AddonsCreate {
-  /**
-   * Optional object value serialized in the `resource` wire field.
-   */
   resource?: AddonsResource;
   [key: string]: any;
 }
@@ -102,9 +90,6 @@ export const checkAddonsCreate: ResponseCheck = (value, path) => {
   checkField(value, path, "resource", checkAddonsResource);
 };
 
-/**
- * Typed representation of the `AddonsDimensionVolumeWithPrice` API schema.
- */
 export interface AddonsDimensionVolumeWithPrice {
   /**
    * Unique identifier for the addon.
@@ -138,9 +123,6 @@ export const checkAddonsDimensionVolumeWithPrice: ResponseCheck = (value, path) 
   requireFields(value, path, ["id", "low_volume", "max_volume", "price_per_unit"]);
 };
 
-/**
- * Typed representation of the `AddonsDimensionWithPrice` API schema.
- */
 export interface AddonsDimensionWithPrice {
   /**
    * Unique identifier for the dimension.
@@ -185,9 +167,6 @@ export const checkAddonsDimensionWithPrice: ResponseCheck = (value, path) => {
   checkItems(value, path, "volumes", checkAddonsDimensionVolumeWithPrice);
 };
 
-/**
- * Typed representation of the `AddonsFeature` API schema.
- */
 export interface AddonsFeature {
   /**
    * Unique identifier for the app feature.
@@ -239,13 +218,7 @@ export const checkAddonsFeature: ResponseCheck = (value, path) => {
   requireFields(value, path, ["id", "name", "type", "value", "created_at", "updated_at"]);
 };
 
-/**
- * Typed representation of the `AddonsGet` API schema.
- */
 export interface AddonsGet {
-  /**
-   * Optional object value serialized in the `resource` wire field.
-   */
   resource?: AddonsResource;
   [key: string]: any;
 }
@@ -255,13 +228,7 @@ export const checkAddonsGet: ResponseCheck = (value, path) => {
   checkField(value, path, "resource", checkAddonsResource);
 };
 
-/**
- * Typed representation of the `AddonsGetApp` API schema.
- */
 export interface AddonsGetApp {
-  /**
-   * Optional array value serialized in the `apps` wire field.
-   */
   apps?: AddonsAppInfo[];
   [key: string]: any;
 }
@@ -271,13 +238,7 @@ export const checkAddonsGetApp: ResponseCheck = (value, path) => {
   checkItems(value, path, "apps", checkAddonsAppInfo);
 };
 
-/**
- * Typed representation of the `AddonsGetAppMetadata` API schema.
- */
 export interface AddonsGetAppMetadata {
-  /**
-   * Optional array value serialized in the `metadata` wire field.
-   */
   metadata?: AddonsAppMetadata[];
   [key: string]: any;
 }
@@ -287,13 +248,7 @@ export const checkAddonsGetAppMetadata: ResponseCheck = (value, path) => {
   checkItems(value, path, "metadata", checkAddonsAppMetadata);
 };
 
-/**
- * Typed representation of the `AddonsList` API schema.
- */
 export interface AddonsList {
-  /**
-   * Optional array value serialized in the `resources` wire field.
-   */
   resources?: AddonsResource[];
   [key: string]: any;
 }
@@ -303,9 +258,6 @@ export const checkAddonsList: ResponseCheck = (value, path) => {
   checkItems(value, path, "resources", checkAddonsResource);
 };
 
-/**
- * Typed representation of the `AddonsPlan` API schema.
- */
 export interface AddonsPlan {
   /**
    * ID of a given plan.
@@ -416,9 +368,6 @@ export const checkAddonsPlan: ResponseCheck = (value, path) => {
   checkItems(value, path, "dimensions", checkAddonsDimensionWithPrice);
 };
 
-/**
- * Typed representation of the `AddonsResource` API schema.
- */
 export interface AddonsResource {
   /**
    * The unique identifier for the addon resource.
@@ -508,9 +457,6 @@ export const checkAddonsResource: ResponseCheck = (value, path) => {
   checkItems(value, path, "metadata", checkAddonsResourceMetadata);
 };
 
-/**
- * Typed representation of the `AddonsResourceMetadata` API schema.
- */
 export interface AddonsResourceMetadata {
   /**
    * The name of the metadata item to be set.
@@ -532,13 +478,7 @@ export const checkAddonsResourceMetadata: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name", "value"]);
 };
 
-/**
- * Typed representation of the `AddonsUpdate` API schema.
- */
 export interface AddonsUpdate {
-  /**
-   * Optional object value serialized in the `resource` wire field.
-   */
   resource?: AddonsResource;
   [key: string]: any;
 }

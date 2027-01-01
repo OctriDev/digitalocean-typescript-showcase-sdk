@@ -57,7 +57,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -74,8 +74,9 @@ for await (const item of client.actionGateway.outputViewsList()) {
 Each event arrives as it is sent. Leaving the loop closes the connection.
 
 ```ts
-for await (const event of client.harnessRuntime.harnessGetSessionEvents({
-  sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+for await (const event of client.serverlessInference.inferenceCreateChatCompletionStream({
+  messages: [{ role: "user" }],
+  model: "llama3-8b-instruct",
 })) {
   console.log(event);
 }
@@ -143,9 +144,9 @@ await client.domainRecords.domainsPatchRecord({
 Write it beside the others, under the name the API has for it. `toObject()` returns the answer as it was sent, with every field.
 
 ```ts
-const result = await client.actionGateway.connectionsCreate({
-  provider: "jira",
-  userId: "alice",
+const result = await client.serverlessInference.inferenceCreateChatCompletion({
+  messages: [{ role: "user" }],
+  model: "llama3-8b-instruct",
   new_field: "value",
 });
 console.log(result.toObject().new_field);

@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `OpensearchAdvancedConfig` API schema.
- */
 export interface OpensearchAdvancedConfig {
   /**
    * Maximum content length for HTTP requests to the OpenSearch HTTP API, in bytes.
@@ -270,9 +267,6 @@ export interface OpensearchAdvancedConfig {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `OpensearchConnection` API schema.
- */
 export interface OpensearchConnection {
   /**
    * This is provided as a convenience and should be able to be constructed by the other attributes.
@@ -313,9 +307,6 @@ export interface OpensearchConnection {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `OpensearchConnectionRequest` API schema.
- */
 export type OpensearchConnectionRequest = Record<string, unknown>;
 
 export type OpensearchIndex = OpensearchIndexBase & {
@@ -334,9 +325,6 @@ export type OpensearchIndex = OpensearchIndexBase & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `OpensearchIndexBase` API schema.
- */
 export interface OpensearchIndexBase {
   /**
    * The name of the opensearch index.
@@ -371,20 +359,11 @@ export interface OpensearchIndexBase {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `OpensearchIndexes` API schema.
- */
 export interface OpensearchIndexes {
-  /**
-   * Optional array value serialized in the `indexes` wire field.
-   */
   indexes?: OpensearchIndex[];
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `OpensearchLogsink` API schema.
- */
 export interface OpensearchLogsink {
   /**
    * Opensearch connection URL

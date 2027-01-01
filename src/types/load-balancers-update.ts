@@ -63,13 +63,7 @@ export type LoadBalancerUpdateRequest =
         >
       >);
 
-/**
- * Typed representation of the `UpdatedLoadBalancer` API schema.
- */
 export interface UpdatedLoadBalancer {
-  /**
-   * Optional API value serialized in the `load_balancer` wire field.
-   */
   loadBalancer?: LoadBalancer;
   [key: string]: any;
 }

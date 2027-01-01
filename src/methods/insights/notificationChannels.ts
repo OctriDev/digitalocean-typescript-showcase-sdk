@@ -47,11 +47,11 @@ export function insightsListNotificationChannels(
 ): SdkPromise<SdkResource<InsightsListNotificationChannelsResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
@@ -59,7 +59,7 @@ export function insightsListNotificationChannels(
         method: "GET",
         path: `/v2/insights/notification-channels`,
         operationId: "insightsListNotificationChannels",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -69,17 +69,17 @@ export function insightsListNotificationChannels(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkInsightsListNotificationChannelsResponse),
+              checkResponse(response.data, checkInsightsListNotificationChannelsResponse),
               "InsightsListNotificationChannelsResponse",
             ) as InsightsListNotificationChannelsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -121,13 +121,7 @@ export function insightsCreateNotificationChannel(
         method: "POST",
         path: `/v2/insights/notification-channels`,
         operationId: "insightsCreateNotificationChannel",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -139,17 +133,17 @@ export function insightsCreateNotificationChannel(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNotificationChannelResponse),
+              checkResponse(response.data, checkNotificationChannelResponse),
               "NotificationChannelResponse",
             ) as NotificationChannelResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -181,29 +175,23 @@ export function insightsGetNotificationChannel(
         method: "GET",
         path: `/v2/insights/notification-channels/${encodePathSegment(id, "id")}`,
         operationId: "insightsGetNotificationChannel",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNotificationChannelResponse),
+              checkResponse(response.data, checkNotificationChannelResponse),
               "NotificationChannelResponse",
             ) as NotificationChannelResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -249,14 +237,7 @@ export function insightsUpdateNotificationChannel(
         method: "PUT",
         path: `/v2/insights/notification-channels/${encodePathSegment(id, "id")}`,
         operationId: "insightsUpdateNotificationChannel",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -269,17 +250,17 @@ export function insightsUpdateNotificationChannel(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNotificationChannelResponse),
+              checkResponse(response.data, checkNotificationChannelResponse),
               "NotificationChannelResponse",
             ) as NotificationChannelResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -310,14 +291,7 @@ export function insightsDeleteNotificationChannel(
         method: "DELETE",
         path: `/v2/insights/notification-channels/${encodePathSegment(id, "id")}`,
         operationId: "insightsDeleteNotificationChannel",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

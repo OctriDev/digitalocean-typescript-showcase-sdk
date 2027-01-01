@@ -7,13 +7,7 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkLoadBalancer } from "./load-balancers-shared";
 
-/**
- * Typed representation of the `ExistingLoadBalancer` API schema.
- */
 export interface ExistingLoadBalancer {
-  /**
-   * Optional API value serialized in the `load_balancer` wire field.
-   */
   loadBalancer?: LoadBalancer;
   [key: string]: any;
 }

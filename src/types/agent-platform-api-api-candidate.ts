@@ -31,8 +31,6 @@ export interface ApiCandidateAgentConfig {
  */
 export interface ApiCandidateInferenceConfig {
   /**
-   * Optional `int64`-formatted value serialized in the `max_tokens` wire field.
-   *
    * @example 123
    */
   maxTokens?: number;
@@ -45,20 +43,14 @@ export interface ApiCandidateInferenceConfig {
    */
   reasoningEffort?: string;
   /**
-   * Optional `string` value serialized in the `stop_token` wire field.
-   *
    * @example "example string"
    */
   stopToken?: string;
   /**
-   * Optional `string` value serialized in the `system_prompt` wire field.
-   *
    * @example "example string"
    */
   systemPrompt?: string;
   /**
-   * Optional `float`-formatted value serialized in the `temperature` wire field.
-   *
    * @example 123
    */
   temperature?: number;

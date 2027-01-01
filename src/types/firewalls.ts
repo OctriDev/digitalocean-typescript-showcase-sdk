@@ -13,13 +13,7 @@ import { checkFirewall } from "./shared-firewall";
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `CreateFirewallResponse` API schema.
- */
 export interface CreateFirewallResponse {
-  /**
-   * Optional object value serialized in the `firewall` wire field.
-   */
   firewall?: Firewall;
   [key: string]: any;
 }
@@ -47,13 +41,7 @@ export type FirewallRequest = {
   [key: string]: any;
 } & FirewallRules;
 
-/**
- * Typed representation of the `GetFirewallResponse` API schema.
- */
 export interface GetFirewallResponse {
-  /**
-   * Optional object value serialized in the `firewall` wire field.
-   */
   firewall?: Firewall;
   [key: string]: any;
 }
@@ -75,13 +63,7 @@ export const checkListFirewallsResponse: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `PutFirewallResponse` API schema.
- */
 export interface PutFirewallResponse {
-  /**
-   * Optional object value serialized in the `firewall` wire field.
-   */
   firewall?: Firewall;
   [key: string]: any;
 }

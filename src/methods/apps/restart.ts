@@ -32,8 +32,6 @@ export type AppsRestartParams = AppsRestartRequest & {
  * Perform a rolling restart of all or specific components in an app.
  *
  * @param appId - The app ID
- * @param components - Optional array value serialized in the `components` wire
- *   field.
  */
 export function appsRestart(
   config: ClientConfig,
@@ -46,13 +44,7 @@ export function appsRestart(
         method: "POST",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/restart`,
         operationId: "appsRestart",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -61,17 +53,17 @@ export function appsRestart(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAppsDeploymentResponse),
+              checkResponse(response.data, checkAppsDeploymentResponse),
               "AppsDeploymentResponse",
             ) as AppsDeploymentResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

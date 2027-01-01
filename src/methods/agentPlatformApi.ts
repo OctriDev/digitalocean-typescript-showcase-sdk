@@ -4,11 +4,11 @@
 export * from "./agentPlatformApi/genAi";
 export * from "./agentPlatformApi/genaiUpdateAttachedAgent";
 export * from "./agentPlatformApi/genaiListCustomModels";
-export * from "./agentPlatformApi/genaiGetEvaluationRunPromptResults";
-export * from "./agentPlatformApi/genaiUpdateKnowledgeBaseDataSource";
-export * from "./agentPlatformApi/genaiGetModelEvaluationRunResultsDownloadUrl";
-export * from "./agentPlatformApi/genaiCreateOauth2DropboxTokens";
-export * from "./agentPlatformApi/genaiGetScenarioSet";
+export * from "./agentPlatformApi/genaiListEvaluationTestCases";
+export * from "./agentPlatformApi/genaiDeleteKnowledgeBaseDataSource";
+export * from "./agentPlatformApi/genaiListModels";
+export * from "./agentPlatformApi/genaiGetOauth2Url";
+export * from "./agentPlatformApi/genaiUpdateScenarioSet";
 export * from "./agentPlatformApi/genaiGetSimulationEpisode";
 import type { ClientConfig, RequestOptions } from "../client";
 
@@ -94,6 +94,7 @@ import type {
   GenaiGetCustomModelParams,
   GenaiGetEvaluationDatasetDownloadUrlParams,
   GenaiGetEvaluationRunParams,
+  GenaiGetEvaluationRunPromptResultsParams,
   GenaiGetEvaluationRunResultsParams,
   GenaiImportCustomModelParams,
   GenaiListCustomModelsParams,
@@ -112,6 +113,7 @@ import {
   genaiGetCustomModel,
   genaiGetEvaluationDatasetDownloadUrl,
   genaiGetEvaluationRun,
+  genaiGetEvaluationRunPromptResults,
   genaiGetEvaluationRunResults,
   genaiImportCustomModel,
   genaiListCustomModels,
@@ -128,7 +130,6 @@ import type {
   GenaiCreateIndexingJobParams,
   GenaiCreateKnowledgeBaseDataSourceParams,
   GenaiCreateKnowledgeBaseParams,
-  GenaiGetEvaluationRunPromptResultsParams,
   GenaiGetEvaluationTestCaseParams,
   GenaiGetIndexingJobDetailsSignedUrlParams,
   GenaiGetIndexingJobParams,
@@ -138,7 +139,8 @@ import type {
   GenaiListKnowledgeBaseDataSourcesParams,
   GenaiListKnowledgeBasesParams,
   GenaiUpdateEvaluationTestCaseParams,
-} from "./agentPlatformApi/genaiGetEvaluationRunPromptResults";
+  GenaiUpdateKnowledgeBaseDataSourceParams,
+} from "./agentPlatformApi/genaiListEvaluationTestCases";
 import {
   genaiCancelIndexingJob,
   genaiCreateDataSourceFileUploadPresignedUrls,
@@ -146,7 +148,6 @@ import {
   genaiCreateIndexingJob,
   genaiCreateKnowledgeBase,
   genaiCreateKnowledgeBaseDataSource,
-  genaiGetEvaluationRunPromptResults,
   genaiGetEvaluationTestCase,
   genaiGetIndexingJob,
   genaiGetIndexingJobDetailsSignedUrl,
@@ -157,7 +158,8 @@ import {
   genaiListKnowledgeBaseDataSources,
   genaiListKnowledgeBases,
   genaiUpdateEvaluationTestCase,
-} from "./agentPlatformApi/genaiGetEvaluationRunPromptResults";
+  genaiUpdateKnowledgeBaseDataSource,
+} from "./agentPlatformApi/genaiListEvaluationTestCases";
 import type {
   GenaiCancelModelEvaluationRunParams,
   GenaiCreateModelEvalDatasetUploadPresignedUrlsParams,
@@ -169,12 +171,12 @@ import type {
   GenaiGetKnowledgeBaseParams,
   GenaiGetModelEvaluationPresetParams,
   GenaiGetModelEvaluationRunParams,
+  GenaiGetModelEvaluationRunResultsDownloadUrlParams,
   GenaiListIndexingJobsByKnowledgeBaseParams,
   GenaiListModelEvaluationRunsParams,
-  GenaiUpdateKnowledgeBaseDataSourceParams,
   GenaiUpdateKnowledgeBaseParams,
   GenaiUpdateModelEvaluationRunParams,
-} from "./agentPlatformApi/genaiUpdateKnowledgeBaseDataSource";
+} from "./agentPlatformApi/genaiDeleteKnowledgeBaseDataSource";
 import {
   genaiCancelModelEvaluationRun,
   genaiCreateModelEvalDatasetUploadPresignedUrls,
@@ -186,21 +188,21 @@ import {
   genaiGetKnowledgeBase,
   genaiGetModelEvaluationPreset,
   genaiGetModelEvaluationRun,
+  genaiGetModelEvaluationRunResultsDownloadUrl,
   genaiListIndexingJobsByKnowledgeBase,
   genaiListModelEvaluationMetrics,
   genaiListModelEvaluationPresets,
   genaiListModelEvaluationRuns,
   genaiUpdateKnowledgeBase,
-  genaiUpdateKnowledgeBaseDataSource,
   genaiUpdateModelEvaluationRun,
-} from "./agentPlatformApi/genaiUpdateKnowledgeBaseDataSource";
+} from "./agentPlatformApi/genaiDeleteKnowledgeBaseDataSource";
 import type {
   GenaiCreateModelApiKeyParams,
   GenaiCreateModelRouterParams,
+  GenaiCreateOauth2DropboxTokensParams,
   GenaiDeleteModelApiKeyParams,
   GenaiDeleteModelRouterParams,
   GenaiGetModelCatalogCardParams,
-  GenaiGetModelEvaluationRunResultsDownloadUrlParams,
   GenaiGetModelRouterParams,
   GenaiListModelApiKeysParams,
   GenaiListModelCatalogParams,
@@ -211,14 +213,14 @@ import type {
   GenaiRegenerateModelApiKeyParams,
   GenaiUpdateModelApiKeyParams,
   GenaiUpdateModelRouterParams,
-} from "./agentPlatformApi/genaiGetModelEvaluationRunResultsDownloadUrl";
+} from "./agentPlatformApi/genaiListModels";
 import {
   genaiCreateModelApiKey,
   genaiCreateModelRouter,
+  genaiCreateOauth2DropboxTokens,
   genaiDeleteModelApiKey,
   genaiDeleteModelRouter,
   genaiGetModelCatalogCard,
-  genaiGetModelEvaluationRunResultsDownloadUrl,
   genaiGetModelRouter,
   genaiListModelApiKeys,
   genaiListModelCatalog,
@@ -229,10 +231,9 @@ import {
   genaiRegenerateModelApiKey,
   genaiUpdateModelApiKey,
   genaiUpdateModelRouter,
-} from "./agentPlatformApi/genaiGetModelEvaluationRunResultsDownloadUrl";
+} from "./agentPlatformApi/genaiListModels";
 import type {
   GenaiCreateGeneratedScenarioSetParams,
-  GenaiCreateOauth2DropboxTokensParams,
   GenaiCreateOpenaiApiKeyParams,
   GenaiCreateScenarioSetFromLibraryParams,
   GenaiCreateScenarioSetParams,
@@ -240,6 +241,7 @@ import type {
   GenaiDeleteOpenaiApiKeyParams,
   GenaiGetOauth2UrlParams,
   GenaiGetOpenaiApiKeyParams,
+  GenaiGetScenarioSetParams,
   GenaiListAgentsByOpenaiKeyParams,
   GenaiListDatacenterRegionsParams,
   GenaiListOpenaiApiKeysParams,
@@ -247,10 +249,9 @@ import type {
   GenaiListScenarioLibraryScenariosParams,
   GenaiListScenarioSetsParams,
   GenaiUpdateOpenaiApiKeyParams,
-} from "./agentPlatformApi/genaiCreateOauth2DropboxTokens";
+} from "./agentPlatformApi/genaiGetOauth2Url";
 import {
   genaiCreateGeneratedScenarioSet,
-  genaiCreateOauth2DropboxTokens,
   genaiCreateOpenaiApiKey,
   genaiCreateScenarioSet,
   genaiCreateScenarioSetFromLibrary,
@@ -258,6 +259,7 @@ import {
   genaiDeleteOpenaiApiKey,
   genaiGetOauth2Url,
   genaiGetOpenaiApiKey,
+  genaiGetScenarioSet,
   genaiListAgentsByOpenaiKey,
   genaiListDatacenterRegions,
   genaiListOpenaiApiKeys,
@@ -265,7 +267,7 @@ import {
   genaiListScenarioLibraryScenarios,
   genaiListScenarioSets,
   genaiUpdateOpenaiApiKey,
-} from "./agentPlatformApi/genaiCreateOauth2DropboxTokens";
+} from "./agentPlatformApi/genaiGetOauth2Url";
 import type {
   GenaiCreateDuplicateScenarioSetParams,
   GenaiCreateScheduledIndexingParams,
@@ -274,7 +276,6 @@ import type {
   GenaiDeleteScheduledIndexingParams,
   GenaiDeleteSimulationRunParams,
   GenaiGetScenarioSetDownloadUrlParams,
-  GenaiGetScenarioSetParams,
   GenaiGetScheduledIndexingParams,
   GenaiGetSimulationRunParams,
   GenaiListScenariosParams,
@@ -283,7 +284,7 @@ import type {
   GenaiPatchCancelSimulationRunParams,
   GenaiUpdateScenarioSetParams,
   GenaiUpdateSimulationRunParams,
-} from "./agentPlatformApi/genaiGetScenarioSet";
+} from "./agentPlatformApi/genaiUpdateScenarioSet";
 import {
   genaiCreateDuplicateScenarioSet,
   genaiCreateScheduledIndexing,
@@ -291,7 +292,6 @@ import {
   genaiDeleteScenarioSet,
   genaiDeleteScheduledIndexing,
   genaiDeleteSimulationRun,
-  genaiGetScenarioSet,
   genaiGetScenarioSetDownloadUrl,
   genaiGetScheduledIndexing,
   genaiGetSimulationRun,
@@ -301,7 +301,7 @@ import {
   genaiPatchCancelSimulationRun,
   genaiUpdateScenarioSet,
   genaiUpdateSimulationRun,
-} from "./agentPlatformApi/genaiGetScenarioSet";
+} from "./agentPlatformApi/genaiUpdateScenarioSet";
 import type {
   GenaiCreateWorkspaceParams,
   GenaiDeleteWorkspaceParams,

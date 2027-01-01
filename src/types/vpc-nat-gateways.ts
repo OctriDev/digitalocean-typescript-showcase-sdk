@@ -9,20 +9,11 @@ import { type ResponseCheck, checkField, checkItems, requireFields } from "../re
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `VpcNatGateway` API schema.
- */
 export interface VpcNatGateway {
-  /**
-   * Optional object value serialized in the `vpc_nat_gateway` wire field.
-   */
   vpcNatGateway?: VpcNatGatewayGet;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VpcNatGatewayCreate` API schema.
- */
 export interface VpcNatGatewayCreate {
   /**
    * The human-readable name of the VPC NAT gateway.
@@ -149,13 +140,7 @@ export const checkVpcNatGatewayCreate: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `VpcNatGatewayCreateResponse` API schema.
- */
 export interface VpcNatGatewayCreateResponse {
-  /**
-   * Optional object value serialized in the `vpc_nat_gateway` wire field.
-   */
   vpcNatGateway?: VpcNatGatewayCreate;
   [key: string]: any;
 }
@@ -165,9 +150,6 @@ export const checkVpcNatGatewayCreateResponse: ResponseCheck = (value, path) => 
   checkField(value, path, "vpc_nat_gateway", checkVpcNatGatewayCreate);
 };
 
-/**
- * Typed representation of the `VpcNatGatewayGet` API schema.
- */
 export interface VpcNatGatewayGet {
   /**
    * The unique identifier for the VPC NAT gateway. This is automatically generated upon creation.
@@ -309,9 +291,6 @@ export const checkVpcNatGateways: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `VpcNatGatewayUpdate` API schema.
- */
 export interface VpcNatGatewayUpdate {
   /**
    * The human-readable name of the VPC NAT gateway.
@@ -373,13 +352,7 @@ export const checkVpcNatGatewayUpdate: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name", "size"]);
 };
 
-/**
- * Typed representation of the `VpcNatGatewayUpdateResponse` API schema.
- */
 export interface VpcNatGatewayUpdateResponse {
-  /**
-   * Optional object value serialized in the `vpc_nat_gateway` wire field.
-   */
   vpcNatGateway?: VpcNatGatewayUpdate;
   [key: string]: any;
 }

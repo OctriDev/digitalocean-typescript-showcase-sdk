@@ -5,9 +5,6 @@ import type { AgentKind } from "./harness-runtime-agent-shared";
 
 import type { SessionStatus } from "./harness-runtime-session";
 
-/**
- * Typed representation of the `DefinitionsCreateSessionResponse` API schema.
- */
 export interface DefinitionsCreateSessionResponse {
   /**
    * Session is the user-facing record of a environment session + sandbox pair.
@@ -16,13 +13,7 @@ export interface DefinitionsCreateSessionResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DefinitionsListSessionsResponse` API schema.
- */
 export interface DefinitionsListSessionsResponse {
-  /**
-   * Optional array value serialized in the `sessions` wire field.
-   */
   sessions?: DefinitionsSession[];
   /**
    * Opaque cursor for the next page. Empty when there are no further pages.
@@ -38,8 +29,6 @@ export interface DefinitionsListSessionsResponse {
  */
 export interface DefinitionsSession {
   /**
-   * Optional `string` value serialized in the `session_id` wire field.
-   *
    * @example "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
    */
   sessionId?: string;
@@ -102,8 +91,6 @@ export interface DefinitionsSession {
    */
   sandboxId?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-08-01T12:00:00Z"
    */
   createdAt?: string;

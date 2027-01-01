@@ -48,9 +48,6 @@ import type { RegionSlug } from "./shared-region";
 
 import type { WebhookNotificationConfig } from "./webhook-notification-config";
 
-/**
- * Typed representation of the `AddonsResourceNew` API schema.
- */
 export interface AddonsResourceNew {
   /**
    * The slug identifier for the application associated with the resource.
@@ -89,9 +86,6 @@ export interface AddonsResourceNew {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppPropose` API schema.
- */
 export interface AppPropose {
   /**
    * The desired configuration of an application.
@@ -106,9 +100,6 @@ export interface AppPropose {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ClusterUpdate` API schema.
- */
 export interface ClusterUpdate {
   /**
    * A human-readable name for a Kubernetes cluster.
@@ -214,9 +205,6 @@ export interface ClusterUpdate {
 
 export type DomainRecordA = DomainRecord;
 
-/**
- * Typed representation of the `FirewallRuleBase` API schema.
- */
 export interface FirewallRuleBase {
   /**
    * The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
@@ -443,13 +431,8 @@ export interface NotificationChannelRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `PartnerAttachmentServiceKey` API schema.
- */
 export interface PartnerAttachmentServiceKey {
   /**
-   * Optional `string` value serialized in the `value` wire field.
-   *
    * @example "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
    */
   value?: string;
@@ -460,8 +443,6 @@ export interface PartnerAttachmentServiceKey {
    */
   createdAt?: string;
   /**
-   * Optional `string` value serialized in the `state` wire field.
-   *
    * @example "CREATED"
    */
   state?: string;
@@ -483,9 +464,6 @@ export interface SlackNotificationConfig {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SubscriptionTierExtended` API schema.
- */
 export interface SubscriptionTierExtended {
   /**
    * A boolean indicating whether your account it eligible to use a certain subscription tier.

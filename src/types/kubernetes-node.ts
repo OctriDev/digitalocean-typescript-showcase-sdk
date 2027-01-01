@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkKubernetesNodePool } from "./kubernetes-kubernetes";
 
-/**
- * Typed representation of the `Node` API schema.
- */
 export interface Node {
   /**
    * A unique ID that can be used to identify and reference the node.
@@ -57,8 +54,6 @@ export interface Node {
 }
 
 /**
- * Typed representation of the `NodePoolCreate` API schema.
- *
  * @example {
  *   "node_pool": {
  *     "id": "cdda885e-7663-40c8-bc74-3a036c66545d",
@@ -114,9 +109,6 @@ export interface Node {
  * }
  */
 export interface NodePoolCreate {
-  /**
-   * Optional object value serialized in the `node_pool` wire field.
-   */
   nodePool?: KubernetesNodePool;
   [key: string]: any;
 }
@@ -127,8 +119,6 @@ export const checkNodePoolCreate: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `NodePoolUpdate` API schema.
- *
  * @example {
  *   "node_pool": {
  *     "id": "cdda885e-7663-40c8-bc74-3a036c66545d",
@@ -185,9 +175,6 @@ export const checkNodePoolCreate: ResponseCheck = (value, path) => {
  * }
  */
 export interface NodePoolUpdate {
-  /**
-   * Optional object value serialized in the `node_pool` wire field.
-   */
   nodePool?: KubernetesNodePool;
   [key: string]: any;
 }

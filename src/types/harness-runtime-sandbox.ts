@@ -51,29 +51,17 @@ export interface SandboxSizesResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SandboxTemplate` API schema.
- */
 export interface SandboxTemplate {
   /**
-   * Required `uuid`-formatted value serialized in the `template_id` wire field.
-   *
    * @example "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
    */
   templateId: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "my-custom-template"
    */
   name: string;
-  /**
-   * Optional object value serialized in the `spec` wire field.
-   */
   spec?: SandboxTemplateSpec;
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "TEMPLATE_STATUS_READY"
    */
   status:
@@ -84,14 +72,10 @@ export interface SandboxTemplate {
     | "TEMPLATE_STATUS_FAILED"
     | (string & {});
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-08-01T12:00:00Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2026-08-01T12:05:00Z"
    */
   updatedAt: string;
@@ -103,51 +87,30 @@ export const checkSandboxTemplate: ResponseCheck = (value, path) => {
   requireFields(value, path, ["template_id", "name", "status", "created_at", "updated_at"]);
 };
 
-/**
- * Typed representation of the `SandboxTemplateBuild` API schema.
- */
 export interface SandboxTemplateBuild {
   /**
-   * Required `uuid`-formatted value serialized in the `build_id` wire field.
-   *
    * @example "11111111-2222-3333-4444-555555555555"
    */
   buildId: string;
   /**
-   * Optional `uuid`-formatted value serialized in the `template_id` wire field.
-   *
    * @example "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
    */
   templateId?: string;
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "my-custom-template"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `spec` wire field.
-   */
   spec?: SandboxTemplateSpec;
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "SUCCEEDED"
    */
   status: "STATUS_UNSPECIFIED" | "PENDING" | "BUILDING" | "SUCCEEDED" | "FAILED" | (string & {});
-  /**
-   * Optional `string` value serialized in the `error` wire field.
-   */
   error?: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-08-01T12:00:00Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2026-08-01T12:05:00Z"
    */
   updatedAt: string;
@@ -159,40 +122,26 @@ export const checkSandboxTemplateBuild: ResponseCheck = (value, path) => {
   requireFields(value, path, ["build_id", "status", "created_at", "updated_at"]);
 };
 
-/**
- * Typed representation of the `SandboxTemplateImageSource` API schema.
- */
 export interface SandboxTemplateImageSource {
   /**
-   * Optional `string` value serialized in the `registry` wire field.
-   *
    * @example "registry.digitalocean.com"
    */
   registry?: string;
   /**
-   * Optional `string` value serialized in the `repository` wire field.
-   *
    * @example "my-team/agent-base"
    */
   repository?: string;
   /**
-   * Optional `string` value serialized in the `tag` wire field.
-   *
    * @example "latest"
    */
   tag?: string;
   /**
-   * Optional `string` value serialized in the `digest` wire field.
-   *
    * @example "sha256:deadbeef"
    */
   digest?: string;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SandboxTemplateSpec` API schema.
- */
 export interface SandboxTemplateSpec {
   /**
    * Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes, coding-opencode, langgraph.
@@ -200,9 +149,6 @@ export interface SandboxTemplateSpec {
    * @example "coding-opencode"
    */
   baseTemplate?: string;
-  /**
-   * Optional object value serialized in the `image` wire field.
-   */
   image?: SandboxTemplateImageSource;
   [key: string]: any;
 }

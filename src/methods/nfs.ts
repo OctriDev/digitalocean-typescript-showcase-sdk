@@ -63,13 +63,7 @@ export function nfsCreate(
         method: "POST",
         path: `/v2/nfs`,
         operationId: "nfsCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -82,17 +76,17 @@ export function nfsCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNfsCreateResponse),
+              checkResponse(response.data, checkNfsCreateResponse),
               "NfsCreateResponse",
             ) as NfsCreateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -120,13 +114,7 @@ export function nfsList(
         method: "GET",
         path: `/v2/nfs`,
         operationId: "nfsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -134,17 +122,17 @@ export function nfsList(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNfsListResponse),
+              checkResponse(response.data, checkNfsListResponse),
               "NfsListResponse",
             ) as NfsListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -174,13 +162,7 @@ export function nfsGet(
         method: "GET",
         path: `/v2/nfs/${encodePathSegment(nfsId, "nfs_id")}`,
         operationId: "nfsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -188,17 +170,17 @@ export function nfsGet(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNfsGetResponse),
+              checkResponse(response.data, checkNfsGetResponse),
               "NfsGetResponse",
             ) as NfsGetResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -228,13 +210,7 @@ export function nfsDelete(
         method: "DELETE",
         path: `/v2/nfs/${encodePathSegment(nfsId, "nfs_id")}`,
         operationId: "nfsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {
@@ -275,13 +251,7 @@ export function nfsListSnapshot(
         method: "GET",
         path: `/v2/nfs/snapshots`,
         operationId: "nfsListSnapshot",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -290,17 +260,17 @@ export function nfsListSnapshot(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNfsSnapshotListResponse),
+              checkResponse(response.data, checkNfsSnapshotListResponse),
               "NfsSnapshotListResponse",
             ) as NfsSnapshotListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -330,13 +300,7 @@ export function nfsGetSnapshot(
         method: "GET",
         path: `/v2/nfs/snapshots/${encodePathSegment(nfsSnapshotId, "nfs_snapshot_id")}`,
         operationId: "nfsGetSnapshot",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -344,17 +308,17 @@ export function nfsGetSnapshot(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNfsSnapshotGetResponse),
+              checkResponse(response.data, checkNfsSnapshotGetResponse),
               "NfsSnapshotGetResponse",
             ) as NfsSnapshotGetResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -384,13 +348,7 @@ export function nfsDeleteSnapshot(
         method: "DELETE",
         path: `/v2/nfs/snapshots/${encodePathSegment(nfsSnapshotId, "nfs_snapshot_id")}`,
         operationId: "nfsDeleteSnapshot",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {
@@ -466,17 +424,17 @@ export function nfsCreateAccessPoint(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAccessPointActionResponse),
+              checkResponse(response.data, checkAccessPointActionResponse),
               "AccessPointActionResponse",
             ) as AccessPointActionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -531,17 +489,17 @@ export function nfsListAccessPoints(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAccessPointListResponse),
+              checkResponse(response.data, checkAccessPointListResponse),
               "AccessPointListResponse",
             ) as AccessPointListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -570,29 +528,23 @@ export function nfsGetAccessPoint(
         method: "GET",
         path: `/v2/nfs/access_points/${encodePathSegment(accessPointId, "access_point_id")}`,
         operationId: "nfsGetAccessPoint",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAccessPointGetResponse),
+              checkResponse(response.data, checkAccessPointGetResponse),
               "AccessPointGetResponse",
             ) as AccessPointGetResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -639,17 +591,17 @@ export function nfsDeleteAccessPoint(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAccessPointActionResponse),
+              checkResponse(response.data, checkAccessPointActionResponse),
               "AccessPointActionResponse",
             ) as AccessPointActionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

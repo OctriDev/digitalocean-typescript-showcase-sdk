@@ -19,7 +19,6 @@ import {
 import { configureClient } from "../../../dist/client.js";
 import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
 import {
-  genaiGetEvaluationRunPromptResults,
   genaiListEvaluationTestCases,
   genaiCreateEvaluationTestCase,
   genaiListEvaluationRunsByTestCase,
@@ -36,7 +35,8 @@ import {
   genaiCreateDataSourceFileUploadPresignedUrls,
   genaiListKnowledgeBaseDataSources,
   genaiCreateKnowledgeBaseDataSource,
-} from "../../../dist/methods/agentPlatformApi/genaiGetEvaluationRunPromptResults.js";
+  genaiUpdateKnowledgeBaseDataSource,
+} from "../../../dist/methods/agentPlatformApi/genaiListEvaluationTestCases.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -48,16 +48,6 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
-  genaiGetEvaluationRunPromptResults: {
-    route: "genai_get_evaluation_run_prompt_results",
-    endpoint: "GET /v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results/{prompt_id}",
-    mediaType: null,
-    invoke: (bag) =>
-      genaiGetEvaluationRunPromptResults(config, {
-        evaluationRunUuid: bag["evaluation_run_uuid"],
-        promptId: bag["prompt_id"],
-      }),
-  },
   genaiListEvaluationTestCases: {
     route: "genai_list_evaluation_test_cases",
     endpoint: "GET /v2/gen-ai/evaluation_test_cases",
@@ -224,9 +214,23 @@ const CALL = {
         knowledgeBaseUuid: bag["knowledge_base_uuid"],
       }),
   },
+  genaiUpdateKnowledgeBaseDataSource: {
+    route: "genai_update_knowledge_base_data_source",
+    endpoint:
+      "PUT /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}",
+    mediaType: "application/json",
+    renamedKeys: ["knowledge_base_data_source"],
+    invoke: (bag) =>
+      genaiUpdateKnowledgeBaseDataSource(config, {
+        chunkingAlgorithm: bag.__body?.["chunking_algorithm"],
+        chunkingOptions: bag.__body?.["chunking_options"],
+        knowledgeBaseUuid: bag["knowledge_base_uuid"],
+        dataSourceUuid: bag["data_source_uuid"],
+      }),
+  },
 };
 
-test("agentPlatformApi/genaiGetEvaluationRunPromptResults methods reach the mock server and decode its responses", async (t) => {
+test("agentPlatformApi/genaiListEvaluationTestCases methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

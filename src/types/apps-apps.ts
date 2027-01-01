@@ -21,37 +21,20 @@ import { checkAppsDeployment } from "./apps-apps-deployment";
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `AppsAlertResponse` API schema.
- */
 export interface AppsAlertResponse {
-  /**
-   * Optional object value serialized in the `alert` wire field.
-   */
   alert?: AppAlert;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsAssignAppAlertDestinationsRequest` API schema.
- */
 export interface AppsAssignAppAlertDestinationsRequest {
   /**
-   * Optional array value serialized in the `emails` wire field.
-   *
    * @example ["sammy@digitalocean.com"]
    */
   emails?: AppAlertEmail[];
-  /**
-   * Optional array value serialized in the `slack_webhooks` wire field.
-   */
   slackWebhooks?: AppAlertSlackWebhook[];
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsBitbucketSourceSpec` API schema.
- */
 export interface AppsBitbucketSourceSpec {
   /**
    * The name of the branch to use
@@ -74,9 +57,6 @@ export interface AppsBitbucketSourceSpec {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsCorsPolicy` API schema.
- */
 export interface AppsCorsPolicy {
   /**
    * The set of allowed CORS origins.
@@ -117,12 +97,9 @@ export interface AppsCorsPolicy {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsDeleteAppResponse` API schema.
- */
 export interface AppsDeleteAppResponse {
   /**
-   * Optional `string` value serialized in the `id` wire field.
+   * The ID of the app that was deleted
    *
    * @example "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
    */
@@ -145,9 +122,6 @@ export const checkAppsDeploymentsResponse: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `AppsGithubSourceSpec` API schema.
- */
 export interface AppsGithubSourceSpec {
   /**
    * The name of the branch to use
@@ -170,9 +144,6 @@ export interface AppsGithubSourceSpec {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsGitlabSourceSpec` API schema.
- */
 export interface AppsGitlabSourceSpec {
   /**
    * The name of the branch to use
@@ -195,9 +166,6 @@ export interface AppsGitlabSourceSpec {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsGitSourceSpec` API schema.
- */
 export interface AppsGitSourceSpec {
   /**
    * The name of the branch to use
@@ -214,9 +182,6 @@ export interface AppsGitSourceSpec {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsImageSourceSpec` API schema.
- */
 export interface AppsImageSourceSpec {
   /**
    * The registry name. Must be left empty for the `DOCR` registry type.
@@ -258,9 +223,6 @@ export interface AppsImageSourceSpec {
    * @example "sha256:795e91610e9cccb7bb80893fbabf9c808df7d52ae1f39cd1158618b4a33041ac"
    */
   digest?: string;
-  /**
-   * Optional object value serialized in the `deploy_on_push` wire field.
-   */
   deployOnPush?: {
     /**
      * Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
@@ -273,88 +235,86 @@ export interface AppsImageSourceSpec {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsInstanceSize` API schema.
- */
 export interface AppsInstanceSize {
   /**
-   * Optional `int64`-formatted value serialized in the `bandwidth_allowance_gib` wire field.
+   * The bandwidth allowance in GiB for the instance size
    *
    * @example "1"
    */
   bandwidthAllowanceGib?: string;
   /**
-   * Optional enumerated value serialized in the `cpu_type` wire field.
+   * - SHARED: Shared vCPU cores
+   *  - DEDICATED: Dedicated vCPU cores
    *
    * @example "SHARED"
    */
   cpuType?: InstanceSizeCpuType;
   /**
-   * Optional `int64`-formatted value serialized in the `cpus` wire field.
+   * The number of allotted vCPU cores
    *
    * @example "3"
    */
   cpus?: string;
   /**
-   * Optional `boolean` value serialized in the `deprecation_intent` wire field.
+   * Indicates if the instance size is intended for deprecation
    *
    * @example true
    */
   deprecationIntent?: boolean;
   /**
-   * Optional `int64`-formatted value serialized in the `memory_bytes` wire field.
+   * The allotted memory in bytes
    *
    * @example "1048"
    */
   memoryBytes?: string;
   /**
-   * Optional `string` value serialized in the `name` wire field.
+   * A human-readable name of the instance size
    *
    * @example "name"
    */
   name?: string;
   /**
-   * Optional `boolean` value serialized in the `scalable` wire field.
+   * Indicates if the instance size can enable autoscaling
    */
   scalable?: boolean;
   /**
-   * Optional `boolean` value serialized in the `single_instance_only` wire field.
+   * Indicates if the instance size allows more than one instance
    *
    * @example true
    */
   singleInstanceOnly?: boolean;
   /**
-   * Optional `string` value serialized in the `slug` wire field.
+   * The slug of the instance size
    *
    * @example "apps-s-1vcpu-1gb"
    */
   slug?: string;
   /**
-   * Optional `string` value serialized in the `tier_downgrade_to` wire field.
+   * The slug of the corresponding downgradable instance size on the lower tier
    *
    * @example "basic"
    */
   tierDowngradeTo?: string;
   /**
-   * Optional `string` value serialized in the `tier_slug` wire field.
+   * The slug of the tier to which this instance size belongs
    *
    * @example "basic"
    */
   tierSlug?: string;
   /**
-   * Optional `string` value serialized in the `tier_upgrade_to` wire field.
+   * The slug of the corresponding upgradable instance size on the higher tier
    *
    * @example "basic"
    */
   tierUpgradeTo?: string;
   /**
-   * Optional `string` value serialized in the `usd_per_month` wire field.
+   * The cost of this instance size in USD per month
    *
    * @example "23"
    */
   usdPerMonth?: string;
   /**
-   * Optional `string` value serialized in the `usd_per_second` wire field.
+   * The cost of this instance size in USD per second
    *
    * @example "0.00000001232"
    */
@@ -363,17 +323,17 @@ export interface AppsInstanceSize {
 }
 
 /**
- * Typed representation of the `AppsRegion` API schema.
+ * Geographical information about an app origin
  */
 export interface AppsRegion {
   /**
-   * Optional `string` value serialized in the `continent` wire field.
+   * The continent that this region is in
    *
    * @example "europe"
    */
   continent?: string;
   /**
-   * Optional array value serialized in the `data_centers` wire field.
+   * Data centers that are in this region
    *
    * @example ["ams"]
    */
@@ -385,31 +345,31 @@ export interface AppsRegion {
    */
   default?: boolean;
   /**
-   * Optional `boolean` value serialized in the `disabled` wire field.
+   * Whether or not the region is open for new apps
    *
    * @example true
    */
   disabled?: boolean;
   /**
-   * Optional `string` value serialized in the `flag` wire field.
+   * The flag of this region
    *
    * @example "ams"
    */
   flag?: string;
   /**
-   * Optional `string` value serialized in the `label` wire field.
+   * A human-readable name of the region
    *
    * @example "ams"
    */
   label?: string;
   /**
-   * Optional `string` value serialized in the `reason` wire field.
+   * Reason that this region is not available
    *
    * @example "to crowded"
    */
   reason?: string;
   /**
-   * Optional `string` value serialized in the `slug` wire field.
+   * The slug form of the region name
    *
    * @example "basic"
    */
@@ -432,12 +392,9 @@ export const checkAppsResponse: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `AppsRestartRequest` API schema.
- */
 export interface AppsRestartRequest {
   /**
-   * Optional array value serialized in the `components` wire field.
+   * Optional list of components to restart. If not provided, all components will be restarted.
    *
    * @example ["component1","component2"]
    */
@@ -445,9 +402,6 @@ export interface AppsRestartRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsRollbackAppRequest` API schema.
- */
 export interface AppsRollbackAppRequest {
   /**
    * The ID of the deployment to rollback to.
@@ -466,9 +420,6 @@ export interface AppsRollbackAppRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsStringMatch` API schema.
- */
 export interface AppsStringMatch {
   /**
    * Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a
@@ -492,9 +443,6 @@ export interface AppsStringMatch {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsValidateRollback` API schema.
- */
 export interface AppsValidateRollback {
   /**
    * Indicates whether the app can be rolled back to the specified deployment.

@@ -23,18 +23,18 @@ export function registriesGetSubscription(
         method: "GET",
         path: `/v2/registries/subscription`,
         operationId: "registriesGetSubscription",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SubscriptionResponse") as SubscriptionResponse,
+          response,
+          () => fromWire(response.data, "SubscriptionResponse") as SubscriptionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -64,7 +64,7 @@ export function registriesUpdateSubscription(
         method: "POST",
         path: `/v2/registries/subscription`,
         operationId: "registriesUpdateSubscription",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -73,13 +73,13 @@ export function registriesUpdateSubscription(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SubscriptionResponse") as SubscriptionResponse,
+          response,
+          () => fromWire(response.data, "SubscriptionResponse") as SubscriptionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

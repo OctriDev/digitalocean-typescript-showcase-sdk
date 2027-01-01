@@ -60,11 +60,11 @@ export function microvmsList(
 ): SdkPromise<SdkResource<AllMicrovms>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
@@ -72,7 +72,7 @@ export function microvmsList(
         method: "GET",
         path: `/v2/microvms`,
         operationId: "microvmsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -85,13 +85,14 @@ export function microvmsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAllMicrovms), "AllMicrovms") as AllMicrovms,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkAllMicrovms), "AllMicrovms") as AllMicrovms,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -162,11 +163,11 @@ export function microvmsCreate(
     async () => {
       validatePattern("name", name, "^[a-z0-9-]{1,63}$");
 
-      if (vpcUuid != null) {
+      if (vpcUuid !== undefined) {
         validateUuid("vpc_uuid", vpcUuid);
       }
 
-      if (ports != null) {
+      if (ports !== undefined) {
         validateItems("ports", ports, { max: 5 });
       }
 
@@ -203,17 +204,17 @@ export function microvmsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMicrovmCreated),
+              checkResponse(response.data, checkMicrovmCreated),
               "MicrovmCreated",
             ) as MicrovmCreated,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -233,15 +234,15 @@ export function microvmsGetOptions(
         method: "GET",
         path: `/v2/microvms/options`,
         operationId: "microvmsGetOptions",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "MicrovmOptions") as MicrovmOptions),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "MicrovmOptions") as MicrovmOptions),
+        response.data,
       ),
   );
 }
@@ -268,15 +269,15 @@ export function microvmCheckpointsList(
 ): SdkPromise<SdkResource<AllCheckpoints>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (microvmId != null) {
+      if (microvmId !== undefined) {
         validateUuid("microvm_id", microvmId);
       }
 
@@ -284,7 +285,7 @@ export function microvmCheckpointsList(
         method: "GET",
         path: `/v2/microvms/checkpoints`,
         operationId: "microvmCheckpointsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -295,17 +296,17 @@ export function microvmCheckpointsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllCheckpoints),
+              checkResponse(response.data, checkAllCheckpoints),
               "AllCheckpoints",
             ) as AllCheckpoints,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -346,17 +347,17 @@ export function microvmCheckpointsGet(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCheckpointResponse),
+              checkResponse(response.data, checkCheckpointResponse),
               "CheckpointResponse",
             ) as CheckpointResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -442,17 +443,17 @@ export function microvmsGet(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMicrovmResponse),
+              checkResponse(response.data, checkMicrovmResponse),
               "MicrovmResponse",
             ) as MicrovmResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -540,17 +541,17 @@ export function microvmsPostPause(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMicrovmResponse),
+              checkResponse(response.data, checkMicrovmResponse),
               "MicrovmResponse",
             ) as MicrovmResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -594,17 +595,17 @@ export function microvmsPostResume(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMicrovmResponse),
+              checkResponse(response.data, checkMicrovmResponse),
               "MicrovmResponse",
             ) as MicrovmResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -661,10 +662,10 @@ export function microvmsRunCommand(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExecResponse") as ExecResponse),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExecResponse") as ExecResponse),
+        response.data,
       ),
   );
 }
@@ -698,11 +699,11 @@ export function microvmsGetConsole(
     async () => {
       validateUuid("microvm_id", microvmId);
 
-      if (rows != null) {
+      if (rows !== undefined) {
         validateRange("rows", rows, { min: 1, max: 65535 });
       }
 
-      if (cols != null) {
+      if (cols !== undefined) {
         validateRange("cols", cols, { min: 1, max: 65535 });
       }
 
@@ -727,7 +728,7 @@ export function microvmsGetConsole(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -779,17 +780,17 @@ export function microvmCheckpointsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCheckpointResponse),
+              checkResponse(response.data, checkCheckpointResponse),
               "CheckpointResponse",
             ) as CheckpointResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

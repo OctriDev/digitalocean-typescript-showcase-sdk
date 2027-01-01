@@ -8,14 +8,10 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  */
 export interface AgentConfigSummary {
   /**
-   * Required `uuid`-formatted value serialized in the `id` wire field.
-   *
    * @example "019fb39c-14d9-7080-933e-b9b90e25acda"
    */
   id: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "support-agent"
    */
   name: string;
@@ -40,14 +36,10 @@ export interface AgentConfigSummary {
    */
   createdBy: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-08-01T12:00:00Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2026-08-01T12:00:00Z"
    */
   updatedAt: string;

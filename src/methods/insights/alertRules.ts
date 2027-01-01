@@ -51,11 +51,11 @@ export function insightsListAlertRules(
 ): SdkPromise<SdkResource<InsightsListAlertRulesResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
@@ -63,7 +63,7 @@ export function insightsListAlertRules(
         method: "GET",
         path: `/v2/insights/alert-rules`,
         operationId: "insightsListAlertRules",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -74,17 +74,17 @@ export function insightsListAlertRules(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkInsightsListAlertRulesResponse),
+              checkResponse(response.data, checkInsightsListAlertRulesResponse),
               "InsightsListAlertRulesResponse",
             ) as InsightsListAlertRulesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -116,30 +116,23 @@ export function insightsCreateAlertRule(
         method: "POST",
         path: `/v2/insights/alert-rules`,
         operationId: "insightsCreateAlertRule",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "AlertRuleCreateRequest"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAlertRuleResponse),
+              checkResponse(response.data, checkAlertRuleResponse),
               "AlertRuleResponse",
             ) as AlertRuleResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -168,29 +161,23 @@ export function insightsGetAlertRule(
         method: "GET",
         path: `/v2/insights/alert-rules/${encodePathSegment(id, "id")}`,
         operationId: "insightsGetAlertRule",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAlertRuleResponse),
+              checkResponse(response.data, checkAlertRuleResponse),
               "AlertRuleResponse",
             ) as AlertRuleResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -227,15 +214,7 @@ export function insightsUpdateAlertRule(
         method: "PUT",
         path: `/v2/insights/alert-rules/${encodePathSegment(id, "id")}`,
         operationId: "insightsUpdateAlertRule",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -246,17 +225,17 @@ export function insightsUpdateAlertRule(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAlertRuleResponse),
+              checkResponse(response.data, checkAlertRuleResponse),
               "AlertRuleResponse",
             ) as AlertRuleResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -285,13 +264,7 @@ export function insightsDeleteAlertRule(
         method: "DELETE",
         path: `/v2/insights/alert-rules/${encodePathSegment(id, "id")}`,
         operationId: "insightsDeleteAlertRule",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

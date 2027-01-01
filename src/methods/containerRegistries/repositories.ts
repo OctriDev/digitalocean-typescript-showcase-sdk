@@ -49,13 +49,7 @@ export function registriesDeleteRepository(
         method: "DELETE",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}/repositories/${encodePathSegment(repositoryName, "repository_name")}`,
         operationId: "registriesDeleteRepository",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -94,11 +88,11 @@ export function registriesListRepositoryTags(
 ): SdkPromise<SdkResource<RepositoryTags>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -106,13 +100,7 @@ export function registriesListRepositoryTags(
         method: "GET",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}/repositories/${encodePathSegment(repositoryName, "repository_name")}/tags`,
         operationId: "registriesListRepositoryTags",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -122,17 +110,17 @@ export function registriesListRepositoryTags(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryTags),
+              checkResponse(response.data, checkRepositoryTags),
               "RepositoryTags",
             ) as RepositoryTags,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -173,13 +161,7 @@ export function registriesDeleteRepositoryTag(
           `/repositories/${encodePathSegment(repositoryName, "repository_name")}` +
           `/tags/${encodePathSegment(repositoryTag, "repository_tag")}`,
         operationId: "registriesDeleteRepositoryTag",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -218,11 +200,11 @@ export function registriesListRepositoryManifests(
 ): SdkPromise<SdkResource<RepositoryManifests>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -230,13 +212,7 @@ export function registriesListRepositoryManifests(
         method: "GET",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}/repositories/${encodePathSegment(repositoryName, "repository_name")}/digests`,
         operationId: "registriesListRepositoryManifests",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -246,17 +222,17 @@ export function registriesListRepositoryManifests(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryManifests),
+              checkResponse(response.data, checkRepositoryManifests),
               "RepositoryManifests",
             ) as RepositoryManifests,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -300,13 +276,7 @@ export function registriesDeleteRepositoryManifest(
           `/repositories/${encodePathSegment(repositoryName, "repository_name")}` +
           `/digests/${encodePathSegment(manifestDigest, "manifest_digest")}`,
         operationId: "registriesDeleteRepositoryManifest",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

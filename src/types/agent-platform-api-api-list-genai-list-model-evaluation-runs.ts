@@ -3,7 +3,7 @@
 
 import type { ApiCandidateModelSource } from "./agent-platform-api-api-candidate";
 
-import type { ApiMeta } from "./agent-platform-api-api-llm-span";
+import type { ApiMeta } from "./agent-platform-api-api-meta";
 
 import type {
   ApiModelEvaluationRunStatus,
@@ -12,9 +12,6 @@ import type {
 
 import type { ApiLinks } from "./agent-platform-api-api-shared";
 
-/**
- * Typed representation of the `ApiListModelEvaluationRunsOutput` API schema.
- */
 export interface ApiListModelEvaluationRunsOutput {
   /**
    * Full set of candidate model source types the FE can offer in the

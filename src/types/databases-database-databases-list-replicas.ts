@@ -7,13 +7,7 @@ import { type ResponseCheck, checkItems } from "../response-checks";
 
 import { checkDatabaseReplicaRead } from "./databases-database-shared";
 
-/**
- * Typed representation of the `DatabaseReplicas` API schema.
- */
 export interface DatabaseReplicas {
-  /**
-   * Optional array value serialized in the `replicas` wire field.
-   */
   replicas?: DatabaseReplicaRead[];
   [key: string]: any;
 }

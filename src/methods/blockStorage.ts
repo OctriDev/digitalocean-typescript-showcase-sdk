@@ -63,11 +63,11 @@ export function volumesList(
 ): SdkPromise<SdkResource<Volumes>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -75,7 +75,7 @@ export function volumesList(
         method: "GET",
         path: `/v2/volumes`,
         operationId: "volumesList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -87,13 +87,13 @@ export function volumesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkVolumes), "Volumes") as Volumes,
+          response,
+          () => fromWire(checkResponse(response.data, checkVolumes), "Volumes") as Volumes,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -123,26 +123,19 @@ export function volumesCreate(
         method: "POST",
         path: `/v2/volumes`,
         operationId: "volumesCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "volumes_create body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkVolume), "Volume") as Volume,
+          response,
+          () => fromWire(checkResponse(response.data, checkVolume), "Volume") as Volume,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -176,13 +169,7 @@ export function volumesDeleteByName(
         method: "DELETE",
         path: `/v2/volumes`,
         operationId: "volumesDeleteByName",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {
@@ -217,28 +204,22 @@ export function volumeSnapshotsGetById(
         method: "GET",
         path: `/v2/volumes/snapshots/${encodePathSegment(snapshotId, "snapshot_id")}`,
         operationId: "volumeSnapshotsGetById",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVolumeSnapshot),
+              checkResponse(response.data, checkVolumeSnapshot),
               "VolumeSnapshot",
             ) as VolumeSnapshot,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -267,13 +248,7 @@ export function volumeSnapshotsDeleteById(
         method: "DELETE",
         path: `/v2/volumes/snapshots/${encodePathSegment(snapshotId, "snapshot_id")}`,
         operationId: "volumeSnapshotsDeleteById",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -306,25 +281,19 @@ export function volumesGet(
         method: "GET",
         path: `/v2/volumes/${encodePathSegment(volumeId, "volume_id")}`,
         operationId: "volumesGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkVolume), "Volume") as Volume,
+          response,
+          () => fromWire(checkResponse(response.data, checkVolume), "Volume") as Volume,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -356,13 +325,7 @@ export function volumesDelete(
         method: "DELETE",
         path: `/v2/volumes/${encodePathSegment(volumeId, "volume_id")}`,
         operationId: "volumesDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -396,11 +359,11 @@ export function volumeSnapshotsList(
     async () => {
       validateUuid("volume_id", volumeId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -408,13 +371,7 @@ export function volumeSnapshotsList(
         method: "GET",
         path: `/v2/volumes/${encodePathSegment(volumeId, "volume_id")}/snapshots`,
         operationId: "volumeSnapshotsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -424,17 +381,17 @@ export function volumeSnapshotsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVolumeSnapshots),
+              checkResponse(response.data, checkVolumeSnapshots),
               "VolumeSnapshots",
             ) as VolumeSnapshots,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -470,14 +427,7 @@ export function volumeSnapshotsCreate(
         method: "POST",
         path: `/v2/volumes/${encodePathSegment(volumeId, "volume_id")}/snapshots`,
         operationId: "volumeSnapshotsCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -488,17 +438,17 @@ export function volumeSnapshotsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVolumeSnapshot),
+              checkResponse(response.data, checkVolumeSnapshot),
               "VolumeSnapshot",
             ) as VolumeSnapshot,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

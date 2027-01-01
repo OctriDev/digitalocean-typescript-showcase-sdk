@@ -9,9 +9,6 @@ import { type ResponseCheck } from "../response-checks";
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `RepositoryBlob` API schema.
- */
 export interface RepositoryBlob {
   /**
    * The digest of the blob
@@ -28,9 +25,6 @@ export interface RepositoryBlob {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `RepositoryManifest` API schema.
- */
 export interface RepositoryManifest {
   /**
    * The name of the container registry.
@@ -92,9 +86,6 @@ export const checkRepositoryManifests: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `RepositoryTag` API schema.
- */
 export interface RepositoryTag {
   /**
    * The name of the container registry.
@@ -152,9 +143,6 @@ export const checkRepositoryTags: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `RepositoryV2` API schema.
- */
 export interface RepositoryV2 {
   /**
    * The name of the container registry.
@@ -168,9 +156,6 @@ export interface RepositoryV2 {
    * @example "repo-1"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `latest_manifest` wire field.
-   */
   latestManifest?: RepositoryManifest;
   /**
    * The number of tags in the repository.

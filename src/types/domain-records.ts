@@ -22,8 +22,6 @@ export const checkAllDomainRecordsResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `CreatedDomainRecord` API schema.
- *
  * @example {
  *   "domain_record": {
  *     "id": 28448433,
@@ -40,9 +38,6 @@ export const checkAllDomainRecordsResponse: ResponseCheck = (value, path) => {
  * }
  */
 export interface CreatedDomainRecord {
-  /**
-   * Optional object value serialized in the `domain_record` wire field.
-   */
   domainRecord?: DomainRecord;
   [key: string]: any;
 }
@@ -52,9 +47,6 @@ export const checkCreatedDomainRecord: ResponseCheck = (value, path) => {
   checkField(value, path, "domain_record", checkDomainRecord);
 };
 
-/**
- * Typed representation of the `DomainRecord` API schema.
- */
 export interface DomainRecord {
   /**
    * A unique identifier for each domain record.
@@ -128,9 +120,6 @@ export type DomainRecordMx = DomainRecord;
 
 export type DomainRecordNs = DomainRecord;
 
-/**
- * Typed representation of the `DomainRecordRequest` API schema.
- */
 export interface DomainRecordRequest {
   /**
    * The type of the DNS record. For example: A, CNAME, TXT, ...
@@ -182,8 +171,6 @@ export interface DomainRecordRequest {
 }
 
 /**
- * Typed representation of the `DomainRecordResponse` API schema.
- *
  * @example {
  *   "domain_record": {
  *     "id": 3352896,
@@ -200,9 +187,6 @@ export interface DomainRecordRequest {
  * }
  */
 export interface DomainRecordResponse {
-  /**
-   * Optional object value serialized in the `domain_record` wire field.
-   */
   domainRecord?: DomainRecord;
   [key: string]: any;
 }

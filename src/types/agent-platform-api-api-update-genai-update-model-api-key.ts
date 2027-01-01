@@ -3,9 +3,6 @@
 
 import type { ApiModelAPIKeyInfo } from "./agent-platform-api-api-model-shared";
 
-/**
- * Typed representation of the `ApiUpdateModelAPIKeyInputPublic` API schema.
- */
 export interface ApiUpdateModelAPIKeyInputPublic {
   /**
    * API key ID
@@ -22,9 +19,6 @@ export interface ApiUpdateModelAPIKeyInputPublic {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiUpdateModelAPIKeyOutput` API schema.
- */
 export interface ApiUpdateModelAPIKeyOutput {
   /**
    * Model API Key Info

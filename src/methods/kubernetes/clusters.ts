@@ -53,11 +53,11 @@ export function kubernetesListClusters(
 ): SdkPromise<SdkResource<AllClusters>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -65,7 +65,7 @@ export function kubernetesListClusters(
         method: "GET",
         path: `/v2/kubernetes/clusters`,
         operationId: "kubernetesListClusters",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -75,13 +75,14 @@ export function kubernetesListClusters(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAllClusters), "AllClusters") as AllClusters,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkAllClusters), "AllClusters") as AllClusters,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -213,11 +214,11 @@ export function kubernetesCreateCluster(
 ): SdkPromise<SdkResource<ClusterCreate>> {
   return sdkPromise(
     async () => {
-      if (vpcUuid != null) {
+      if (vpcUuid !== undefined) {
         validateUuid("vpc_uuid", vpcUuid);
       }
 
-      if (workerSubnetUuid != null) {
+      if (workerSubnetUuid !== undefined) {
         validateUuid("worker_subnet_uuid", workerSubnetUuid);
       }
 
@@ -225,7 +226,7 @@ export function kubernetesCreateCluster(
         method: "POST",
         path: `/v2/kubernetes/clusters`,
         operationId: "kubernetesCreateCluster",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -265,17 +266,17 @@ export function kubernetesCreateCluster(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkClusterCreate),
+              checkResponse(response.data, checkClusterCreate),
               "ClusterCreate",
             ) as ClusterCreate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -305,29 +306,23 @@ export function kubernetesGetCluster(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}`,
         operationId: "kubernetesGetCluster",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingCluster),
+              checkResponse(response.data, checkExistingCluster),
               "ExistingCluster",
             ) as ExistingCluster,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -433,13 +428,7 @@ export function kubernetesUpdateCluster(
         method: "PUT",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}`,
         operationId: "kubernetesUpdateCluster",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -471,17 +460,17 @@ export function kubernetesUpdateCluster(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkUpdatedCluster),
+              checkResponse(response.data, checkUpdatedCluster),
               "UpdatedCluster",
             ) as UpdatedCluster,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -513,13 +502,7 @@ export function kubernetesDeleteCluster(
         method: "DELETE",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}`,
         operationId: "kubernetesDeleteCluster",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -556,26 +539,23 @@ export function kubernetesListAssociatedResources(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/destroy_with_associated_resources`,
         operationId: "kubernetesListAssociatedResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "AssociatedKubernetesResources") as AssociatedKubernetesResources,
+            fromWire(
+              response.data,
+              "AssociatedKubernetesResources",
+            ) as AssociatedKubernetesResources,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -623,13 +603,7 @@ export function kubernetesDestroyAssociatedResourcesSelective(
         method: "DELETE",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/destroy_with_associated_resources/selective`,
         operationId: "kubernetesDestroyAssociatedResourcesSelective",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -672,13 +646,7 @@ export function kubernetesDestroyAssociatedResourcesDangerous(
         method: "DELETE",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/destroy_with_associated_resources/dangerous`,
         operationId: "kubernetesDestroyAssociatedResourcesDangerous",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -735,7 +703,7 @@ export function kubernetesGetKubeconfig(
     async () => {
       validateUuid("cluster_id", clusterId);
 
-      if (expirySeconds != null) {
+      if (expirySeconds !== undefined) {
         validateRange("expiry_seconds", expirySeconds, { min: 0 });
       }
 
@@ -743,13 +711,7 @@ export function kubernetesGetKubeconfig(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/kubeconfig`,
         operationId: "kubernetesGetKubeconfig",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "bytes",
         ...requestOptions,
         query: {
@@ -759,7 +721,7 @@ export function kubernetesGetKubeconfig(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -799,7 +761,7 @@ export function kubernetesGetCredentials(
     async () => {
       validateUuid("cluster_id", clusterId);
 
-      if (expirySeconds != null) {
+      if (expirySeconds !== undefined) {
         validateRange("expiry_seconds", expirySeconds, { min: 0 });
       }
 
@@ -807,13 +769,7 @@ export function kubernetesGetCredentials(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/credentials`,
         operationId: "kubernetesGetCredentials",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -822,13 +778,14 @@ export function kubernetesGetCredentials(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCredentials), "Credentials") as Credentials,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkCredentials), "Credentials") as Credentials,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -858,22 +815,19 @@ export function kubernetesGetAvailableUpgrades(
         method: "GET",
         path: `/v2/kubernetes/clusters/${encodePathSegment(clusterId, "cluster_id")}/upgrades`,
         operationId: "kubernetesGetAvailableUpgrades",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AvailableUpgrades") as AvailableUpgrades),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "AvailableUpgrades") as AvailableUpgrades,
+        ),
+        response.data,
       ),
   );
 }

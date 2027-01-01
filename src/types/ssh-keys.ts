@@ -15,9 +15,6 @@ export type SshKeyId = number;
 
 export type SshKeyName = string;
 
-/**
- * Typed representation of the `SshKeys` API schema.
- */
 export interface SshKeys {
   /**
    * A unique identification number for this key. Can be used to embed a  specific SSH key into a Droplet.
@@ -63,13 +60,7 @@ export const checkSshKeysAll: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `SshKeysExisting` API schema.
- */
 export interface SshKeysExisting {
-  /**
-   * Optional object value serialized in the `ssh_key` wire field.
-   */
   sshKey?: SshKeys;
   [key: string]: any;
 }
@@ -79,13 +70,7 @@ export const checkSshKeysExisting: ResponseCheck = (value, path) => {
   checkField(value, path, "ssh_key", checkSshKeys);
 };
 
-/**
- * Typed representation of the `SshKeysNew` API schema.
- */
 export interface SshKeysNew {
-  /**
-   * Optional object value serialized in the `ssh_key` wire field.
-   */
   sshKey?: SshKeys;
   [key: string]: any;
 }
@@ -95,9 +80,6 @@ export const checkSshKeysNew: ResponseCheck = (value, path) => {
   checkField(value, path, "ssh_key", checkSshKeys);
 };
 
-/**
- * Typed representation of the `SshKeysRequest` API schema.
- */
 export interface SshKeysRequest {
   /**
    * The entire public key string that was uploaded. Embedded into the root user's `authorized_keys` file if you include this key during Droplet creation.

@@ -3,7 +3,7 @@
 
 import type { ApiKnowledgeBase } from "./agent-platform-api-api-knowledge";
 
-import type { ApiRerankingConfiguration } from "./agent-platform-api-api-llm-span";
+import type { ApiRerankingConfiguration } from "./agent-platform-api-api-meta";
 
 /**
  * Information about updating a knowledge base

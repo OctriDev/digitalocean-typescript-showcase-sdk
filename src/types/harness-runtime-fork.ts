@@ -3,9 +3,6 @@
 
 import type { DefinitionsSession } from "./harness-runtime-definitions";
 
-/**
- * Typed representation of the `ForkSessionRequest` API schema.
- */
 export interface ForkSessionRequest {
   /**
    * Checkpoint to fork from; must be READY. Omitted/empty means capture an implicit checkpoint of the session "now" first and fork from that.
@@ -18,9 +15,6 @@ export interface ForkSessionRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ForkSessionResponse` API schema.
- */
 export interface ForkSessionResponse {
   /**
    * The created child sessions, each a full Session with parent_session_id and fork_id set (PROVISIONING -> READY) and drivable exactly like any other session.

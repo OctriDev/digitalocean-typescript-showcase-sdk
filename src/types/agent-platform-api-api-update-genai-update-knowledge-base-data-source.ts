@@ -10,14 +10,9 @@ import type { ApiKnowledgeBaseDataSource } from "./agent-platform-api-api-knowle
  */
 export interface ApiUpdateKnowledgeBaseDataSourceInputPublic {
   /**
-   * Optional enumerated value serialized in the `chunking_algorithm` wire field.
-   *
    * @example "CHUNKING_ALGORITHM_UNKNOWN"
    */
   chunkingAlgorithm?: ApiChunkingAlgorithm;
-  /**
-   * Optional object value serialized in the `chunking_options` wire field.
-   */
   chunkingOptions?: ApiChunkingOptions;
   /**
    * Data Source ID (Path Parameter)

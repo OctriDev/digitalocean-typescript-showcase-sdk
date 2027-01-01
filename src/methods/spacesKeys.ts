@@ -58,11 +58,11 @@ export function spacesKeyList(
 ): SdkPromise<SdkResource<KeyList>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -70,7 +70,7 @@ export function spacesKeyList(
         method: "GET",
         path: `/v2/spaces/keys`,
         operationId: "spacesKeyList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -85,13 +85,13 @@ export function spacesKeyList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkKeyList), "KeyList") as KeyList,
+          response,
+          () => fromWire(checkResponse(response.data, checkKeyList), "KeyList") as KeyList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -119,13 +119,7 @@ export function spacesKeyCreate(
         method: "POST",
         path: `/v2/spaces/keys`,
         operationId: "spacesKeyCreate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -135,13 +129,13 @@ export function spacesKeyCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkKeyCreate), "KeyCreate") as KeyCreate,
+          response,
+          () => fromWire(checkResponse(response.data, checkKeyCreate), "KeyCreate") as KeyCreate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -168,24 +162,18 @@ export function spacesKeyGet(
         method: "GET",
         path: `/v2/spaces/keys/${encodePathSegment(accessKey, "access_key")}`,
         operationId: "spacesKeyGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkKeyGet), "KeyGet") as KeyGet,
+          response,
+          () => fromWire(checkResponse(response.data, checkKeyGet), "KeyGet") as KeyGet,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -212,13 +200,7 @@ export function spacesKeyDelete(
         method: "DELETE",
         path: `/v2/spaces/keys/${encodePathSegment(accessKey, "access_key")}`,
         operationId: "spacesKeyDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -253,14 +235,7 @@ export function spacesKeyUpdate(
         method: "PUT",
         path: `/v2/spaces/keys/${encodePathSegment(accessKey, "access_key")}`,
         operationId: "spacesKeyUpdate",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -270,13 +245,13 @@ export function spacesKeyUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkKeyUpdate), "KeyUpdate") as KeyUpdate,
+          response,
+          () => fromWire(checkResponse(response.data, checkKeyUpdate), "KeyUpdate") as KeyUpdate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -307,14 +282,7 @@ export function spacesKeyPatch(
         method: "PATCH",
         path: `/v2/spaces/keys/${encodePathSegment(accessKey, "access_key")}`,
         operationId: "spacesKeyPatch",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -324,13 +292,13 @@ export function spacesKeyPatch(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkKeyUpdate), "KeyUpdate") as KeyUpdate,
+          response,
+          () => fromWire(checkResponse(response.data, checkKeyUpdate), "KeyUpdate") as KeyUpdate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

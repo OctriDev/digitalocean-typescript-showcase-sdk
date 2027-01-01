@@ -32,9 +32,6 @@ export interface VectordbBackup {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbCreateVectorDBRequest` API schema.
- */
 export interface VectordbCreateVectorDBRequest {
   /**
    * Required. Human-readable name for the database.
@@ -69,9 +66,6 @@ export interface VectordbCreateVectorDBRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbCreateVectorDBResponse` API schema.
- */
 export interface VectordbCreateVectorDBResponse {
   /**
    * VectorDB represents a provisioned vector database instance.
@@ -80,9 +74,6 @@ export interface VectordbCreateVectorDBResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbGetRestoreStatusResponse` API schema.
- */
 export interface VectordbGetRestoreStatusResponse {
   /**
    * The backup ID being restored.
@@ -105,9 +96,6 @@ export interface VectordbGetRestoreStatusResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbGetVectorDBAdminCredentialsResponse` API schema.
- */
 export interface VectordbGetVectorDBAdminCredentialsResponse {
   /**
    * API token for that user.
@@ -124,9 +112,6 @@ export interface VectordbGetVectorDBAdminCredentialsResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbGetVectorDBResponse` API schema.
- */
 export interface VectordbGetVectorDBResponse {
   /**
    * VectorDB represents a provisioned vector database instance.
@@ -135,9 +120,6 @@ export interface VectordbGetVectorDBResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbListBackupsResponse` API schema.
- */
 export interface VectordbListBackupsResponse {
   /**
    * List of available backups.
@@ -146,26 +128,15 @@ export interface VectordbListBackupsResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbListVectorDBsResponse` API schema.
- */
 export interface VectordbListVectorDBsResponse {
   /**
-   * Optional `int64`-formatted value serialized in the `total` wire field.
-   *
    * @example 123
    */
   total?: number;
-  /**
-   * Optional array value serialized in the `vector_dbs` wire field.
-   */
   vectorDbs?: VectordbVectorDB[];
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbResizeVectorDBRequest` API schema.
- */
 export interface VectordbResizeVectorDBRequest {
   /**
    * Required. ID of the vector database to resize.
@@ -182,9 +153,6 @@ export interface VectordbResizeVectorDBRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbResizeVectorDBResponse` API schema.
- */
 export interface VectordbResizeVectorDBResponse {
   /**
    * VectorDB represents a provisioned vector database instance.
@@ -193,9 +161,6 @@ export interface VectordbResizeVectorDBResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbRestoreBackupRequest` API schema.
- */
 export interface VectordbRestoreBackupRequest {
   /**
    * Required. ID of the backup to restore from.
@@ -212,9 +177,6 @@ export interface VectordbRestoreBackupRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbRestoreBackupResponse` API schema.
- */
 export interface VectordbRestoreBackupResponse {
   /**
    * The backup ID being restored.
@@ -231,9 +193,6 @@ export interface VectordbRestoreBackupResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbUpdateVectorDBRequest` API schema.
- */
 export interface VectordbUpdateVectorDBRequest {
   /**
    * VectorDBConfig holds optional, advanced cluster settings.
@@ -254,9 +213,6 @@ export interface VectordbUpdateVectorDBRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbUpdateVectorDBResponse` API schema.
- */
 export interface VectordbUpdateVectorDBResponse {
   /**
    * VectorDB represents a provisioned vector database instance.
@@ -265,9 +221,6 @@ export interface VectordbUpdateVectorDBResponse {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbUpdateVectorDBTagsRequest` API schema.
- */
 export interface VectordbUpdateVectorDBTagsRequest {
   /**
    * Required. ID of the vector database to update tags for.
@@ -284,9 +237,6 @@ export interface VectordbUpdateVectorDBTagsRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `VectordbUpdateVectorDBTagsResponse` API schema.
- */
 export interface VectordbUpdateVectorDBTagsResponse {
   /**
    * VectorDB represents a provisioned vector database instance.
@@ -304,8 +254,6 @@ export interface VectordbVectorDB {
    */
   config?: VectordbVectorDBConfig;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   createdAt?: string;
@@ -322,8 +270,6 @@ export interface VectordbVectorDB {
    */
   forkedFromId?: string;
   /**
-   * Optional `string` value serialized in the `id` wire field.
-   *
    * @example "example string"
    */
   id?: string;
@@ -338,14 +284,10 @@ export interface VectordbVectorDB {
    */
   lastRestoreId?: string;
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "example name"
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `owner_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   ownerUuid?: string;
@@ -356,8 +298,6 @@ export interface VectordbVectorDB {
    */
   projectId?: string;
   /**
-   * Optional `string` value serialized in the `region` wire field.
-   *
    * @example "tor1"
    */
   region?: string;
@@ -374,14 +314,10 @@ export interface VectordbVectorDB {
    */
   status?: string;
   /**
-   * Optional array value serialized in the `tags` wire field.
-   *
    * @example ["example string"]
    */
   tags?: string[];
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   updatedAt?: string;
@@ -399,8 +335,6 @@ export interface VectordbVectorDBConfig {
    */
   defaultQuantization?: string;
   /**
-   * Optional `boolean` value serialized in the `enable_auto_schema` wire field.
-   *
    * @example true
    */
   enableAutoSchema?: boolean;

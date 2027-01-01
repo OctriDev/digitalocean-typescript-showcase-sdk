@@ -39,7 +39,6 @@ export type MonitoringCreateDestinationParams = DestinationRequest;
  *
  * @param type_ - The destination type. `opensearch_dbaas` for a DigitalOcean
  *   managed OpenSearch cluster or `opensearch_ext` for an externally managed one.
- * @param config_ - Required object value serialized in the `config` wire field.
  * @param name - destination name
  */
 export function monitoringCreateDestination(
@@ -53,13 +52,7 @@ export function monitoringCreateDestination(
         method: "POST",
         path: `/v2/monitoring/sinks/destinations`,
         operationId: "monitoringCreateDestination",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -70,10 +63,13 @@ export function monitoringCreateDestination(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "DestinationResponse") as DestinationResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "DestinationResponse") as DestinationResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -93,24 +89,18 @@ export function monitoringListDestinations(
         method: "GET",
         path: `/v2/monitoring/sinks/destinations`,
         operationId: "monitoringListDestinations",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "MonitoringListDestinations") as MonitoringListDestinations,
+          response,
+          () => fromWire(response.data, "MonitoringListDestinations") as MonitoringListDestinations,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -137,21 +127,18 @@ export function monitoringGetDestination(
         method: "GET",
         path: `/v2/monitoring/sinks/destinations/${encodePathSegment(destinationUuid, "destination_uuid")}`,
         operationId: "monitoringGetDestination",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "DestinationResponse") as DestinationResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "DestinationResponse") as DestinationResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -173,7 +160,6 @@ export type MonitoringUpdateDestinationParams = DestinationRequest & {
  * @param destinationUuid - A unique identifier for a destination.
  * @param type_ - The destination type. `opensearch_dbaas` for a DigitalOcean
  *   managed OpenSearch cluster or `opensearch_ext` for an externally managed one.
- * @param config_ - Required object value serialized in the `config` wire field.
  * @param name - destination name
  */
 export function monitoringUpdateDestination(
@@ -193,13 +179,7 @@ export function monitoringUpdateDestination(
         method: "POST",
         path: `/v2/monitoring/sinks/destinations/${encodePathSegment(destinationUuid, "destination_uuid")}`,
         operationId: "monitoringUpdateDestination",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -236,13 +216,7 @@ export function monitoringDeleteDestination(
         method: "DELETE",
         path: `/v2/monitoring/sinks/destinations/${encodePathSegment(destinationUuid, "destination_uuid")}`,
         operationId: "monitoringDeleteDestination",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -277,13 +251,7 @@ export function monitoringCreateSink(
         method: "POST",
         path: `/v2/monitoring/sinks`,
         operationId: "monitoringCreateSink",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -315,7 +283,7 @@ export function monitoringListSinks(
 ): SdkPromise<SdkResource<ListSinks>> {
   return sdkPromise(
     async () => {
-      if (resourceId != null) {
+      if (resourceId !== undefined) {
         validatePattern(
           "resource_id",
           resourceId,
@@ -327,13 +295,7 @@ export function monitoringListSinks(
         method: "GET",
         path: `/v2/monitoring/sinks`,
         operationId: "monitoringListSinks",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -342,13 +304,13 @@ export function monitoringListSinks(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkListSinks), "ListSinks") as ListSinks,
+          response,
+          () => fromWire(checkResponse(response.data, checkListSinks), "ListSinks") as ListSinks,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -375,21 +337,18 @@ export function monitoringGetSink(
         method: "GET",
         path: `/v2/monitoring/sinks/${encodePathSegment(sinkUuid, "sink_uuid")}`,
         operationId: "monitoringGetSink",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkSinks), "Sinks") as Sinks),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkSinks), "Sinks") as Sinks,
+        ),
+        response.data,
       ),
   );
 }
@@ -416,13 +375,7 @@ export function monitoringDeleteSink(
         method: "DELETE",
         path: `/v2/monitoring/sinks/${encodePathSegment(sinkUuid, "sink_uuid")}`,
         operationId: "monitoringDeleteSink",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

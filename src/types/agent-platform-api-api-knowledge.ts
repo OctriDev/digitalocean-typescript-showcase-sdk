@@ -17,7 +17,7 @@ import type {
   ApiRerankingConfiguration,
   ApiSpacesDataSource,
   ApiWebCrawlerDataSource,
-} from "./agent-platform-api-api-llm-span";
+} from "./agent-platform-api-api-meta";
 
 import type { ApiIndexingJob } from "./agent-platform-api-api-shared";
 
@@ -38,14 +38,10 @@ export interface ApiKnowledgeBase {
    */
   createdAt?: string;
   /**
-   * Optional `string` value serialized in the `database_id` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   databaseId?: string;
   /**
-   * Optional `string` value serialized in the `embedding_model_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   embeddingModelUuid?: string;
@@ -66,8 +62,6 @@ export interface ApiKnowledgeBase {
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `project_id` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   projectId?: string;
@@ -123,14 +117,9 @@ export interface ApiKnowledgeBaseDataSource {
    */
   bucketName?: string;
   /**
-   * Optional enumerated value serialized in the `chunking_algorithm` wire field.
-   *
    * @example "CHUNKING_ALGORITHM_UNKNOWN"
    */
   chunkingAlgorithm?: ApiChunkingAlgorithm;
-  /**
-   * Optional object value serialized in the `chunking_options` wire field.
-   */
   chunkingOptions?: ApiChunkingOptions;
   /**
    * Creation date / time
@@ -156,9 +145,6 @@ export interface ApiKnowledgeBaseDataSource {
    * @example "example string"
    */
   itemPath?: string;
-  /**
-   * Optional object value serialized in the `last_datasource_indexing_job` wire field.
-   */
   lastDatasourceIndexingJob?: ApiIndexedDataSource;
   /**
    * Region code - Deprecated, moved to data_source_details

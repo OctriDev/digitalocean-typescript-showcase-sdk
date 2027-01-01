@@ -66,29 +66,23 @@ export function dedicatedInferencesGet(
         method: "GET",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}`,
         operationId: "dedicatedInferencesGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDedicatedInferenceResponse),
+              checkResponse(response.data, checkDedicatedInferenceResponse),
               "DedicatedInferenceResponse",
             ) as DedicatedInferenceResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -123,13 +117,7 @@ export function dedicatedInferencesPatch(
         method: "PATCH",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}`,
         operationId: "dedicatedInferencesPatch",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -140,17 +128,17 @@ export function dedicatedInferencesPatch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDedicatedInferenceUpdateAccepted),
+              checkResponse(response.data, checkDedicatedInferenceUpdateAccepted),
               "DedicatedInferenceUpdateAccepted",
             ) as DedicatedInferenceUpdateAccepted,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -182,13 +170,7 @@ export function dedicatedInferencesDelete(
         method: "DELETE",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}`,
         operationId: "dedicatedInferencesDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -221,11 +203,11 @@ export function dedicatedInferencesList(
 ): SdkPromise<SdkResource<AllDedicatedInferences>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -233,7 +215,7 @@ export function dedicatedInferencesList(
         method: "GET",
         path: `/v2/dedicated-inferences`,
         operationId: "dedicatedInferencesList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -244,17 +226,17 @@ export function dedicatedInferencesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllDedicatedInferences),
+              checkResponse(response.data, checkAllDedicatedInferences),
               "AllDedicatedInferences",
             ) as AllDedicatedInferences,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -284,7 +266,7 @@ export function dedicatedInferencesCreate(
         method: "POST",
         path: `/v2/dedicated-inferences`,
         operationId: "dedicatedInferencesCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -294,17 +276,17 @@ export function dedicatedInferencesCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDedicatedInferenceProvisioning),
+              checkResponse(response.data, checkDedicatedInferenceProvisioning),
               "DedicatedInferenceProvisioning",
             ) as DedicatedInferenceProvisioning,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -338,11 +320,11 @@ export function dedicatedInferencesListAccelerators(
     async () => {
       validateUuid("dedicated_inference_id", dedicatedInferenceId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -350,13 +332,7 @@ export function dedicatedInferencesListAccelerators(
         method: "GET",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}/accelerators`,
         operationId: "dedicatedInferencesListAccelerators",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -367,17 +343,17 @@ export function dedicatedInferencesListAccelerators(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAcceleratorsList),
+              checkResponse(response.data, checkAcceleratorsList),
               "AcceleratorsList",
             ) as AcceleratorsList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -412,26 +388,23 @@ export function dedicatedInferencesGetAccelerator(
         method: "GET",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}/accelerators/${encodePathSegment(acceleratorId, "accelerator_id")}`,
         operationId: "dedicatedInferencesGetAccelerator",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "DedicatedInferenceAccelerator") as DedicatedInferenceAccelerator,
+            fromWire(
+              response.data,
+              "DedicatedInferenceAccelerator",
+            ) as DedicatedInferenceAccelerator,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -463,22 +436,16 @@ export function dedicatedInferencesGetCa(
         method: "GET",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}/ca`,
         operationId: "dedicatedInferencesGetCa",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkCaCertificate)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkCaCertificate)),
+        response.data,
       ),
   );
 }
@@ -510,11 +477,11 @@ export function dedicatedInferencesListTokens(
     async () => {
       validateUuid("dedicated_inference_id", dedicatedInferenceId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -522,13 +489,7 @@ export function dedicatedInferencesListTokens(
         method: "GET",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}/tokens`,
         operationId: "dedicatedInferencesListTokens",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -538,13 +499,13 @@ export function dedicatedInferencesListTokens(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkTokensList), "TokensList") as TokensList,
+          response,
+          () => fromWire(checkResponse(response.data, checkTokensList), "TokensList") as TokensList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -580,13 +541,7 @@ export function dedicatedInferencesCreateTokens(
         method: "POST",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}/tokens`,
         operationId: "dedicatedInferencesCreateTokens",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -596,10 +551,10 @@ export function dedicatedInferencesCreateTokens(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "TokenCreated") as TokenCreated),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "TokenCreated") as TokenCreated),
+        response.data,
       ),
   );
 }
@@ -633,13 +588,7 @@ export function dedicatedInferencesDeleteTokens(
         method: "DELETE",
         path: `/v2/dedicated-inferences/${encodePathSegment(dedicatedInferenceId, "dedicated_inference_id")}/tokens/${encodePathSegment(tokenId, "token_id")}`,
         operationId: "dedicatedInferencesDeleteTokens",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -664,22 +613,22 @@ export function dedicatedInferencesListSizes(
         method: "GET",
         path: `/v2/dedicated-inferences/sizes`,
         operationId: "dedicatedInferencesListSizes",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "DedicatedInferenceSizesResponse",
             ) as DedicatedInferenceSizesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -701,22 +650,22 @@ export function dedicatedInferencesGetGpuModelConfig(
         method: "GET",
         path: `/v2/dedicated-inferences/gpu-model-config`,
         operationId: "dedicatedInferencesGetGpuModelConfig",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "DedicatedInferenceGpuModelConfigsResponse",
             ) as DedicatedInferenceGpuModelConfigsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -11,14 +11,8 @@ import type { ApiFileUploadDataSource } from "./agent-platform-api-api-file";
 
 import type { ApiGoogleDriveDataSource } from "./agent-platform-api-api-google";
 
-import type {
-  ApiSpacesDataSource,
-  ApiWebCrawlerDataSource,
-} from "./agent-platform-api-api-llm-span";
+import type { ApiSpacesDataSource, ApiWebCrawlerDataSource } from "./agent-platform-api-api-meta";
 
-/**
- * Typed representation of the `ApiKBDataSource` API schema.
- */
 export interface ApiKBDataSource {
   /**
    * AWS S3 Data Source
@@ -37,14 +31,9 @@ export interface ApiKBDataSource {
    */
   bucketRegion?: string;
   /**
-   * Optional enumerated value serialized in the `chunking_algorithm` wire field.
-   *
    * @example "CHUNKING_ALGORITHM_UNKNOWN"
    */
   chunkingAlgorithm?: ApiChunkingAlgorithm;
-  /**
-   * Optional object value serialized in the `chunking_options` wire field.
-   */
   chunkingOptions?: ApiChunkingOptions;
   /**
    * Dropbox Data Source
@@ -59,8 +48,6 @@ export interface ApiKBDataSource {
    */
   googleDriveDataSource?: ApiGoogleDriveDataSource;
   /**
-   * Optional `string` value serialized in the `item_path` wire field.
-   *
    * @example "example string"
    */
   itemPath?: string;

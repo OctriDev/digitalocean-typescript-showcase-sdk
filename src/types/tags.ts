@@ -9,9 +9,6 @@ import { type ResponseCheck, requireFields } from "../response-checks";
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `ErrorWithRootCauses` API schema.
- */
 export interface ErrorWithRootCauses {
   /**
    * A message providing information about the error.
@@ -143,8 +140,6 @@ export const checkTagsAll: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `TagsExisting` API schema.
- *
  * @example {
  *   "tag": {
  *     "tag": {
@@ -208,8 +203,6 @@ export interface TagsMetadata {
 }
 
 /**
- * Typed representation of the `TagsNew` API schema.
- *
  * @example {
  *   "tag": {
  *     "name": "extra-awesome",
@@ -272,9 +265,6 @@ export interface TagsRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `TagsResource` API schema.
- */
 export interface TagsResource {
   /**
    * An array of objects containing resource_id and resource_type

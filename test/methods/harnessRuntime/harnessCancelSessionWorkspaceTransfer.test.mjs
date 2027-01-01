@@ -19,9 +19,21 @@ import {
 import { configureClient } from "../../../dist/client.js";
 import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
 import {
-  harnessPostTriggerWebhook,
-  harnessListWebhookProviders,
-} from "../../../dist/methods/harnessRuntime/harnessPostTriggerWebhook.js";
+  harnessCancelSessionWorkspaceTransfer,
+  harnessCommitSessionWorkspaceTransfer,
+  harnessCreateSessionWorkspacePartUploadUrls,
+  harnessCreateSessionWorkspaceUpload,
+  harnessGetSessionEvents,
+  harnessGetSessionPortForward,
+  harnessGetSessionIngress,
+  harnessListTemplates,
+  harnessCreateTemplate,
+  harnessGetTemplate,
+  harnessUpdateTemplate,
+  harnessDeleteTemplate,
+  harnessListTemplateBuilds,
+  harnessGetTemplateBuild,
+} from "../../../dist/methods/harnessRuntime/harnessCancelSessionWorkspaceTransfer.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -33,23 +45,164 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
-  harnessPostTriggerWebhook: {
-    route: "harness_post_trigger_webhook",
-    endpoint: "POST /v2/agents/triggers/{trigger_id}/webhook",
-    mediaType: "application/octet-stream",
-    renamedKeys: ["execution_id"],
+  harnessCancelSessionWorkspaceTransfer: {
+    route: "harness_cancel_session_workspace_transfer",
+    endpoint: "POST /v2/agents/sessions/{session_id}/workspace/transfers/{transfer_id}/cancel",
+    mediaType: "application/json",
+    renamedKeys: ["transfer_id"],
     invoke: (bag) =>
-      harnessPostTriggerWebhook(config, { body: bag.__body, triggerId: bag["trigger_id"] }),
+      harnessCancelSessionWorkspaceTransfer(config, {
+        reason: bag.__body?.["reason"],
+        sessionId: bag["session_id"],
+        transferId: bag["transfer_id"],
+      }),
   },
-  harnessListWebhookProviders: {
-    route: "harness_list_webhook_providers",
-    endpoint: "GET /v2/agents/webhook-providers",
+  harnessCommitSessionWorkspaceTransfer: {
+    route: "harness_commit_session_workspace_transfer",
+    endpoint: "POST /v2/agents/sessions/{session_id}/workspace/transfers/{transfer_id}/commit",
+    mediaType: "application/json",
+    renamedKeys: ["transfer_id", "size_bytes"],
+    invoke: (bag) =>
+      harnessCommitSessionWorkspaceTransfer(config, {
+        sha256: bag.__body?.["sha256"],
+        sessionId: bag["session_id"],
+        transferId: bag["transfer_id"],
+      }),
+  },
+  harnessCreateSessionWorkspacePartUploadUrls: {
+    route: "harness_create_session_workspace_part_upload_urls",
+    endpoint:
+      "POST /v2/agents/sessions/{session_id}/workspace/transfers/{transfer_id}/part-upload-urls",
+    mediaType: "application/json",
+    renamedKeys: ["transfer_id", "part_urls", "expires_at"],
+    invoke: (bag) =>
+      harnessCreateSessionWorkspacePartUploadUrls(config, {
+        partNumbers: bag.__body?.["part_numbers"],
+        sessionId: bag["session_id"],
+        transferId: bag["transfer_id"],
+      }),
+  },
+  harnessCreateSessionWorkspaceUpload: {
+    route: "harness_create_session_workspace_upload",
+    endpoint: "POST /v2/agents/sessions/{session_id}/workspace/upload",
+    mediaType: "application/octet-stream",
+    renamedKeys: ["bytes_written"],
+    invoke: (bag) =>
+      harnessCreateSessionWorkspaceUpload(config, {
+        body: bag.__body,
+        sessionId: bag["session_id"],
+        path: bag["path"],
+        isArchive: bag["is_archive"],
+        xContentSha256: bag["X-Content-Sha256"],
+      }),
+  },
+  harnessGetSessionEvents: {
+    route: "harness_get_session_events",
+    endpoint: "GET /v2/agents/sessions/{session_id}/events",
     mediaType: null,
-    invoke: () => harnessListWebhookProviders(config, {}),
+    renamedKeys: [
+      "event_id",
+      "run_id",
+      "tenant_id",
+      "session_id",
+      "trace_parent",
+      "source_event_id",
+      "source_event_type",
+      "source_tenant_id",
+      "definition_id",
+      "revision_id",
+      "credential_binding_set_id",
+    ],
+    invoke: (bag) =>
+      harnessGetSessionEvents(config, {
+        sessionId: bag["session_id"],
+        replayOnly: bag["replay_only"],
+        replayFrom: bag["replay_from"],
+        cursor: bag["cursor"],
+        deviceId: bag["device_id"],
+        lastEventId: bag["Last-Event-ID"],
+        xDeviceUuid: bag["X-Device-UUID"],
+      }),
+  },
+  harnessGetSessionPortForward: {
+    route: "harness_get_session_port_forward",
+    endpoint: "GET /v2/agents/sessions/{session_id}/port-forward/{port}",
+    mediaType: null,
+    invoke: (bag) =>
+      harnessGetSessionPortForward(config, { sessionId: bag["session_id"], port: bag["port"] }),
+  },
+  harnessGetSessionIngress: {
+    route: "harness_get_session_ingress",
+    endpoint: "GET /v2/agents/sessions/{session_id}/ingress",
+    mediaType: null,
+    renamedKeys: ["ingress_url"],
+    invoke: (bag) => harnessGetSessionIngress(config, { sessionId: bag["session_id"] }),
+  },
+  harnessListTemplates: {
+    route: "harness_list_templates",
+    endpoint: "GET /v2/agents/templates",
+    mediaType: null,
+    renamedKeys: ["next_page_token"],
+    invoke: (bag) =>
+      harnessListTemplates(config, { pageSize: bag["page_size"], pageToken: bag["page_token"] }),
+  },
+  harnessCreateTemplate: {
+    route: "harness_create_template",
+    endpoint: "POST /v2/agents/templates",
+    mediaType: "application/json",
+    invoke: (bag) =>
+      harnessCreateTemplate(config, {
+        name: bag.__body?.["name"],
+        baseTemplate: bag.__body?.["base_template"],
+        sourceOciRef: bag.__body?.["source_oci_ref"],
+      }),
+  },
+  harnessGetTemplate: {
+    route: "harness_get_template",
+    endpoint: "GET /v2/agents/templates/{template_id}",
+    mediaType: null,
+    invoke: (bag) => harnessGetTemplate(config, { templateId: bag["template_id"] }),
+  },
+  harnessUpdateTemplate: {
+    route: "harness_update_template",
+    endpoint: "PUT /v2/agents/templates/{template_id}",
+    mediaType: "application/json",
+    invoke: (bag) =>
+      harnessUpdateTemplate(config, {
+        sourceOciRef: bag.__body?.["source_oci_ref"],
+        baseTemplate: bag.__body?.["base_template"],
+        templateId: bag["template_id"],
+      }),
+  },
+  harnessDeleteTemplate: {
+    route: "harness_delete_template",
+    endpoint: "DELETE /v2/agents/templates/{template_id}",
+    mediaType: null,
+    renamedKeys: ["template_id"],
+    invoke: (bag) => harnessDeleteTemplate(config, { templateId: bag["template_id"] }),
+  },
+  harnessListTemplateBuilds: {
+    route: "harness_list_template_builds",
+    endpoint: "GET /v2/agents/templates/{template_id}/builds",
+    mediaType: null,
+    renamedKeys: ["next_page_token"],
+    invoke: (bag) =>
+      harnessListTemplateBuilds(config, {
+        templateId: bag["template_id"],
+        pageSize: bag["page_size"],
+        pageToken: bag["page_token"],
+      }),
+  },
+  harnessGetTemplateBuild: {
+    route: "harness_get_template_build",
+    endpoint: "GET /v2/agents/templates/{template_id}/builds/{build_id}",
+    mediaType: null,
+    invoke: (bag) =>
+      harnessGetTemplateBuild(config, { templateId: bag["template_id"], buildId: bag["build_id"] }),
   },
 };
 
-test("harnessRuntime/harnessPostTriggerWebhook methods reach the mock server and decode its responses", async (t) => {
+test("harnessRuntime/harnessCancelSessionWorkspaceTransfer methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

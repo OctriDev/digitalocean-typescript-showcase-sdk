@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkMicrovm } from "./micro-vms-public-preview-shared";
 
-/**
- * Typed representation of the `MicrovmCreated` API schema.
- */
 export interface MicrovmCreated {
   /**
    * A MicroVM. All fields are set at creation. There is no update endpoint.

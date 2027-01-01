@@ -11,13 +11,8 @@ import {
   requireFields,
 } from "../response-checks";
 
-/**
- * Typed representation of the `PromError` API schema.
- */
 export interface PromError {
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "error"
    */
   status: "error" | (string & {});
@@ -48,13 +43,8 @@ export const checkPromError: ResponseCheck = (value, path) => {
   requireFields(value, path, ["status", "errorType", "error"]);
 };
 
-/**
- * Typed representation of the `PromMatrixData` API schema.
- */
 export interface PromMatrixData {
   /**
-   * Required enumerated value serialized in the `resultType` wire field.
-   *
    * @example "matrix"
    */
   resultType: "matrix" | (string & {});
@@ -73,9 +63,6 @@ export const checkPromMatrixData: ResponseCheck = (value, path) => {
   checkItems(value, path, "result", checkPromMatrixSample);
 };
 
-/**
- * Typed representation of the `PromMatrixSample` API schema.
- */
 export interface PromMatrixSample {
   /**
    * Metric labels as key/value pairs. By default, metric names in responses use Prometheus
@@ -85,9 +72,6 @@ export interface PromMatrixSample {
    * @example {"__name__":"do_droplets_cpu_time"}
    */
   metric: PromMetricLabels;
-  /**
-   * Required array value serialized in the `values` wire field.
-   */
   values: PromSample[];
   [key: string]: any;
 }
@@ -106,13 +90,8 @@ export const checkPromMatrixSample: ResponseCheck = (value, path) => {
  */
 export type PromMetricLabels = Record<string, string>;
 
-/**
- * Typed representation of the `PromQueryData` API schema.
- */
 export interface PromQueryData {
   /**
-   * Required enumerated value serialized in the `resultType` wire field.
-   *
    * @example "vector"
    */
   resultType: "vector" | "matrix" | "scalar" | "string" | (string & {});
@@ -143,19 +122,11 @@ export const checkPromQueryData: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `PromQueryRangeResponse` API schema.
- */
 export interface PromQueryRangeResponse {
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "success"
    */
   status: "success" | (string & {});
-  /**
-   * Required object value serialized in the `data` wire field.
-   */
   data: PromMatrixData;
   [key: string]: any;
 }
@@ -166,19 +137,11 @@ export const checkPromQueryRangeResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "data", checkPromMatrixData);
 };
 
-/**
- * Typed representation of the `PromQueryResponse` API schema.
- */
 export interface PromQueryResponse {
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "success"
    */
   status: "success" | (string & {});
-  /**
-   * Required object value serialized in the `data` wire field.
-   */
   data: PromQueryData;
   [key: string]: any;
 }
@@ -191,19 +154,11 @@ export const checkPromQueryResponse: ResponseCheck = (value, path) => {
 
 export type PromSample = (number | string)[];
 
-/**
- * Typed representation of the `PromSeriesResponse` API schema.
- */
 export interface PromSeriesResponse {
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "success"
    */
   status: "success" | (string & {});
-  /**
-   * Required array value serialized in the `data` wire field.
-   */
   data: PromMetricLabels[];
   [key: string]: any;
 }
@@ -213,19 +168,12 @@ export const checkPromSeriesResponse: ResponseCheck = (value, path) => {
   requireFields(value, path, ["status", "data"]);
 };
 
-/**
- * Typed representation of the `PromStringListResponse` API schema.
- */
 export interface PromStringListResponse {
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "success"
    */
   status: "success" | (string & {});
   /**
-   * Required array value serialized in the `data` wire field.
-   *
    * @example ["__name__","job","instance"]
    */
   data: string[];
@@ -237,9 +185,6 @@ export const checkPromStringListResponse: ResponseCheck = (value, path) => {
   requireFields(value, path, ["status", "data"]);
 };
 
-/**
- * Typed representation of the `PromVectorSample` API schema.
- */
 export interface PromVectorSample {
   /**
    * Metric labels as key/value pairs. By default, metric names in responses use Prometheus

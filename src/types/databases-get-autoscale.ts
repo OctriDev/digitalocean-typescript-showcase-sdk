@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkDatabaseAutoscaleParams } from "./databases-database-shared";
 
-/**
- * Typed representation of the `Autoscale` API schema.
- */
 export interface Autoscale {
   /**
    * Contains all autoscaling configuration for a database cluster

@@ -43,11 +43,11 @@ export function projectsList(
 ): SdkPromise<SdkResource<ProjectsList>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -55,7 +55,7 @@ export function projectsList(
         method: "GET",
         path: `/v2/projects`,
         operationId: "projectsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -65,14 +65,17 @@ export function projectsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkProjectsList), "ProjectsList") as ProjectsList,
+            fromWire(
+              checkResponse(response.data, checkProjectsList),
+              "ProjectsList",
+            ) as ProjectsList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -114,7 +117,7 @@ export function projectsCreate(
 
       validateLength("purpose", purpose, { max: 255 });
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 255 });
       }
 
@@ -122,7 +125,7 @@ export function projectsCreate(
         method: "POST",
         path: `/v2/projects`,
         operationId: "projectsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -135,10 +138,10 @@ export function projectsCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingProject") as ExistingProject),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingProject") as ExistingProject),
+        response.data,
       ),
   );
 }
@@ -158,21 +161,15 @@ export function projectsGetDefault(
         method: "GET",
         path: `/v2/projects/default`,
         operationId: "projectsGetDefault",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "DefaultProject") as DefaultProject),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "DefaultProject") as DefaultProject),
+        response.data,
       ),
   );
 }
@@ -230,13 +227,7 @@ export function projectsUpdateDefault(
         method: "PUT",
         path: `/v2/projects/default`,
         operationId: "projectsUpdateDefault",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -250,10 +241,10 @@ export function projectsUpdateDefault(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingProject") as ExistingProject),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingProject") as ExistingProject),
+        response.data,
       ),
   );
 }
@@ -274,22 +265,16 @@ export function projectsPatchDefault(
         method: "PATCH",
         path: `/v2/projects/default`,
         operationId: "projectsPatchDefault",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "ProjectRequest"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingProject") as ExistingProject),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingProject") as ExistingProject),
+        response.data,
       ),
   );
 }
@@ -318,22 +303,16 @@ export function projectsGet(
         method: "GET",
         path: `/v2/projects/${encodePathSegment(projectId, "project_id")}`,
         operationId: "projectsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingProject") as ExistingProject),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingProject") as ExistingProject),
+        response.data,
       ),
   );
 }
@@ -396,13 +375,7 @@ export function projectsUpdate(
         method: "PUT",
         path: `/v2/projects/${encodePathSegment(projectId, "project_id")}`,
         operationId: "projectsUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -416,10 +389,10 @@ export function projectsUpdate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingProject") as ExistingProject),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingProject") as ExistingProject),
+        response.data,
       ),
   );
 }
@@ -448,23 +421,17 @@ export function projectsPatch(
         method: "PATCH",
         path: `/v2/projects/${encodePathSegment(projectId, "project_id")}`,
         operationId: "projectsPatch",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "ProjectRequest"),
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingProject") as ExistingProject),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ExistingProject") as ExistingProject),
+        response.data,
       ),
   );
 }
@@ -496,14 +463,7 @@ export function projectsDelete(
         method: "DELETE",
         path: `/v2/projects/${encodePathSegment(projectId, "project_id")}`,
         operationId: "projectsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "412": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

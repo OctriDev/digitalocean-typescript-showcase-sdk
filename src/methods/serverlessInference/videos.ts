@@ -41,7 +41,7 @@ export function inferenceCreateVideo(
     async () => {
       validateLength("prompt", prompt, { min: 1 });
 
-      if (fps != null) {
+      if (fps !== undefined) {
         validateRange("fps", fps, { min: 1 });
       }
 
@@ -49,7 +49,7 @@ export function inferenceCreateVideo(
         method: "POST",
         path: `/v1/videos`,
         operationId: "inferenceCreateVideo",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -62,17 +62,17 @@ export function inferenceCreateVideo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVideoGeneration),
+              checkResponse(response.data, checkVideoGeneration),
               "VideoGeneration",
             ) as VideoGeneration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -99,28 +99,22 @@ export function inferenceGetVideo(
         method: "GET",
         path: `/v1/videos/${encodePathSegment(videoId, "video_id")}`,
         operationId: "inferenceGetVideo",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkVideoGeneration),
+              checkResponse(response.data, checkVideoGeneration),
               "VideoGeneration",
             ) as VideoGeneration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -147,13 +141,7 @@ export function inferenceGetVideoContent(
         method: "GET",
         path: `/v1/videos/${encodePathSegment(videoId, "video_id")}/content`,
         operationId: "inferenceGetVideoContent",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder,
         ...requestOptions,
         config,

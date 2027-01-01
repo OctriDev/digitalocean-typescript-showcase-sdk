@@ -3,7 +3,6 @@
 
 export * from "./load-balancers-list";
 export * from "./load-balancers-shared";
-export * from "./load-balancers-sticky-sessions";
 export * from "./load-balancers-get";
 export * from "./load-balancers-create";
 export * from "./load-balancers-update";

@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkRegion } from "./shared-region";
 
-/**
- * Typed representation of the `Action` API schema.
- */
 export interface Action {
   /**
    * A unique numeric ID that can be used to identify and reference an action.
@@ -53,9 +50,6 @@ export interface Action {
    * @example "droplet"
    */
   resourceType?: string;
-  /**
-   * Optional object value serialized in the `region` wire field.
-   */
   region?: Region;
   /**
    * A human-readable string that is used as a unique identifier for each region.
@@ -96,13 +90,7 @@ export interface ActionLink {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ActionResponse` API schema.
- */
 export interface ActionResponse {
-  /**
-   * Optional object value serialized in the `action` wire field.
-   */
   action?: Action;
   [key: string]: any;
 }

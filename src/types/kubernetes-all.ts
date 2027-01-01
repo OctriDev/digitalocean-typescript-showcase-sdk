@@ -29,13 +29,7 @@ export const checkAllClusters: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `AllNodePools` API schema.
- */
 export interface AllNodePools {
-  /**
-   * Optional array value serialized in the `node_pools` wire field.
-   */
   nodePools?: KubernetesNodePool[];
   [key: string]: any;
 }

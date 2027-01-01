@@ -51,11 +51,11 @@ export function snapshotsList(
 ): SdkPromise<SdkResource<SnapshotsResponse>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -63,7 +63,7 @@ export function snapshotsList(
         method: "GET",
         path: `/v2/snapshots`,
         operationId: "snapshotsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -74,17 +74,17 @@ export function snapshotsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSnapshotsResponse),
+              checkResponse(response.data, checkSnapshotsResponse),
               "SnapshotsResponse",
             ) as SnapshotsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -114,29 +114,22 @@ export function snapshotsGet(
         method: "GET",
         path: `/v2/snapshots/${encodePathSegment(snapshotId, "snapshot_id")}`,
         operationId: "snapshotsGet",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSnapshotsExisting),
+              checkResponse(response.data, checkSnapshotsExisting),
               "SnapshotsExisting",
             ) as SnapshotsExisting,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -166,14 +159,7 @@ export function snapshotsDelete(
         method: "DELETE",
         path: `/v2/snapshots/${encodePathSegment(snapshotId, "snapshot_id")}`,
         operationId: "snapshotsDelete",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

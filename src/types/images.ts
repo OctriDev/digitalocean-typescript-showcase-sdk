@@ -25,13 +25,7 @@ export const checkAllImages: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ExistingImage` API schema.
- */
 export interface ExistingImage {
-  /**
-   * Required object value serialized in the `image` wire field.
-   */
   image: Image;
   [key: string]: any;
 }
@@ -110,9 +104,6 @@ export type ImagesPostAccountTransferAccept = {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `ImagesPostAccountTransferCancel` API schema.
- */
 export interface ImagesPostAccountTransferCancel {
   /**
    * A unique number that used to identify and reference an image account transfer.
@@ -143,9 +134,6 @@ export type ImagesPostAccountTransferCreate =
       [key: string]: any;
     };
 
-/**
- * Typed representation of the `ImagesPostAccountTransferCreated` API schema.
- */
 export interface ImagesPostAccountTransferCreated {
   /**
    * A unique number that used to identify and reference an image account transfer.
@@ -156,9 +144,6 @@ export interface ImagesPostAccountTransferCreated {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ImagesPostAccountTransferDecline` API schema.
- */
 export interface ImagesPostAccountTransferDecline {
   /**
    * A unique number that used to identify and reference an image account transfer.
@@ -169,9 +154,6 @@ export interface ImagesPostAccountTransferDecline {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ImageUpdate` API schema.
- */
 export interface ImageUpdate {
   /**
    * The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
@@ -197,26 +179,14 @@ export interface ImageUpdate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `NewCustomImage` API schema.
- */
 export interface NewCustomImage {
-  /**
-   * Optional object value serialized in the `image` wire field.
-   */
   image?: Image;
   [key: string]: any;
 }
 
 export type TransferId = number;
 
-/**
- * Typed representation of the `UpdatedImage` API schema.
- */
 export interface UpdatedImage {
-  /**
-   * Required object value serialized in the `image` wire field.
-   */
   image: Image;
   [key: string]: any;
 }

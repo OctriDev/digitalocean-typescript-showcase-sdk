@@ -5,25 +5,16 @@
  * Resource Usage Description
  */
 export interface ApiResourceUsage {
-  /**
-   * Optional array value serialized in the `measurements` wire field.
-   */
   measurements?: ApiUsageMeasurement[];
   /**
-   * Optional `string` value serialized in the `resource_uuid` wire field.
-   *
    * @example "123e4567-e89b-12d3-a456-426614174000"
    */
   resourceUuid?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `start` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   start?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `stop` wire field.
-   *
    * @example "2023-01-01T00:00:00Z"
    */
   stop?: string;
@@ -35,14 +26,10 @@ export interface ApiResourceUsage {
  */
 export interface ApiUsageMeasurement {
   /**
-   * Optional `int64`-formatted value serialized in the `tokens` wire field.
-   *
    * @example 123
    */
   tokens?: number;
   /**
-   * Optional `string` value serialized in the `usage_type` wire field.
-   *
    * @example "example string"
    */
   usageType?: string;

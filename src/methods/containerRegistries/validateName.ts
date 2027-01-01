@@ -34,13 +34,7 @@ export function registriesValidateName(
         method: "POST",
         path: `/v2/registries/validate-name`,
         operationId: "registriesValidateName",
-        errors: {
-          "401": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

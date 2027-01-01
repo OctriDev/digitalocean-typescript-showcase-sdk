@@ -44,11 +44,11 @@ export function securityListScans(
 ): SdkPromise<SdkResource<Scans>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -56,13 +56,7 @@ export function securityListScans(
         method: "GET",
         path: `/v2/security/scans`,
         operationId: "securityListScans",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -72,10 +66,13 @@ export function securityListScans(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkScans), "Scans") as Scans),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkScans), "Scans") as Scans,
+        ),
+        response.data,
       ),
   );
 }
@@ -95,22 +92,15 @@ export function securityCreateScan(
         method: "POST",
         path: `/v2/security/scans`,
         operationId: "securityCreateScan",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ScanResponse") as ScanResponse),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ScanResponse") as ScanResponse),
+        response.data,
       ),
   );
 }
@@ -143,11 +133,11 @@ export function securityGetScan(
     async () => {
       validateUuid("scan_id", scanId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -155,13 +145,7 @@ export function securityGetScan(
         method: "GET",
         path: `/v2/security/scans/${encodePathSegment(scanId, "scan_id")}`,
         operationId: "securityGetScan",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -173,10 +157,10 @@ export function securityGetScan(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ScanResponse") as ScanResponse),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ScanResponse") as ScanResponse),
+        response.data,
       ),
   );
 }
@@ -205,11 +189,11 @@ export function securityGetLatestScan(
 ): SdkPromise<SdkResource<ScanResponse>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -217,13 +201,7 @@ export function securityGetLatestScan(
         method: "GET",
         path: `/v2/security/scans/latest`,
         operationId: "securityGetLatestScan",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -235,10 +213,10 @@ export function securityGetLatestScan(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ScanResponse") as ScanResponse),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ScanResponse") as ScanResponse),
+        response.data,
       ),
   );
 }
@@ -266,14 +244,7 @@ export function securityCreateScanRule(
         method: "POST",
         path: `/v2/security/scans/rules`,
         operationId: "securityCreateScanRule",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -314,11 +285,11 @@ export function securityListScanFindingAffectedResources(
 
       validateUuid("finding_uuid", findingUuid);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -326,13 +297,7 @@ export function securityListScanFindingAffectedResources(
         method: "GET",
         path: `/v2/security/scans/${encodePathSegment(scanId, "scan_id")}/findings/${encodePathSegment(findingUuid, "finding_uuid")}/affected_resources`,
         operationId: "securityListScanFindingAffectedResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -342,10 +307,13 @@ export function securityListScanFindingAffectedResources(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AffectedResources") as AffectedResources),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "AffectedResources") as AffectedResources,
+        ),
+        response.data,
       ),
   );
 }
@@ -370,11 +338,11 @@ export function securityListSettings(
 ): SdkPromise<SdkResource<Settings>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -382,13 +350,7 @@ export function securityListSettings(
         method: "GET",
         path: `/v2/security/settings`,
         operationId: "securityListSettings",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -398,10 +360,10 @@ export function securityListSettings(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "Settings") as Settings),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "Settings") as Settings),
+        response.data,
       ),
   );
 }
@@ -445,14 +407,7 @@ export function securityUpdateSettingsPlan(
         method: "PUT",
         path: `/v2/security/settings/plan`,
         operationId: "securityUpdateSettingsPlan",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -461,10 +416,10 @@ export function securityUpdateSettingsPlan(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "TierCoverage") as TierCoverage),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "TierCoverage") as TierCoverage),
+        response.data,
       ),
   );
 }
@@ -494,14 +449,7 @@ export function securityCreateSuppression(
         method: "POST",
         path: `/v2/security/settings/suppressions`,
         operationId: "securityCreateSuppression",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -511,13 +459,13 @@ export function securityCreateSuppression(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SuppressedResourceRoot") as SuppressedResourceRoot,
+          response,
+          () => fromWire(response.data, "SuppressedResourceRoot") as SuppressedResourceRoot,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -546,13 +494,7 @@ export function securityDeleteSuppression(
         method: "DELETE",
         path: `/v2/security/settings/suppressions/${encodePathSegment(suppressionUuid, "suppression_uuid")}`,
         operationId: "securityDeleteSuppression",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

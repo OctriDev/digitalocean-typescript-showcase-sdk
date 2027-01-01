@@ -15,9 +15,6 @@ import { checkRegion } from "./shared-region";
 
 import { checkSize } from "./shared";
 
-/**
- * Typed representation of the `Droplet` API schema.
- */
 export interface Droplet {
   /**
    * A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
@@ -113,9 +110,6 @@ export interface Droplet {
    * @example ["506f78a4-e098-11e5-ad9f-000f53306ae1"]
    */
   volumeIds: string[];
-  /**
-   * Required object value serialized in the `size` wire field.
-   */
   size: Size;
   /**
    * The unique slug identifier for the size of this Droplet.
@@ -131,19 +125,10 @@ export interface Droplet {
    * network it is.
    */
   networks: {
-    /**
-     * Optional array value serialized in the `v4` wire field.
-     */
     v4?: NetworkV4[];
-    /**
-     * Optional array value serialized in the `v6` wire field.
-     */
     v6?: NetworkV6[];
     [key: string]: any;
   };
-  /**
-   * Required object value serialized in the `region` wire field.
-   */
   region: Region;
   /**
    * An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
@@ -197,9 +182,6 @@ export const checkDroplet: ResponseCheck = (value, path) => {
   checkField(value, path, "region", checkRegion);
 };
 
-/**
- * Typed representation of the `DropletBackupPolicy` API schema.
- */
 export interface DropletBackupPolicy {
   /**
    * The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
@@ -255,9 +237,6 @@ export interface DropletBackupPolicyRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DropletNextBackupWindow` API schema.
- */
 export type DropletNextBackupWindow = {
   /**
    * A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.

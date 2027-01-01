@@ -29,19 +29,22 @@ export function appsListInstanceSizes(
         method: "GET",
         path: `/v2/apps/tiers/instance_sizes`,
         operationId: "appsListInstanceSizes",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "AppsListInstanceSizesResponse") as AppsListInstanceSizesResponse,
+            fromWire(
+              response.data,
+              "AppsListInstanceSizesResponse",
+            ) as AppsListInstanceSizesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -68,24 +71,19 @@ export function appsGetInstanceSize(
         method: "GET",
         path: `/v2/apps/tiers/instance_sizes/${encodePathSegment(slug, "slug")}`,
         operationId: "appsGetInstanceSize",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AppsGetInstanceSizeResponse") as AppsGetInstanceSizeResponse,
+          response,
+          () =>
+            fromWire(response.data, "AppsGetInstanceSizeResponse") as AppsGetInstanceSizeResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

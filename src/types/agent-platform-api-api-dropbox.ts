@@ -6,8 +6,6 @@
  */
 export interface ApiDropboxDataSource {
   /**
-   * Optional `string` value serialized in the `folder` wire field.
-   *
    * @example "example string"
    */
   folder?: string;
@@ -25,8 +23,6 @@ export interface ApiDropboxDataSource {
  */
 export interface ApiDropboxDataSourceDisplay {
   /**
-   * Optional `string` value serialized in the `folder` wire field.
-   *
    * @example "example string"
    */
   folder?: string;

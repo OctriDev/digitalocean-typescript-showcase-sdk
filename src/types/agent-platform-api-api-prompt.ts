@@ -6,9 +6,6 @@ import type {
   ApiEvaluationTraceSpan,
 } from "./agent-platform-api-api-evaluation";
 
-/**
- * Typed representation of the `ApiPrompt` API schema.
- */
 export interface ApiPrompt {
   /**
    * The evaluated trace spans.
@@ -21,8 +18,6 @@ export interface ApiPrompt {
    */
   groundTruth?: string;
   /**
-   * Optional `string` value serialized in the `input` wire field.
-   *
    * @example "example string"
    */
   input?: string;
@@ -33,8 +28,6 @@ export interface ApiPrompt {
    */
   inputTokens?: string;
   /**
-   * Optional `string` value serialized in the `output` wire field.
-   *
    * @example "example string"
    */
   output?: string;
@@ -67,9 +60,6 @@ export interface ApiPrompt {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiPromptChunk` API schema.
- */
 export interface ApiPromptChunk {
   /**
    * The usage percentage of the chunk.

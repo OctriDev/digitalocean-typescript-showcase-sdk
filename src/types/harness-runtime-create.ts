@@ -18,9 +18,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkSandboxTemplate } from "./harness-runtime-sandbox";
 
-/**
- * Typed representation of the `CreateCheckpointRequest` API schema.
- */
 export interface CreateCheckpointRequest {
   /**
    * Optional human-readable label stored on the checkpoint; "" if omitted.
@@ -47,8 +44,6 @@ export interface CreateCheckpointResponse {
  */
 export interface CreateCronConfig {
   /**
-   * Required `string` value serialized in the `cron_expr` wire field.
-   *
    * @example "0 9 * * 1-5"
    */
   cronExpr: string;
@@ -73,8 +68,6 @@ export interface CreateSessionConfigRequest {
    */
   name: string;
   /**
-   * Required `uuid`-formatted value serialized in the `config_id` wire field.
-   *
    * @example "11111111-2222-3333-4444-555555555555"
    */
   configId: string;
@@ -87,32 +80,17 @@ export interface CreateSessionConfigRequest {
   resumeOnTopoff?: boolean;
 }
 
-/**
- * Typed representation of the `CreateTemplateRequest` API schema.
- */
 export interface CreateTemplateRequest {
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: string;
   /**
    * Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes, coding-opencode, langgraph.
    */
   baseTemplate: string;
-  /**
-   * Required `string` value serialized in the `source_oci_ref` wire field.
-   */
   sourceOciRef: string;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CreateTemplateResponse` API schema.
- */
 export interface CreateTemplateResponse {
-  /**
-   * Optional object value serialized in the `template` wire field.
-   */
   template?: SandboxTemplate;
   [key: string]: any;
 }
@@ -179,9 +157,6 @@ export interface CreateTriggerRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CreateTriggerResponse` API schema.
- */
 export interface CreateTriggerResponse {
   /**
    * A single automation bound to exactly one agent/session (agent == session in v1). The nested

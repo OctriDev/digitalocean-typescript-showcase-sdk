@@ -28,12 +28,10 @@ export const checkAppLogDestinationDatadogSpec: ResponseCheck = (value, path) =>
 };
 
 /**
- * Typed representation of the `AppLogDestinationDefinition` API schema.
+ * Configurations for external logging.
  */
 export interface AppLogDestinationDefinition {
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "my_log_destination"
    */
   name: string;

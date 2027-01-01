@@ -10,9 +10,6 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkDedicatedInference } from "./dedicated-inference-shared";
 
-/**
- * Typed representation of the `DedicatedInferenceUpdateAccepted` API schema.
- */
 export interface DedicatedInferenceUpdateAccepted {
   /**
    * A Dedicated Inference instance.
@@ -26,9 +23,6 @@ export const checkDedicatedInferenceUpdateAccepted: ResponseCheck = (value, path
   checkField(value, path, "dedicated_inference", checkDedicatedInference);
 };
 
-/**
- * Typed representation of the `DedicatedInferenceUpdateRequestRequest` API schema.
- */
 export interface DedicatedInferenceUpdateRequestRequest {
   /**
    * Structured configuration for a Dedicated Inference deployment.

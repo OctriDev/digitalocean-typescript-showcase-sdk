@@ -3,9 +3,11 @@
 
 import type { ApiCodeSnippets } from "./agent-platform-api-api-genai-get-model-catalog-card";
 
-import type { ApiModelPricing, ApiModelProvider } from "./agent-platform-api-api-model-pricing";
-
-import type { ApiModelModalities } from "./agent-platform-api-api-model-shared";
+import type {
+  ApiModelModalities,
+  ApiModelPricing,
+  ApiModelProvider,
+} from "./agent-platform-api-api-model-shared";
 
 export type ApiModelBillingMode =
   | "MODEL_BILLING_MODE_UNSPECIFIED"
@@ -18,8 +20,6 @@ export type ApiModelBillingMode =
  */
 export interface ApiModelCatalogCard {
   /**
-   * Optional array value serialized in the `availability` wire field.
-   *
    * @example ["example string"]
    */
   availability?: string[];
@@ -34,8 +34,6 @@ export interface ApiModelCatalogCard {
    */
   benchmarkScore?: { [key: string]: unknown };
   /**
-   * Optional array value serialized in the `capabilities` wire field.
-   *
    * @example ["example string"]
    */
   capabilities?: string[];
@@ -92,14 +90,10 @@ export interface ApiModelCatalogCard {
    */
   modelId?: string;
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "\"Llama 3.1 70B\""
    */
   name?: string;
   /**
-   * Optional `float`-formatted value serialized in the `parameter_count` wire field.
-   *
    * @example 70
    */
   parameterCount?: number;
@@ -112,20 +106,14 @@ export interface ApiModelCatalogCard {
    */
   pricingDetail?: ApiModelPricingDetail;
   /**
-   * Optional enumerated value serialized in the `provider` wire field.
-   *
    * @example "MODEL_PROVIDER_DIGITALOCEAN"
    */
   provider?: ApiModelProvider;
   /**
-   * Optional `string` value serialized in the `short_description` wire field.
-   *
    * @example "\"Fast, efficient model for general tasks\""
    */
   shortDescription?: string;
   /**
-   * Optional `string` value serialized in the `type` wire field.
-   *
    * @example "\"text-to-text\""
    */
   type?: string;

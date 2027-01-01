@@ -35,7 +35,7 @@ export function monitoringGetLbDropletsHttpResponseTimeAvg(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`,
         operationId: "monitoringGetLbDropletsHttpResponseTimeAvg",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -45,10 +45,10 @@ export function monitoringGetLbDropletsHttpResponseTimeAvg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -80,7 +80,7 @@ export function monitoringGetLbDropletsHttpResponseTime50p(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`,
         operationId: "monitoringGetLbDropletsHttpResponseTime50p",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -90,10 +90,10 @@ export function monitoringGetLbDropletsHttpResponseTime50p(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -125,7 +125,7 @@ export function monitoringGetLbDropletsHttpResponseTime95p(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`,
         operationId: "monitoringGetLbDropletsHttpResponseTime95p",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -135,10 +135,10 @@ export function monitoringGetLbDropletsHttpResponseTime95p(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -170,7 +170,7 @@ export function monitoringGetLbDropletsHttpResponseTime99p(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`,
         operationId: "monitoringGetLbDropletsHttpResponseTime99p",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -180,10 +180,10 @@ export function monitoringGetLbDropletsHttpResponseTime99p(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -214,7 +214,7 @@ export function monitoringGetLbDropletsQueueSize(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_queue_size`,
         operationId: "monitoringGetLbDropletsQueueSize",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -224,10 +224,10 @@ export function monitoringGetLbDropletsQueueSize(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -258,7 +258,7 @@ export function monitoringGetLbDropletsHttpResponses(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_http_responses`,
         operationId: "monitoringGetLbDropletsHttpResponses",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -268,10 +268,10 @@ export function monitoringGetLbDropletsHttpResponses(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -302,7 +302,7 @@ export function monitoringGetLbDropletsConnections(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_connections`,
         operationId: "monitoringGetLbDropletsConnections",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -312,10 +312,10 @@ export function monitoringGetLbDropletsConnections(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -346,7 +346,7 @@ export function monitoringGetLbDropletsHealthChecks(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_health_checks`,
         operationId: "monitoringGetLbDropletsHealthChecks",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -356,10 +356,10 @@ export function monitoringGetLbDropletsHealthChecks(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -390,7 +390,7 @@ export function monitoringGetLbDropletsDowntime(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_downtime`,
         operationId: "monitoringGetLbDropletsDowntime",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -400,10 +400,10 @@ export function monitoringGetLbDropletsDowntime(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -434,7 +434,7 @@ export function monitoringGetDropletAutoscaleCurrentInstances(
         method: "GET",
         path: `/v2/monitoring/metrics/droplet_autoscale/current_instances`,
         operationId: "monitoringGetDropletAutoscaleCurrentInstances",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -444,10 +444,10 @@ export function monitoringGetDropletAutoscaleCurrentInstances(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -478,7 +478,7 @@ export function monitoringGetDropletAutoscaleTargetInstances(
         method: "GET",
         path: `/v2/monitoring/metrics/droplet_autoscale/target_instances`,
         operationId: "monitoringGetDropletAutoscaleTargetInstances",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -488,10 +488,10 @@ export function monitoringGetDropletAutoscaleTargetInstances(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -522,7 +522,7 @@ export function monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
         method: "GET",
         path: `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`,
         operationId: "monitoringGetDropletAutoscaleCurrentCpuUtilizationYml",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -532,10 +532,10 @@ export function monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -566,7 +566,7 @@ export function monitoringGetDropletAutoscaleTargetCpuUtilization(
         method: "GET",
         path: `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`,
         operationId: "monitoringGetDropletAutoscaleTargetCpuUtilization",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -576,10 +576,10 @@ export function monitoringGetDropletAutoscaleTargetCpuUtilization(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -611,7 +611,7 @@ export function monitoringGetDropletAutoscaleCurrentMemoryUtilization(
         method: "GET",
         path: `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`,
         operationId: "monitoringGetDropletAutoscaleCurrentMemoryUtilization",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -621,10 +621,10 @@ export function monitoringGetDropletAutoscaleCurrentMemoryUtilization(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -655,7 +655,7 @@ export function monitoringGetDropletAutoscaleTargetMemoryUtilization(
         method: "GET",
         path: `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`,
         operationId: "monitoringGetDropletAutoscaleTargetMemoryUtilization",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -665,10 +665,10 @@ export function monitoringGetDropletAutoscaleTargetMemoryUtilization(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -703,13 +703,7 @@ export function monitoringGetDatabaseMysqlCpuUsage(
         method: "GET",
         path: `/v2/monitoring/metrics/database/mysql/cpu_usage`,
         operationId: "monitoringGetDatabaseMysqlCpuUsage",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -721,10 +715,10 @@ export function monitoringGetDatabaseMysqlCpuUsage(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }

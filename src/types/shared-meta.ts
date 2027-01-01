@@ -3,13 +3,7 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `Meta` API schema.
- */
 export interface Meta {
-  /**
-   * Required API value serialized in the `meta` wire field.
-   */
   meta: MetaProperties & unknown;
   [key: string]: any;
 }

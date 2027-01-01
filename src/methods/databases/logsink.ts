@@ -54,25 +54,19 @@ export function databasesListLogsink(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/logsink`,
         operationId: "databasesListLogsink",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkLogsinks), "Logsinks") as Logsinks,
+          response,
+          () => fromWire(checkResponse(response.data, checkLogsinks), "Logsinks") as Logsinks,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -121,13 +115,7 @@ export function databasesCreateLogsink(
         method: "POST",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/logsink`,
         operationId: "databasesCreateLogsink",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -139,13 +127,13 @@ export function databasesCreateLogsink(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkLogsink), "Logsink") as Logsink,
+          response,
+          () => fromWire(checkResponse(response.data, checkLogsink), "Logsink") as Logsink,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -176,29 +164,23 @@ export function databasesGetLogsink(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/logsink/${encodePathSegment(logsinkId, "logsink_id")}`,
         operationId: "databasesGetLogsink",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkLogsinkSchema),
+              checkResponse(response.data, checkLogsinkSchema),
               "LogsinkSchema",
             ) as LogsinkSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -219,7 +201,6 @@ export type DatabasesUpdateLogsinkParams = LogsinkUpdate & {
  *
  * @param databaseClusterUuid - A unique identifier for a database cluster.
  * @param logsinkId - A unique identifier for a logsink of a database cluster
- * @param config_ - Required API value serialized in the `config` wire field.
  */
 export function databasesUpdateLogsink(
   config: ClientConfig,
@@ -234,13 +215,7 @@ export function databasesUpdateLogsink(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/logsink/${encodePathSegment(logsinkId, "logsink_id")}`,
         operationId: "databasesUpdateLogsink",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -280,13 +255,7 @@ export function databasesDeleteLogsink(
         method: "DELETE",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/logsink/${encodePathSegment(logsinkId, "logsink_id")}`,
         operationId: "databasesDeleteLogsink",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

@@ -16,9 +16,6 @@ import type { OpensearchConnectionRequest } from "./databases-opensearch";
 
 import type { SchemaRegistryConnectionRequest } from "./databases-schema";
 
-/**
- * Typed representation of the `DatabaseBackup` API schema.
- */
 export interface DatabaseBackup {
   /**
    * The name of an existing database cluster from which the backup will be restored.
@@ -35,9 +32,6 @@ export interface DatabaseBackup {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `DatabaseClusterRequest` API schema.
- */
 export interface DatabaseClusterRequest {
   /**
    * A unique, human-readable name referring to a database cluster.
@@ -111,25 +105,10 @@ export interface DatabaseClusterRequest {
    * The connection details for Schema Registry.
    */
   schemaRegistryConnection?: SchemaRegistryConnectionRequest & unknown;
-  /**
-   * Optional API value serialized in the `connection` wire field.
-   */
   connection?: DatabaseConnectionRequest & unknown;
-  /**
-   * Optional API value serialized in the `private_connection` wire field.
-   */
   privateConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `standby_connection` wire field.
-   */
   standbyConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `standby_private_connection` wire field.
-   */
   standbyPrivateConnection?: DatabaseConnection & unknown;
-  /**
-   * Optional API value serialized in the `maintenance_window` wire field.
-   */
   maintenanceWindow?: DatabaseMaintenanceWindowRequest & unknown;
   /**
    * The ID of the project that the database cluster is assigned to. If excluded when creating a new
@@ -139,9 +118,6 @@ export interface DatabaseClusterRequest {
    * @example "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
    */
   projectId?: string;
-  /**
-   * Optional array value serialized in the `rules` wire field.
-   */
   rules?: FirewallRuleRequest[];
   /**
    * Additional storage added to the cluster, in MiB. If null, no additional storage is added to the

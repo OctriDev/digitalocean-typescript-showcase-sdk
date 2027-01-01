@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `Account` API schema.
- */
 export interface Account {
   /**
    * The total number of Droplets current user or team may have active at one time.
@@ -91,13 +88,7 @@ export const checkAccount: ResponseCheck = (value, path) => {
   ]);
 };
 
-/**
- * Typed representation of the `AccountResponse` API schema.
- */
 export interface AccountResponse {
-  /**
-   * Optional object value serialized in the `account` wire field.
-   */
   account?: Account;
   [key: string]: any;
 }

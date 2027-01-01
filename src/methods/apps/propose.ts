@@ -37,7 +37,7 @@ export function appsValidateAppSpec(
         method: "POST",
         path: `/v2/apps/propose`,
         operationId: "appsValidateAppSpec",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -47,17 +47,17 @@ export function appsValidateAppSpec(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAppProposeResponse),
+              checkResponse(response.data, checkAppProposeResponse),
               "AppProposeResponse",
             ) as AppProposeResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

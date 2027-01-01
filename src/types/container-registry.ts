@@ -24,9 +24,6 @@ export const checkAllRepositories: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `RegistryCreate` API schema.
- */
 export interface RegistryCreate {
   /**
    * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
@@ -49,20 +46,11 @@ export interface RegistryCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `RegistryInfo` API schema.
- */
 export interface RegistryInfo {
-  /**
-   * Optional object value serialized in the `registry` wire field.
-   */
   registry?: Registry;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `RegistryRunGc` API schema.
- */
 export interface RegistryRunGc {
   /**
    * Type of the garbage collection to run against this registry
@@ -77,9 +65,6 @@ export interface RegistryRunGc {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `Repository` API schema.
- */
 export interface Repository {
   /**
    * The name of the container registry.
@@ -93,9 +78,6 @@ export interface Repository {
    * @example "repo-1"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `latest_tag` wire field.
-   */
   latestTag?: RepositoryTag;
   /**
    * The number of tags in the repository.

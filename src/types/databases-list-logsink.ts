@@ -7,13 +7,7 @@ import { type ResponseCheck, checkItems } from "../response-checks";
 
 import { checkLogsinkSchema } from "./databases-logsink";
 
-/**
- * Typed representation of the `Logsinks` API schema.
- */
 export interface Logsinks {
-  /**
-   * Optional array value serialized in the `sinks` wire field.
-   */
   sinks?: LogsinkSchema[];
   [key: string]: any;
 }

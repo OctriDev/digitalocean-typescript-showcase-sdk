@@ -23,6 +23,7 @@ import { SessionStatus } from "../../types/harness-runtime-session";
 import { CreateSessionConfigRequest } from "../../types/harness-runtime-create";
 import { ValidationResult } from "../../types/harness-runtime";
 import { SandboxSizesResponse } from "../../types/harness-runtime-sandbox";
+import { GetSessionResponse } from "../../types/harness-runtime-get";
 import { checkResponse } from "../../response-checks";
 import type { ClientConfig, RequestOptions, SdkPromise, SdkResource } from "../../client";
 import {
@@ -54,11 +55,11 @@ function _harnessListConfigs(
 ): SdkPromise<SdkResource<ListAgentConfigsResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 200 });
       }
 
-      if (search != null) {
+      if (search !== undefined) {
         validateLength("search", search, { max: 64 });
       }
 
@@ -66,13 +67,7 @@ function _harnessListConfigs(
         method: "GET",
         path: `/v2/agents/configs`,
         operationId: "harnessListConfigs",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -83,17 +78,17 @@ function _harnessListConfigs(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListAgentConfigsResponse),
+              checkResponse(response.data, checkListAgentConfigsResponse),
               "ListAgentConfigsResponse",
             ) as ListAgentConfigsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -123,8 +118,8 @@ export async function* harnessListConfigs(
     const _items = _page.configs ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -143,10 +138,10 @@ export async function* harnessListConfigsPages(
     );
     const _items = _page.configs ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -192,16 +187,7 @@ export function harnessCreateConfig(
         method: "POST",
         path: `/v2/agents/configs`,
         operationId: "harnessCreateConfig",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "409": "ApiError",
-          "413": "ApiError",
-          "415": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -212,17 +198,17 @@ export function harnessCreateConfig(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAgentConfigResponse),
+              checkResponse(response.data, checkAgentConfigResponse),
               "AgentConfigResponse",
             ) as AgentConfigResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -251,30 +237,23 @@ export function harnessGetConfig(
         method: "GET",
         path: `/v2/agents/configs/${encodePathSegment(configId, "config_id")}`,
         operationId: "harnessGetConfig",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAgentConfigResponse),
+              checkResponse(response.data, checkAgentConfigResponse),
               "AgentConfigResponse",
             ) as AgentConfigResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -303,15 +282,7 @@ export function harnessDeleteConfig(
         method: "DELETE",
         path: `/v2/agents/configs/${encodePathSegment(configId, "config_id")}`,
         operationId: "harnessDeleteConfig",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -357,17 +328,7 @@ export function harnessCreateConfigClone(
         method: "POST",
         path: `/v2/agents/configs/${encodePathSegment(configId, "config_id")}/clone`,
         operationId: "harnessCreateConfigClone",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "413": "ApiError",
-          "415": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -378,17 +339,17 @@ export function harnessCreateConfigClone(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAgentConfigResponse),
+              checkResponse(response.data, checkAgentConfigResponse),
               "AgentConfigResponse",
             ) as AgentConfigResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -421,7 +382,7 @@ function _harnessListConfigSessions(
     async () => {
       validateUuid("config_id", configId);
 
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 200 });
       }
 
@@ -429,14 +390,7 @@ function _harnessListConfigSessions(
         method: "GET",
         path: `/v2/agents/configs/${encodePathSegment(configId, "config_id")}/sessions`,
         operationId: "harnessListConfigSessions",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -447,17 +401,17 @@ function _harnessListConfigSessions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "DefinitionsListSessionsResponse",
             ) as DefinitionsListSessionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -492,8 +446,8 @@ export async function* harnessListConfigSessions(
     const _items = _page.sessions ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -512,10 +466,10 @@ export async function* harnessListConfigSessionsPages(
     );
     const _items = _page.sessions ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -537,11 +491,11 @@ function _harnessListSessions(
 ): SdkPromise<SdkResource<DefinitionsListSessionsResponse>> {
   return sdkPromise(
     async () => {
-      if (pageSize != null) {
+      if (pageSize !== undefined) {
         validateRange("page_size", pageSize, { min: 1, max: 200 });
       }
 
-      if (search != null) {
+      if (search !== undefined) {
         validateLength("search", search, { max: 64 });
       }
 
@@ -549,14 +503,7 @@ function _harnessListSessions(
         method: "GET",
         path: `/v2/agents/sessions`,
         operationId: "harnessListSessions",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -569,17 +516,17 @@ function _harnessListSessions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "DefinitionsListSessionsResponse",
             ) as DefinitionsListSessionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -627,8 +574,8 @@ export async function* harnessListSessions(
     const _items = _page.sessions ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPageToken;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPageToken ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -647,10 +594,10 @@ export async function* harnessListSessionsPages(
     );
     const _items = _page.sessions ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPageToken;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPageToken ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -687,8 +634,6 @@ export type HarnessCreateSessionParams = CreateSessionConfigRequest & {
  *
  * @param name - Session name, independent of the config name. Must satisfy the
  *   existing environment-spec metadata.name rules and must not be UUID-shaped.
- * @param configId - Required `uuid`-formatted value serialized in the
- *   `config_id` wire field.
  * @param openaiSessionId - OpenAI Agents API session id (sess_…) for adapter:
  *   codex-agentapi. doctl creates the OpenAI session before calling DO and passes
  *   the resulting id here; harness-api persists it for correlation. Empty/omitted
@@ -730,21 +675,7 @@ export function harnessCreateSession(
         method: "POST",
         path: `/v2/agents/sessions`,
         operationId: "harnessCreateSession",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "402": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "409": "ApiError",
-          "413": "ApiError",
-          "415": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          "501": "ApiError",
-          "503": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -763,17 +694,17 @@ export function harnessCreateSession(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "DefinitionsCreateSessionResponse",
             ) as DefinitionsCreateSessionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -805,9 +736,6 @@ export type HarnessValidateSessionPolicyParams = AgentManifest;
  *   version key (the endpoint owns the contract); required, with kind and spec,
  *   when authoring the legacy format.
  * @param kind - Must be "Agent".
- * @param metadata - Optional object value serialized in the `metadata` wire
- *   field.
- * @param spec - Optional object value serialized in the `spec` wire field.
  */
 export function harnessValidateSessionPolicy(
   config: ClientConfig,
@@ -820,14 +748,7 @@ export function harnessValidateSessionPolicy(
         method: "POST",
         path: `/v2/agents/sessions/policy/validate`,
         operationId: "harnessValidateSessionPolicy",
-        errors: {
-          "400": "ApiError",
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -840,7 +761,7 @@ export function harnessValidateSessionPolicy(
         contentType: "application/x-yaml",
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -863,24 +784,18 @@ export function harnessListSessionSandboxSizes(
         method: "GET",
         path: `/v2/agents/sessions/sandbox/sizes`,
         operationId: "harnessListSessionSandboxSizes",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SandboxSizesResponse") as SandboxSizesResponse,
+          response,
+          () => fromWire(response.data, "SandboxSizesResponse") as SandboxSizesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -910,15 +825,7 @@ export function harnessDeleteSession(
         method: "DELETE",
         path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}`,
         operationId: "harnessDeleteSession",
-        errors: {
-          "401": "ApiError",
-          "403": "ApiError",
-          "404": "ApiError",
-          "423": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         headers: {
@@ -928,5 +835,43 @@ export function harnessDeleteSession(
         config,
       }),
     () => undefined,
+  );
+}
+
+export type HarnessGetSessionError = ApiError;
+
+export interface HarnessGetSessionParams {
+  sessionId: string;
+}
+
+/**
+ * GetSession returns the current snapshot of a session.
+ *
+ * @param sessionId - The session UUID.
+ */
+export function harnessGetSession(
+  config: ClientConfig,
+  { sessionId }: HarnessGetSessionParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<GetSessionResponse>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<GetSessionResponse>({
+        method: "GET",
+        path: `/v2/agents/sessions/${encodePathSegment(sessionId, "session_id")}`,
+        operationId: "harnessGetSession",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "GetSessionResponse") as GetSessionResponse,
+        ),
+        response.data,
+      ),
   );
 }

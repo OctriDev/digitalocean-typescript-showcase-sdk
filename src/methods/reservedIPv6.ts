@@ -42,11 +42,11 @@ export function reservedIPv6List(
 ): SdkPromise<SdkResource<ReservedIPv6ListResponse>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -54,7 +54,7 @@ export function reservedIPv6List(
         method: "GET",
         path: `/v2/reserved_ipv6`,
         operationId: "reservedIPv6List",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -64,17 +64,17 @@ export function reservedIPv6List(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkReservedIPv6ListResponse),
+              checkResponse(response.data, checkReservedIPv6ListResponse),
               "ReservedIPv6ListResponse",
             ) as ReservedIPv6ListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -102,7 +102,7 @@ export function reservedIPv6Create(
         method: "POST",
         path: `/v2/reserved_ipv6`,
         operationId: "reservedIPv6Create",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -111,13 +111,13 @@ export function reservedIPv6Create(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ReservedIpv6CreateResponse") as ReservedIpv6CreateResponse,
+          response,
+          () => fromWire(response.data, "ReservedIpv6CreateResponse") as ReservedIpv6CreateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -144,24 +144,18 @@ export function reservedIPv6Get(
         method: "GET",
         path: `/v2/reserved_ipv6/${encodePathSegment(reservedIpv6, "reserved_ipv6")}`,
         operationId: "reservedIPv6Get",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ReservedIpv6Response") as ReservedIpv6Response,
+          response,
+          () => fromWire(response.data, "ReservedIpv6Response") as ReservedIpv6Response,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -190,14 +184,7 @@ export function reservedIPv6Delete(
         method: "DELETE",
         path: `/v2/reserved_ipv6/${encodePathSegment(reservedIpv6, "reserved_ipv6")}`,
         operationId: "reservedIPv6Delete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

@@ -8,59 +8,54 @@ import { type ResponseCheck, checkField } from "../response-checks";
 import { checkAppSpec } from "./apps-app-spec";
 
 /**
- * Typed representation of the `AppsDeployment` API schema.
+ * An app deployment
  */
 export interface AppsDeployment {
   /**
-   * Optional `string` value serialized in the `cause` wire field.
+   * What caused this deployment to be created
    *
    * @example "commit 9a4df0b pushed to github/digitalocean/sample-golang"
    */
   cause?: string;
   /**
-   * Optional `string` value serialized in the `cloned_from` wire field.
+   * The ID of a previous deployment that this deployment was cloned from
    *
    * @example "3aa4d20e-5527-4c00-b496-601fbd22520a"
    */
   clonedFrom?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
+   * The creation time of the deployment
    *
    * @example "2020-07-28T18:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `string` value serialized in the `id` wire field.
+   * The ID of the deployment
    *
    * @example "b6bdf840-2854-4f87-a36c-5f231c617c84"
    */
   id?: string;
   /**
-   * Optional array value serialized in the `jobs` wire field.
+   * Job components that are part of this deployment
    */
   jobs?: AppsDeploymentJob[];
   /**
-   * Optional array value serialized in the `functions` wire field.
+   * Functions components that are part of this deployment
    */
   functions?: AppsDeploymentFunctions[];
   /**
-   * Optional enumerated value serialized in the `phase` wire field.
-   *
    * @example "ACTIVE"
    */
   phase?: AppsDeploymentPhase;
   /**
-   * Optional `date-time`-formatted value serialized in the `phase_last_updated_at` wire field.
+   * When the deployment phase was last updated
    *
    * @example "0001-01-01T00:00:00Z"
    */
   phaseLastUpdatedAt?: string;
-  /**
-   * Optional object value serialized in the `progress` wire field.
-   */
   progress?: AppsDeploymentProgress;
   /**
-   * Optional array value serialized in the `services` wire field.
+   * Service components that are part of this deployment
    */
   services?: AppsDeploymentService[];
   /**
@@ -68,23 +63,23 @@ export interface AppsDeployment {
    */
   spec?: AppSpec;
   /**
-   * Optional array value serialized in the `static_sites` wire field.
+   * Static Site components that are part of this deployment
    */
   staticSites?: AppsDeploymentStaticSite[];
   /**
-   * Optional `string` value serialized in the `tier_slug` wire field.
+   * The current pricing tier slug of the deployment
    *
    * @example "basic"
    */
   tierSlug?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
+   * When the deployment was last updated
    *
    * @example "2020-07-28T18:00:00Z"
    */
   updatedAt?: string;
   /**
-   * Optional array value serialized in the `workers` wire field.
+   * Worker components that are part of this deployment
    */
   workers?: AppsDeploymentWorker[];
   [key: string]: any;
@@ -95,12 +90,9 @@ export const checkAppsDeployment: ResponseCheck = (value, path) => {
   checkField(value, path, "spec", checkAppSpec);
 };
 
-/**
- * Typed representation of the `AppsDeploymentFunctions` API schema.
- */
 export interface AppsDeploymentFunctions {
   /**
-   * Optional `string` value serialized in the `name` wire field.
+   * The name of this functions component
    *
    * @example "my-functions-component"
    */
@@ -120,18 +112,15 @@ export interface AppsDeploymentFunctions {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsDeploymentJob` API schema.
- */
 export interface AppsDeploymentJob {
   /**
-   * Optional `string` value serialized in the `name` wire field.
+   * The name of this job
    *
    * @example "migrate-db"
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `source_commit_hash` wire field.
+   * The commit hash of the repository that was used to build this job
    *
    * @example "54d4a727f457231062439895000d45437c7bb405"
    */
@@ -151,44 +140,41 @@ export type AppsDeploymentPhase =
   | "CANCELED"
   | (string & {});
 
-/**
- * Typed representation of the `AppsDeploymentProgress` API schema.
- */
 export interface AppsDeploymentProgress {
   /**
-   * Optional `int32`-formatted value serialized in the `error_steps` wire field.
+   * Number of unsuccessful steps
    *
    * @example 3
    */
   errorSteps?: number;
   /**
-   * Optional `int32`-formatted value serialized in the `pending_steps` wire field.
+   * Number of pending steps
    *
    * @example 2
    */
   pendingSteps?: number;
   /**
-   * Optional `int32`-formatted value serialized in the `running_steps` wire field.
+   * Number of currently running steps
    *
    * @example 2
    */
   runningSteps?: number;
   /**
-   * Optional array value serialized in the `steps` wire field.
+   * The deployment's steps
    */
   steps?: AppsDeploymentProgressStep[];
   /**
-   * Optional `int32`-formatted value serialized in the `success_steps` wire field.
+   * Number of successful steps
    *
    * @example 4
    */
   successSteps?: number;
   /**
-   * Optional array value serialized in the `summary_steps` wire field.
+   * A flattened summary of the steps
    */
   summarySteps?: AppsDeploymentProgressStep[];
   /**
-   * Optional `int32`-formatted value serialized in the `total_steps` wire field.
+   * Total number of steps
    *
    * @example 5
    */
@@ -197,17 +183,17 @@ export interface AppsDeploymentProgress {
 }
 
 /**
- * Typed representation of the `AppsDeploymentProgressStep` API schema.
+ * A step that is run as part of the deployment's lifecycle
  */
 export interface AppsDeploymentProgressStep {
   /**
-   * Optional `string` value serialized in the `component_name` wire field.
+   * The component name that this step is associated with
    *
    * @example "component"
    */
   componentName?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `ended_at` wire field.
+   * The end time of this step
    *
    * @example "2020-11-19T20:27:18Z"
    */
@@ -222,46 +208,38 @@ export interface AppsDeploymentProgressStep {
    */
   messageBase?: string;
   /**
-   * Optional `string` value serialized in the `name` wire field.
+   * The name of this step
    *
    * @example "example_step"
    */
   name?: string;
-  /**
-   * Optional object value serialized in the `reason` wire field.
-   */
   reason?: AppsDeploymentProgressStepReason;
   /**
-   * Optional `date-time`-formatted value serialized in the `started_at` wire field.
+   * The start time of this step
    *
    * @example "2020-11-19T20:27:18Z"
    */
   startedAt?: string;
   /**
-   * Optional enumerated value serialized in the `status` wire field.
-   *
    * @example "SUCCESS"
    */
   status?: AppsDeploymentProgressStepStatus;
   /**
-   * Optional array value serialized in the `steps` wire field.
+   * Child steps of this step
    */
   steps?: { [key: string]: unknown }[];
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsDeploymentProgressStepReason` API schema.
- */
 export interface AppsDeploymentProgressStepReason {
   /**
-   * Optional `string` value serialized in the `code` wire field.
+   * The error code
    *
    * @example "Title of Error"
    */
   code?: string;
   /**
-   * Optional `string` value serialized in the `message` wire field.
+   * The error message
    *
    * @example "This is an error"
    */
@@ -277,12 +255,9 @@ export type AppsDeploymentProgressStepStatus =
   | "SUCCESS"
   | (string & {});
 
-/**
- * Typed representation of the `AppsDeploymentResponse` API schema.
- */
 export interface AppsDeploymentResponse {
   /**
-   * Optional object value serialized in the `deployment` wire field.
+   * An app deployment
    */
   deployment?: AppsDeployment;
   [key: string]: any;
@@ -293,18 +268,15 @@ export const checkAppsDeploymentResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "deployment", checkAppsDeployment);
 };
 
-/**
- * Typed representation of the `AppsDeploymentService` API schema.
- */
 export interface AppsDeploymentService {
   /**
-   * Optional `string` value serialized in the `name` wire field.
+   * The name of this service
    *
    * @example "web"
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `source_commit_hash` wire field.
+   * The commit hash of the repository that was used to build this service
    *
    * @example "54d4a727f457231062439895000d45437c7bb405"
    */
@@ -312,18 +284,15 @@ export interface AppsDeploymentService {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsDeploymentStaticSite` API schema.
- */
 export interface AppsDeploymentStaticSite {
   /**
-   * Optional `string` value serialized in the `name` wire field.
+   * The name of this static site
    *
    * @example "web"
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `source_commit_hash` wire field.
+   * The commit hash of the repository that was used to build this static site
    *
    * @example "54d4a727f457231062439895000d45437c7bb405"
    */
@@ -331,18 +300,15 @@ export interface AppsDeploymentStaticSite {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `AppsDeploymentWorker` API schema.
- */
 export interface AppsDeploymentWorker {
   /**
-   * Optional `string` value serialized in the `name` wire field.
+   * The name of this worker
    *
    * @example "queue-runner"
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `source_commit_hash` wire field.
+   * The commit hash of the repository that was used to build this worker
    *
    * @example "54d4a727f457231062439895000d45437c7bb405"
    */

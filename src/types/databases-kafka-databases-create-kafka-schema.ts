@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `KafkaSchema` API schema.
- */
 export interface KafkaSchema {
   /**
    * The id for schema.

@@ -48,11 +48,11 @@ export function vpcPeeringsList(
 ): SdkPromise<SdkResource<AllVpcPeerings>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -60,13 +60,7 @@ export function vpcPeeringsList(
         method: "GET",
         path: `/v2/vpc_peerings`,
         operationId: "vpcPeeringsList",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -77,17 +71,17 @@ export function vpcPeeringsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllVpcPeerings),
+              checkResponse(response.data, checkAllVpcPeerings),
               "AllVpcPeerings",
             ) as AllVpcPeerings,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -112,19 +106,19 @@ export function vpcPeeringsCreate(
         method: "POST",
         path: `/v2/vpc_peerings`,
         operationId: "vpcPeeringsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "vpcPeerings_create body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ProvisioningVpcPeering") as ProvisioningVpcPeering,
+          response,
+          () => fromWire(response.data, "ProvisioningVpcPeering") as ProvisioningVpcPeering,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -153,22 +147,16 @@ export function vpcPeeringsGet(
         method: "GET",
         path: `/v2/vpc_peerings/${encodePathSegment(vpcPeeringId, "vpc_peering_id")}`,
         operationId: "vpcPeeringsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ActiveVpcPeering") as ActiveVpcPeering),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ActiveVpcPeering") as ActiveVpcPeering),
+        response.data,
       ),
   );
 }
@@ -203,13 +191,7 @@ export function vpcPeeringsPatch(
         method: "PATCH",
         path: `/v2/vpc_peerings/${encodePathSegment(vpcPeeringId, "vpc_peering_id")}`,
         operationId: "vpcPeeringsPatch",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -219,10 +201,10 @@ export function vpcPeeringsPatch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ActiveVpcPeering") as ActiveVpcPeering),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ActiveVpcPeering") as ActiveVpcPeering),
+        response.data,
       ),
   );
 }
@@ -251,22 +233,19 @@ export function vpcPeeringsDelete(
         method: "DELETE",
         path: `/v2/vpc_peerings/${encodePathSegment(vpcPeeringId, "vpc_peering_id")}`,
         operationId: "vpcPeeringsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "DeletingVpcPeering") as DeletingVpcPeering),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "DeletingVpcPeering") as DeletingVpcPeering,
+        ),
+        response.data,
       ),
   );
 }

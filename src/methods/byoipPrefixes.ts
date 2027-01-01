@@ -50,13 +50,7 @@ export function byoipPrefixesCreate(
         method: "POST",
         path: `/v2/byoip_prefixes`,
         operationId: "byoipPrefixesCreate",
-        errors: {
-          "401": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -67,7 +61,7 @@ export function byoipPrefixesCreate(
         },
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -91,11 +85,11 @@ export function byoipPrefixesList(
 ): SdkPromise<SdkResource<ByoipPrefixList>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -103,7 +97,7 @@ export function byoipPrefixesList(
         method: "GET",
         path: `/v2/byoip_prefixes`,
         operationId: "byoipPrefixesList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -113,17 +107,17 @@ export function byoipPrefixesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkByoipPrefixList),
+              checkResponse(response.data, checkByoipPrefixList),
               "ByoipPrefixList",
             ) as ByoipPrefixList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -152,23 +146,16 @@ export function byoipPrefixesGet(
         method: "GET",
         path: `/v2/byoip_prefixes/${encodePathSegment(byoipPrefixUuid, "byoip_prefix_uuid")}`,
         operationId: "byoipPrefixesGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ByoipPrefixGet") as ByoipPrefixGet),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "ByoipPrefixGet") as ByoipPrefixGet),
+        response.data,
       ),
   );
 }
@@ -200,14 +187,7 @@ export function byoipPrefixesDelete(
         method: "DELETE",
         path: `/v2/byoip_prefixes/${encodePathSegment(byoipPrefixUuid, "byoip_prefix_uuid")}`,
         operationId: "byoipPrefixesDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -244,14 +224,7 @@ export function byoipPrefixesPatch(
         method: "PATCH",
         path: `/v2/byoip_prefixes/${encodePathSegment(byoipPrefixUuid, "byoip_prefix_uuid")}`,
         operationId: "byoipPrefixesPatch",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -261,13 +234,13 @@ export function byoipPrefixesPatch(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ByoipPrefixUpdateResponse") as ByoipPrefixUpdateResponse,
+          response,
+          () => fromWire(response.data, "ByoipPrefixUpdateResponse") as ByoipPrefixUpdateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -298,11 +271,11 @@ export function byoipPrefixesListResources(
     async () => {
       validateUuid("byoip_prefix_uuid", byoipPrefixUuid);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -310,13 +283,7 @@ export function byoipPrefixesListResources(
         method: "GET",
         path: `/v2/byoip_prefixes/${encodePathSegment(byoipPrefixUuid, "byoip_prefix_uuid")}/ips`,
         operationId: "byoipPrefixesListResources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -326,17 +293,17 @@ export function byoipPrefixesListResources(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkByoipPrefixListResources),
+              checkResponse(response.data, checkByoipPrefixListResources),
               "ByoipPrefixListResources",
             ) as ByoipPrefixListResources,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

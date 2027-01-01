@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `Backup` API schema.
- */
 export interface Backup {
   /**
    * A time value given in ISO8601 combined date and time format at which the backup was created.

@@ -95,11 +95,11 @@ export function inferenceCreateMessages(
 
       validateItems("messages", messages, { min: 1 });
 
-      if (temperature != null) {
+      if (temperature !== undefined && temperature !== null) {
         validateRange("temperature", temperature, { min: 0, max: 1 });
       }
 
-      if (topK != null) {
+      if (topK !== undefined && topK !== null) {
         validateRange("top_k", topK, { min: 0 });
       }
 
@@ -137,17 +137,17 @@ export function inferenceCreateMessages(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMessagesCreateResponse),
+              checkResponse(response.data, checkMessagesCreateResponse),
               "MessagesCreateResponse",
             ) as MessagesCreateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -258,6 +258,7 @@ export async function* inferenceCreateMessagesStream(
       stream: true,
     },
     config,
+    errorFrames: true,
     accept: "text/event-stream",
   })) {
     if ((_ev.data as unknown) === "[DONE]") return;

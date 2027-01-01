@@ -22,22 +22,22 @@ export function accountGet(
         method: "GET",
         path: `/v2/account`,
         operationId: "accountGet",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAccountResponse),
+              checkResponse(response.data, checkAccountResponse),
               "AccountResponse",
             ) as AccountResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

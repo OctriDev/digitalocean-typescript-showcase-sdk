@@ -3,13 +3,7 @@
 
 import type { DatabaseMetricsCredentials } from "./databases-database-shared";
 
-/**
- * Typed representation of the `DatabaseMetricsAuth` API schema.
- */
 export interface DatabaseMetricsAuth {
-  /**
-   * Optional object value serialized in the `credentials` wire field.
-   */
   credentials?: DatabaseMetricsCredentials;
   [key: string]: any;
 }

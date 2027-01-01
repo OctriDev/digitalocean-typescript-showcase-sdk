@@ -33,7 +33,7 @@ export function monitoringGetLbFrontendCpuUtilization(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`,
         operationId: "monitoringGetLbFrontendCpuUtilization",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -43,10 +43,10 @@ export function monitoringGetLbFrontendCpuUtilization(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -79,7 +79,7 @@ export function monitoringGetLbFrontendFirewallDroppedBytes(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`,
         operationId: "monitoringGetLbFrontendFirewallDroppedBytes",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -89,10 +89,10 @@ export function monitoringGetLbFrontendFirewallDroppedBytes(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -125,7 +125,7 @@ export function monitoringGetLbFrontendFirewallDroppedPackets(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`,
         operationId: "monitoringGetLbFrontendFirewallDroppedPackets",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -135,10 +135,10 @@ export function monitoringGetLbFrontendFirewallDroppedPackets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -169,7 +169,7 @@ export function monitoringGetLbFrontendHttpResponses(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_http_responses`,
         operationId: "monitoringGetLbFrontendHttpResponses",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -179,10 +179,10 @@ export function monitoringGetLbFrontendHttpResponses(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -213,7 +213,7 @@ export function monitoringGetLbFrontendHttpRequestsPerSecond(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`,
         operationId: "monitoringGetLbFrontendHttpRequestsPerSecond",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -223,10 +223,10 @@ export function monitoringGetLbFrontendHttpRequestsPerSecond(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -258,7 +258,7 @@ export function monitoringGetLbFrontendNetworkThroughputHttp(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`,
         operationId: "monitoringGetLbFrontendNetworkThroughputHttp",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -268,10 +268,10 @@ export function monitoringGetLbFrontendNetworkThroughputHttp(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -302,7 +302,7 @@ export function monitoringGetLbFrontendNetworkThroughputUdp(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`,
         operationId: "monitoringGetLbFrontendNetworkThroughputUdp",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -312,10 +312,10 @@ export function monitoringGetLbFrontendNetworkThroughputUdp(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -346,7 +346,7 @@ export function monitoringGetLbFrontendNetworkThroughputTcp(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`,
         operationId: "monitoringGetLbFrontendNetworkThroughputTcp",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -356,10 +356,10 @@ export function monitoringGetLbFrontendNetworkThroughputTcp(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -391,7 +391,7 @@ export function monitoringGetLbFrontendNlbTcpNetworkThroughput(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`,
         operationId: "monitoringGetLbFrontendNlbTcpNetworkThroughput",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -401,10 +401,10 @@ export function monitoringGetLbFrontendNlbTcpNetworkThroughput(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -436,7 +436,7 @@ export function monitoringGetLbFrontendNlbUdpNetworkThroughput(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`,
         operationId: "monitoringGetLbFrontendNlbUdpNetworkThroughput",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -446,10 +446,10 @@ export function monitoringGetLbFrontendNlbUdpNetworkThroughput(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -480,7 +480,7 @@ export function monitoringGetLbFrontendTlsConnectionsCurrent(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`,
         operationId: "monitoringGetLbFrontendTlsConnectionsCurrent",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -490,10 +490,10 @@ export function monitoringGetLbFrontendTlsConnectionsCurrent(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -524,7 +524,7 @@ export function monitoringGetLbFrontendTlsConnectionsLimit(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`,
         operationId: "monitoringGetLbFrontendTlsConnectionsLimit",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -534,10 +534,10 @@ export function monitoringGetLbFrontendTlsConnectionsLimit(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -570,7 +570,7 @@ export function monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`,
         operationId: "monitoringGetLbFrontendTlsConnectionsExceedingRateLimit",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -580,10 +580,10 @@ export function monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -615,7 +615,7 @@ export function monitoringGetLbDropletsHttpSessionDurationAvg(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`,
         operationId: "monitoringGetLbDropletsHttpSessionDurationAvg",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -625,10 +625,10 @@ export function monitoringGetLbDropletsHttpSessionDurationAvg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -660,7 +660,7 @@ export function monitoringGetLbDropletsHttpSessionDuration50p(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`,
         operationId: "monitoringGetLbDropletsHttpSessionDuration50p",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -670,10 +670,10 @@ export function monitoringGetLbDropletsHttpSessionDuration50p(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }
@@ -705,7 +705,7 @@ export function monitoringGetLbDropletsHttpSessionDuration95p(
         method: "GET",
         path: `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`,
         operationId: "monitoringGetLbDropletsHttpSessionDuration95p",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -715,10 +715,10 @@ export function monitoringGetLbDropletsHttpSessionDuration95p(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkMetrics)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkMetrics)),
+        response.data,
       ),
   );
 }

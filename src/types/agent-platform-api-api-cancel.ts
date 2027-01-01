@@ -31,9 +31,6 @@ export interface ApiCancelKnowledgeBaseIndexingJobOutput {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiCancelModelEvaluationRunInputPublic` API schema.
- */
 export interface ApiCancelModelEvaluationRunInputPublic {
   /**
    * UUID of the model evaluation run to cancel. Returned by `CreateModelEvaluationRun`
@@ -47,9 +44,6 @@ export interface ApiCancelModelEvaluationRunInputPublic {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiCancelModelEvaluationRunOutput` API schema.
- */
 export interface ApiCancelModelEvaluationRunOutput {
   /**
    * Model Evaluation Run Summary - lightweight view used in run history list.

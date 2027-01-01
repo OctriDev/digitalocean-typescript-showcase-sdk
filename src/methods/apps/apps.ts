@@ -44,11 +44,11 @@ export function appsList(
 ): SdkPromise<SdkResource<AppsResponse>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
@@ -56,7 +56,7 @@ export function appsList(
         method: "GET",
         path: `/v2/apps`,
         operationId: "appsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -67,14 +67,17 @@ export function appsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkAppsResponse), "AppsResponse") as AppsResponse,
+            fromWire(
+              checkResponse(response.data, checkAppsResponse),
+              "AppsResponse",
+            ) as AppsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -109,7 +112,7 @@ export function appsCreate(
         method: "POST",
         path: `/v2/apps`,
         operationId: "appsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         headers: { ...serializeHeaders({ Accept: accept }), ...requestOptions?.headers },
@@ -120,13 +123,14 @@ export function appsCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAppResponse), "AppResponse") as AppResponse,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkAppResponse), "AppResponse") as AppResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -155,18 +159,12 @@ export function appsDelete(
         method: "DELETE",
         path: `/v2/apps/${encodePathSegment(id, "id")}`,
         operationId: "appsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -196,13 +194,7 @@ export function appsGet(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(id, "id")}`,
         operationId: "appsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -210,13 +202,14 @@ export function appsGet(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAppResponse), "AppResponse") as AppResponse,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkAppResponse), "AppResponse") as AppResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -251,13 +244,7 @@ export function appsUpdate(
         method: "PUT",
         path: `/v2/apps/${encodePathSegment(id, "id")}`,
         operationId: "appsUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -267,13 +254,14 @@ export function appsUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAppResponse), "AppResponse") as AppResponse,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkAppResponse), "AppResponse") as AppResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

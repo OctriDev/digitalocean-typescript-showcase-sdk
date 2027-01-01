@@ -18,14 +18,10 @@ export interface ApiPerEpochResultSummary {
    */
   epoch?: number;
   /**
-   * Optional `double`-formatted value serialized in the `overall_score_percent` wire field.
-   *
    * @example 123
    */
   overallScorePercent?: number;
   /**
-   * Optional `int64`-formatted value serialized in the `rows_scored` wire field.
-   *
    * @example 123
    */
   rowsScored?: number;

@@ -33,15 +33,18 @@ export function registriesList(
         method: "GET",
         path: `/v2/registries`,
         operationId: "registriesList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AllRegistriesInfo") as AllRegistriesInfo),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "AllRegistriesInfo") as AllRegistriesInfo,
+        ),
+        response.data,
       ),
   );
 }
@@ -77,13 +80,7 @@ export function registriesCreate(
         method: "POST",
         path: `/v2/registries`,
         operationId: "registriesCreate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -95,10 +92,13 @@ export function registriesCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "MultiregistryInfo") as MultiregistryInfo),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "MultiregistryInfo") as MultiregistryInfo,
+        ),
+        response.data,
       ),
   );
 }
@@ -125,21 +125,18 @@ export function registriesGet(
         method: "GET",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}`,
         operationId: "registriesGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "MultiregistryInfo") as MultiregistryInfo),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "MultiregistryInfo") as MultiregistryInfo,
+        ),
+        response.data,
       ),
   );
 }
@@ -166,13 +163,7 @@ export function registriesDelete(
         method: "DELETE",
         path: `/v2/registries/${encodePathSegment(registryName, "registry_name")}`,
         operationId: "registriesDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

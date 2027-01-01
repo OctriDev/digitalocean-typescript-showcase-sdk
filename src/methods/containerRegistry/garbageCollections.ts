@@ -41,11 +41,11 @@ export function registryListGarbageCollections(
 ): SdkPromise<SdkResource<GarbageCollections>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -53,13 +53,7 @@ export function registryListGarbageCollections(
         method: "GET",
         path: `/v2/registry/${encodePathSegment(registryName, "registry_name")}/garbage-collections`,
         operationId: "registryListGarbageCollections",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -69,10 +63,13 @@ export function registryListGarbageCollections(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "GarbageCollections") as GarbageCollections),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "GarbageCollections") as GarbageCollections,
+        ),
+        response.data,
       ),
   );
 }

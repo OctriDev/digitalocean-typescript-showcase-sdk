@@ -27,9 +27,6 @@ export const checkCreateTeam: ResponseCheck = (value, path) => {
   requireFields(value, path, ["uuid", "name"]);
 };
 
-/**
- * Typed representation of the `CreateTeamRequest` API schema.
- */
 export interface CreateTeamRequest {
   /**
    * The human-readable name for the team to create.
@@ -46,9 +43,6 @@ export interface CreateTeamRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CreateTeamResponse` API schema.
- */
 export interface CreateTeamResponse {
   /**
    * The team resource returned when a team is created in an organization.
@@ -69,13 +63,7 @@ export const checkCreateTeamResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "team", checkCreateTeam);
 };
 
-/**
- * Typed representation of the `ListTeams` API schema.
- */
 export interface ListTeams {
-  /**
-   * Required array value serialized in the `teams` wire field.
-   */
   teams: OrganizationTeam[];
   [key: string]: any;
 }

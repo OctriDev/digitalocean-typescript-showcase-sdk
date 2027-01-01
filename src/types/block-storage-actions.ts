@@ -22,9 +22,6 @@ export type VolumeAction = {
    * @example "attach_volume"
    */
   type?: string;
-  /**
-   * Optional `integer` value serialized in the `resource_id` wire field.
-   */
   resourceId?: number | null;
   [key: string]: any;
 } & Action;
@@ -52,9 +49,6 @@ export type VolumeActionPostAttach = VolumeActionPostBase & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `VolumeActionPostBase` API schema.
- */
 export interface VolumeActionPostBase {
   /**
    * The volume action to initiate.
@@ -89,13 +83,7 @@ export type VolumeActionPostResize = VolumeActionPostBase & {
   [key: string]: any;
 };
 
-/**
- * Typed representation of the `VolumeActionResponse` API schema.
- */
 export interface VolumeActionResponse {
-  /**
-   * Optional object value serialized in the `action` wire field.
-   */
   action?: VolumeAction;
   [key: string]: any;
 }

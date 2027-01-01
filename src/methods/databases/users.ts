@@ -52,22 +52,19 @@ export function databasesListUsers(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/users`,
         operationId: "databasesListUsers",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkUsers), "Users") as Users),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkUsers), "Users") as Users,
+        ),
+        response.data,
       ),
   );
 }
@@ -120,27 +117,24 @@ export function databasesAddUser(
         method: "POST",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/users`,
         operationId: "databasesAddUser",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "databases_add_user body"),
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkUserResponse), "UserResponse") as UserResponse,
+            fromWire(
+              checkResponse(response.data, checkUserResponse),
+              "UserResponse",
+            ) as UserResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -179,26 +173,23 @@ export function databasesGetUser(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/users/${encodePathSegment(username, "username")}`,
         operationId: "databasesGetUser",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkUserResponse), "UserResponse") as UserResponse,
+            fromWire(
+              checkResponse(response.data, checkUserResponse),
+              "UserResponse",
+            ) as UserResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -232,13 +223,7 @@ export function databasesDeleteUser(
         method: "DELETE",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/users/${encodePathSegment(username, "username")}`,
         operationId: "databasesDeleteUser",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -310,28 +295,24 @@ export function databasesUpdateUser(
         method: "PUT",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/users/${encodePathSegment(username, "username")}`,
         operationId: "databasesUpdateUser",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "422": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "databases_update_user body"),
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkUserResponse), "UserResponse") as UserResponse,
+            fromWire(
+              checkResponse(response.data, checkUserResponse),
+              "UserResponse",
+            ) as UserResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -372,13 +353,7 @@ export function databasesResetAuth(
         method: "POST",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}/users/${encodePathSegment(username, "username")}/reset_auth`,
         operationId: "databasesResetAuth",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -388,14 +363,17 @@ export function databasesResetAuth(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkUserResponse), "UserResponse") as UserResponse,
+            fromWire(
+              checkResponse(response.data, checkUserResponse),
+              "UserResponse",
+            ) as UserResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -3,13 +3,7 @@
 
 import type { ApiIndexedDataSource } from "./agent-platform-api-api-indexed";
 
-/**
- * Typed representation of the `ApiListIndexingJobDataSourcesOutput` API schema.
- */
 export interface ApiListIndexingJobDataSourcesOutput {
-  /**
-   * Optional array value serialized in the `indexed_data_sources` wire field.
-   */
   indexedDataSources?: ApiIndexedDataSource[];
   [key: string]: any;
 }

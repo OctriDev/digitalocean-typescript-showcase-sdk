@@ -3,7 +3,7 @@
 
 import type { ApiFilePresignedUrlResponse } from "./agent-platform-api-api-file";
 
-import type { ApiPresignedUrlFile } from "./agent-platform-api-api-llm-span";
+import type { ApiPresignedUrlFile } from "./agent-platform-api-api-meta";
 
 /**
  * Request for pre-signed URL's to upload files for KB Data Sources

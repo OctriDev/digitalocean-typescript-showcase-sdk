@@ -67,11 +67,11 @@ export function domainsListRecords(
 ): SdkPromise<SdkResource<AllDomainRecordsResponse>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -79,13 +79,7 @@ export function domainsListRecords(
         method: "GET",
         path: `/v2/domains/${encodePathSegment(domainName, "domain_name")}/records`,
         operationId: "domainsListRecords",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -97,17 +91,17 @@ export function domainsListRecords(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllDomainRecordsResponse),
+              checkResponse(response.data, checkAllDomainRecordsResponse),
               "AllDomainRecordsResponse",
             ) as AllDomainRecordsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -150,29 +144,23 @@ export function domainsCreateRecord(
         method: "POST",
         path: `/v2/domains/${encodePathSegment(domainName, "domain_name")}/records`,
         operationId: "domainsCreateRecord",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "domains_create_record body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCreatedDomainRecord),
+              checkResponse(response.data, checkCreatedDomainRecord),
               "CreatedDomainRecord",
             ) as CreatedDomainRecord,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -201,28 +189,22 @@ export function domainsGetRecord(
         method: "GET",
         path: `/v2/domains/${encodePathSegment(domainName, "domain_name")}/records/${encodePathSegment(domainRecordId, "domain_record_id")}`,
         operationId: "domainsGetRecord",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDomainRecordResponse),
+              checkResponse(response.data, checkDomainRecordResponse),
               "DomainRecordResponse",
             ) as DomainRecordResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -282,13 +264,7 @@ export function domainsPatchRecord(
         method: "PATCH",
         path: `/v2/domains/${encodePathSegment(domainName, "domain_name")}/records/${encodePathSegment(domainRecordId, "domain_record_id")}`,
         operationId: "domainsPatchRecord",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -305,17 +281,17 @@ export function domainsPatchRecord(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDomainRecordResponse),
+              checkResponse(response.data, checkDomainRecordResponse),
               "DomainRecordResponse",
             ) as DomainRecordResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -375,13 +351,7 @@ export function domainsUpdateRecord(
         method: "PUT",
         path: `/v2/domains/${encodePathSegment(domainName, "domain_name")}/records/${encodePathSegment(domainRecordId, "domain_record_id")}`,
         operationId: "domainsUpdateRecord",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -398,17 +368,17 @@ export function domainsUpdateRecord(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDomainRecordResponse),
+              checkResponse(response.data, checkDomainRecordResponse),
               "DomainRecordResponse",
             ) as DomainRecordResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -439,13 +409,7 @@ export function domainsDeleteRecord(
         method: "DELETE",
         path: `/v2/domains/${encodePathSegment(domainName, "domain_name")}/records/${encodePathSegment(domainRecordId, "domain_record_id")}`,
         operationId: "domainsDeleteRecord",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

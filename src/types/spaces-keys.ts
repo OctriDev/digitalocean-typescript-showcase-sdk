@@ -9,9 +9,6 @@ import { type ResponseCheck, checkField, checkItems, requireFields } from "../re
 
 import { checkMeta } from "./shared-meta";
 
-/**
- * Typed representation of the `Grant` API schema.
- */
 export interface Grant {
   /**
    * The name of the bucket.
@@ -33,9 +30,6 @@ export const checkGrant: ResponseCheck = (value, path) => {
   requireFields(value, path, ["bucket", "permission"]);
 };
 
-/**
- * Typed representation of the `Key` API schema.
- */
 export interface Key {
   /**
    * The access key's name.
@@ -67,13 +61,7 @@ export const checkKey: ResponseCheck = (value, path) => {
   checkItems(value, path, "grants", checkGrant);
 };
 
-/**
- * Typed representation of the `KeyCreate` API schema.
- */
 export interface KeyCreate {
-  /**
-   * Optional API value serialized in the `key` wire field.
-   */
   key?: KeyCreateResponse;
   [key: string]: any;
 }
@@ -120,9 +108,6 @@ export const checkKeyList: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `KeyRequest` API schema.
- */
 export interface KeyRequest {
   /**
    * The access key's name.
@@ -137,13 +122,7 @@ export interface KeyRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KeyUpdate` API schema.
- */
 export interface KeyUpdate {
-  /**
-   * Optional object value serialized in the `key` wire field.
-   */
   key?: Key;
   [key: string]: any;
 }

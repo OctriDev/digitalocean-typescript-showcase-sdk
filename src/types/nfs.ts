@@ -265,13 +265,7 @@ export const checkNfsApiError: ResponseCheck = (value, path) => {
   requireFields(value, path, ["code", "message"]);
 };
 
-/**
- * Typed representation of the `NfsCreateResponse` API schema.
- */
 export interface NfsCreateResponse {
-  /**
-   * Optional object value serialized in the `share` wire field.
-   */
   share?: NfsResponse;
   [key: string]: any;
 }
@@ -281,13 +275,7 @@ export const checkNfsCreateResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "share", checkNfsResponse);
 };
 
-/**
- * Typed representation of the `NfsGetResponse` API schema.
- */
 export interface NfsGetResponse {
-  /**
-   * Optional object value serialized in the `share` wire field.
-   */
   share?: NfsResponse;
   [key: string]: any;
 }
@@ -297,13 +285,7 @@ export const checkNfsGetResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "share", checkNfsResponse);
 };
 
-/**
- * Typed representation of the `NfsListResponse` API schema.
- */
 export interface NfsListResponse {
-  /**
-   * Optional array value serialized in the `shares` wire field.
-   */
   shares?: NfsResponse[];
   [key: string]: any;
 }
@@ -313,9 +295,6 @@ export const checkNfsListResponse: ResponseCheck = (value, path) => {
   checkItems(value, path, "shares", checkNfsResponse);
 };
 
-/**
- * Typed representation of the `NfsRequest` API schema.
- */
 export interface NfsRequest {
   /**
    * The human-readable name of the share.
@@ -350,9 +329,6 @@ export interface NfsRequest {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `NfsResponse` API schema.
- */
 export interface NfsResponse {
   /**
    * The unique identifier of the NFS share.
@@ -428,9 +404,6 @@ export const checkNfsResponse: ResponseCheck = (value, path) => {
   checkItems(value, path, "access_points", checkAccessPointResponse);
 };
 
-/**
- * Typed representation of the `NfsSnapshotGetResponse` API schema.
- */
 export interface NfsSnapshotGetResponse {
   /**
    * Represents an NFS snapshot.
@@ -444,13 +417,7 @@ export const checkNfsSnapshotGetResponse: ResponseCheck = (value, path) => {
   checkField(value, path, "snapshot", checkNfsSnapshotResponse);
 };
 
-/**
- * Typed representation of the `NfsSnapshotListResponse` API schema.
- */
 export interface NfsSnapshotListResponse {
-  /**
-   * Optional array value serialized in the `snapshots` wire field.
-   */
   snapshots?: NfsSnapshotResponse[];
   [key: string]: any;
 }

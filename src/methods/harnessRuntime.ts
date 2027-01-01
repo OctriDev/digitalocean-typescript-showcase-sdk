@@ -2,10 +2,9 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./harnessRuntime/agents";
-export * from "./harnessRuntime/harnessGetSession";
-export * from "./harnessRuntime/harnessGetSessionWorkspaceTransfer";
-export * from "./harnessRuntime/harnessGetTemplateBuild";
-export * from "./harnessRuntime/harnessPostTriggerWebhook";
+export * from "./harnessRuntime/harnessUpdateSession";
+export * from "./harnessRuntime/harnessCancelSessionWorkspaceTransfer";
+export * from "./harnessRuntime/harnessListTriggers";
 import type { ClientConfig, RequestOptions, StreamRequestOptions } from "../client";
 
 import type {
@@ -15,6 +14,7 @@ import type {
   HarnessDeleteConfigParams,
   HarnessDeleteSessionParams,
   HarnessGetConfigParams,
+  HarnessGetSessionParams,
   HarnessListConfigSessionsParams,
   HarnessListConfigsParams,
   HarnessListSessionsParams,
@@ -27,6 +27,7 @@ import {
   harnessDeleteConfig,
   harnessDeleteSession,
   harnessGetConfig,
+  harnessGetSession,
   harnessListConfigs,
   harnessListConfigSessions,
   harnessListConfigSessionsPages,
@@ -43,8 +44,8 @@ import type {
   HarnessCreateSessionWorkspaceTransferParams,
   HarnessDeleteSessionCheckpointParams,
   HarnessGetSessionCheckpointParams,
-  HarnessGetSessionParams,
   HarnessGetSessionWorkspaceDownloadParams,
+  HarnessGetSessionWorkspaceTransferParams,
   HarnessListSessionCheckpointsParams,
   HarnessPostSessionHitlParams,
   HarnessPostSessionPauseParams,
@@ -52,16 +53,16 @@ import type {
   HarnessPostSessionSandboxExecParams,
   HarnessRevertSessionCheckpointParams,
   HarnessUpdateSessionParams,
-} from "./harnessRuntime/harnessGetSession";
+} from "./harnessRuntime/harnessUpdateSession";
 import {
   harnessCreateSessionCheckpoint,
   harnessCreateSessionFork,
   harnessCreateSessionInput,
   harnessCreateSessionWorkspaceTransfer,
   harnessDeleteSessionCheckpoint,
-  harnessGetSession,
   harnessGetSessionCheckpoint,
   harnessGetSessionWorkspaceDownload,
+  harnessGetSessionWorkspaceTransfer,
   harnessListSessionCheckpoints,
   harnessListSessionCheckpointsPages,
   harnessPostSessionHitl,
@@ -70,7 +71,7 @@ import {
   harnessPostSessionSandboxExec,
   harnessRevertSessionCheckpoint,
   harnessUpdateSession,
-} from "./harnessRuntime/harnessGetSession";
+} from "./harnessRuntime/harnessUpdateSession";
 import type {
   HarnessCancelSessionWorkspaceTransferParams,
   HarnessCommitSessionWorkspaceTransferParams,
@@ -81,12 +82,12 @@ import type {
   HarnessGetSessionEventsParams,
   HarnessGetSessionIngressParams,
   HarnessGetSessionPortForwardParams,
-  HarnessGetSessionWorkspaceTransferParams,
+  HarnessGetTemplateBuildParams,
   HarnessGetTemplateParams,
   HarnessListTemplateBuildsParams,
   HarnessListTemplatesParams,
   HarnessUpdateTemplateParams,
-} from "./harnessRuntime/harnessGetSessionWorkspaceTransfer";
+} from "./harnessRuntime/harnessCancelSessionWorkspaceTransfer";
 import {
   harnessCancelSessionWorkspaceTransfer,
   harnessCommitSessionWorkspaceTransfer,
@@ -97,19 +98,18 @@ import {
   harnessGetSessionEvents,
   harnessGetSessionIngress,
   harnessGetSessionPortForward,
-  harnessGetSessionWorkspaceTransfer,
   harnessGetTemplate,
+  harnessGetTemplateBuild,
   harnessListTemplateBuilds,
   harnessListTemplateBuildsPages,
   harnessListTemplates,
   harnessListTemplatesPages,
   harnessUpdateTemplate,
-} from "./harnessRuntime/harnessGetSessionWorkspaceTransfer";
+} from "./harnessRuntime/harnessCancelSessionWorkspaceTransfer";
 import type {
   HarnessCancelTriggerExecutionParams,
   HarnessCreateTriggerParams,
   HarnessDeleteTriggerParams,
-  HarnessGetTemplateBuildParams,
   HarnessGetTriggerBySessionParams,
   HarnessGetTriggerExecutionParams,
   HarnessGetTriggerParams,
@@ -117,13 +117,13 @@ import type {
   HarnessListTriggerExecutionsParams,
   HarnessListTriggersParams,
   HarnessPostTriggerRotateSecretParams,
+  HarnessPostTriggerWebhookParams,
   HarnessUpdateTriggerParams,
-} from "./harnessRuntime/harnessGetTemplateBuild";
+} from "./harnessRuntime/harnessListTriggers";
 import {
   harnessCancelTriggerExecution,
   harnessCreateTrigger,
   harnessDeleteTrigger,
-  harnessGetTemplateBuild,
   harnessGetTrigger,
   harnessGetTriggerBySession,
   harnessGetTriggerExecution,
@@ -133,14 +133,11 @@ import {
   harnessListTriggerExecutionsPages,
   harnessListTriggers,
   harnessListTriggersPages,
-  harnessPostTriggerRotateSecret,
-  harnessUpdateTrigger,
-} from "./harnessRuntime/harnessGetTemplateBuild";
-import type { HarnessPostTriggerWebhookParams } from "./harnessRuntime/harnessPostTriggerWebhook";
-import {
   harnessListWebhookProviders,
+  harnessPostTriggerRotateSecret,
   harnessPostTriggerWebhook,
-} from "./harnessRuntime/harnessPostTriggerWebhook";
+  harnessUpdateTrigger,
+} from "./harnessRuntime/harnessListTriggers";
 
 export class HarnessRuntimeNamespace {
   constructor(private readonly _config: ClientConfig) {}

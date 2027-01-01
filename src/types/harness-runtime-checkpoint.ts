@@ -54,8 +54,6 @@ export interface Checkpoint {
    */
   sizeBytes?: number;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-08-01T12:00:00Z"
    */
   createdAt?: string;

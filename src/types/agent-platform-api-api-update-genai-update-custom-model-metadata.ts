@@ -10,8 +10,6 @@ import type { CustomModelTags } from "./agent-platform-api-custom";
  */
 export interface ApiUpdateCustomModelMetadataInputPublic {
   /**
-   * Optional `string` value serialized in the `description` wire field.
-   *
    * @example "example string"
    */
   description?: string;
@@ -23,14 +21,10 @@ export interface ApiUpdateCustomModelMetadataInputPublic {
    */
   inputModalities?: string[];
   /**
-   * Optional `string` value serialized in the `license` wire field.
-   *
    * @example "example string"
    */
   license?: string;
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "example name"
    */
   name?: string;
@@ -42,8 +36,6 @@ export interface ApiUpdateCustomModelMetadataInputPublic {
    */
   outputModalities?: string[];
   /**
-   * Optional `uint64`-formatted value serialized in the `parameters` wire field.
-   *
    * @example "12345"
    */
   parameters?: string;

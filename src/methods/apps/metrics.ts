@@ -39,7 +39,7 @@ export function appsGetMetricsBandwidthDaily(
 ): SdkPromise<SdkResource<AppMetricsBandwidthUsage>> {
   return sdkPromise(
     async () => {
-      if (date != null) {
+      if (date !== undefined) {
         validateDateTime("date", date);
       }
 
@@ -47,13 +47,7 @@ export function appsGetMetricsBandwidthDaily(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/metrics/bandwidth_daily`,
         operationId: "appsGetMetricsBandwidthDaily",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -62,13 +56,13 @@ export function appsGetMetricsBandwidthDaily(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AppMetricsBandwidthUsage") as AppMetricsBandwidthUsage,
+          response,
+          () => fromWire(response.data, "AppMetricsBandwidthUsage") as AppMetricsBandwidthUsage,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -93,7 +87,7 @@ export function appsListMetricsBandwidthDaily(
     async () => {
       validateItems("app_ids", appIds, { max: 100 });
 
-      if (date != null) {
+      if (date !== undefined) {
         validateDateTime("date", date);
       }
 
@@ -101,13 +95,7 @@ export function appsListMetricsBandwidthDaily(
         method: "POST",
         path: `/v2/apps/metrics/bandwidth_daily`,
         operationId: "appsListMetricsBandwidthDaily",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -118,13 +106,13 @@ export function appsListMetricsBandwidthDaily(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "AppMetricsBandwidthUsage") as AppMetricsBandwidthUsage,
+          response,
+          () => fromWire(response.data, "AppMetricsBandwidthUsage") as AppMetricsBandwidthUsage,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

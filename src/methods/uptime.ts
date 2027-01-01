@@ -47,11 +47,11 @@ export function uptimeListChecks(
 ): SdkPromise<SdkResource<AllChecks>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -59,13 +59,7 @@ export function uptimeListChecks(
         method: "GET",
         path: `/v2/uptime/checks`,
         operationId: "uptimeListChecks",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -75,10 +69,10 @@ export function uptimeListChecks(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAllChecks)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAllChecks)),
+        response.data,
       ),
   );
 }
@@ -116,7 +110,7 @@ export function uptimeCreateCheck(
         method: "POST",
         path: `/v2/uptime/checks`,
         operationId: "uptimeCreateCheck",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -129,7 +123,7 @@ export function uptimeCreateCheck(
         },
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -157,19 +151,13 @@ export function uptimeGetCheck(
         method: "GET",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}`,
         operationId: "uptimeGetCheck",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -197,20 +185,14 @@ export function uptimeUpdateCheck(
         method: "PUT",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}`,
         operationId: "uptimeUpdateCheck",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body,
         config,
       });
     },
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -240,13 +222,7 @@ export function uptimeDeleteCheck(
         method: "DELETE",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}`,
         operationId: "uptimeDeleteCheck",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -280,22 +256,19 @@ export function uptimeGetCheckState(
         method: "GET",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}/state`,
         operationId: "uptimeGetCheckState",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "ExistingCheckState") as ExistingCheckState),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "ExistingCheckState") as ExistingCheckState,
+        ),
+        response.data,
       ),
   );
 }
@@ -324,11 +297,11 @@ export function uptimeListAlerts(
     async () => {
       validateUuid("check_id", checkId);
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -336,13 +309,7 @@ export function uptimeListAlerts(
         method: "GET",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}/alerts`,
         operationId: "uptimeListAlerts",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -352,10 +319,10 @@ export function uptimeListAlerts(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAllAlerts)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAllAlerts)),
+        response.data,
       ),
   );
 }
@@ -409,13 +376,7 @@ export function uptimeCreateAlert(
         method: "POST",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}/alerts`,
         operationId: "uptimeCreateAlert",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -430,10 +391,10 @@ export function uptimeCreateAlert(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkExistingAlert)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkExistingAlert)),
+        response.data,
       ),
   );
 }
@@ -466,22 +427,16 @@ export function uptimeGetAlert(
         method: "GET",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}/alerts/${encodePathSegment(alertId, "alert_id")}`,
         operationId: "uptimeGetAlert",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkExistingAlert)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkExistingAlert)),
+        response.data,
       ),
   );
 }
@@ -540,13 +495,7 @@ export function uptimeUpdateAlert(
         method: "PUT",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}/alerts/${encodePathSegment(alertId, "alert_id")}`,
         operationId: "uptimeUpdateAlert",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -561,10 +510,10 @@ export function uptimeUpdateAlert(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkExistingAlert)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkExistingAlert)),
+        response.data,
       ),
   );
 }
@@ -599,13 +548,7 @@ export function uptimeDeleteAlert(
         method: "DELETE",
         path: `/v2/uptime/checks/${encodePathSegment(checkId, "check_id")}/alerts/${encodePathSegment(alertId, "alert_id")}`,
         operationId: "uptimeDeleteAlert",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

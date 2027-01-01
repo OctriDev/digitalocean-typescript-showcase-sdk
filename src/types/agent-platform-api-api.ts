@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./agent-platform-api-api-shared";
-export * from "./agent-platform-api-api-llm-span";
+export * from "./agent-platform-api-api-meta";
 export * from "./agent-platform-api-api-genai-rollback-to-agent-version";
 export * from "./agent-platform-api-api-genai-get-model-catalog-card";
 export * from "./agent-platform-api-api-genai-get-model-evaluation-run";

@@ -13,12 +13,6 @@ import {
   ApiCreateKnowledgeBaseOutput,
 } from "../../types/agent-platform-api-api-create";
 import {
-  ApiGetEvaluationRunPromptResultsOutput,
-  ApiGetEvaluationTestCaseOutput,
-  ApiGetIndexingJobDetailsSignedURLOutput,
-  ApiGetKnowledgeBaseIndexingJobOutput,
-} from "../../types/agent-platform-api-api-get";
-import {
   ApiListEvaluationRunsByTestCaseOutput,
   ApiListEvaluationTestCasesOutput,
   ApiListIndexingJobDataSourcesOutput,
@@ -27,8 +21,15 @@ import {
   ApiListKnowledgeBasesOutput,
 } from "../../types/agent-platform-api-api-list";
 import {
+  ApiGetEvaluationTestCaseOutput,
+  ApiGetIndexingJobDetailsSignedURLOutput,
+  ApiGetKnowledgeBaseIndexingJobOutput,
+} from "../../types/agent-platform-api-api-get";
+import {
   ApiUpdateEvaluationTestCaseInputPublic,
   ApiUpdateEvaluationTestCaseOutput,
+  ApiUpdateKnowledgeBaseDataSourceInputPublic,
+  ApiUpdateKnowledgeBaseDataSourceOutput,
 } from "../../types/agent-platform-api-api-update";
 import {
   ApiStartKnowledgeBaseIndexingJobInputPublic,
@@ -50,56 +51,6 @@ import {
   toWire,
 } from "../../client";
 
-export type GenaiGetEvaluationRunPromptResultsError = ApiError;
-
-export interface GenaiGetEvaluationRunPromptResultsParams {
-  evaluationRunUuid: string;
-  promptId: number;
-}
-
-/**
- * To retrieve results of an evaluation run, send a GET request to `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results/{prompt_id}`.
- *
- * @param evaluationRunUuid - Evaluation run UUID.
- * @param promptId - Prompt ID to get results for.
- */
-export function genaiGetEvaluationRunPromptResults(
-  config: ClientConfig,
-  { evaluationRunUuid, promptId }: GenaiGetEvaluationRunPromptResultsParams,
-  requestOptions?: RequestOptions,
-): SdkPromise<SdkResource<ApiGetEvaluationRunPromptResultsOutput>> {
-  return sdkPromise(
-    () =>
-      sdkRequest<ApiGetEvaluationRunPromptResultsOutput>({
-        method: "GET",
-        path: `/v2/gen-ai/evaluation_runs/${encodePathSegment(evaluationRunUuid, "evaluation_run_uuid")}/results/${encodePathSegment(promptId, "prompt_id")}`,
-        operationId: "genaiGetEvaluationRunPromptResults",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
-        responseDecoder: "json",
-        ...requestOptions,
-        config,
-      }),
-    (_resp) =>
-      sdkResource(
-        sdkDecode(
-          _resp,
-          () =>
-            fromWire(
-              _resp.data,
-              "ApiGetEvaluationRunPromptResultsOutput",
-            ) as ApiGetEvaluationRunPromptResultsOutput,
-        ),
-        _resp.data,
-      ),
-  );
-}
-
 export type GenaiListEvaluationTestCasesError = ApiError;
 
 /**
@@ -115,28 +66,22 @@ export function genaiListEvaluationTestCases(
         method: "GET",
         path: `/v2/gen-ai/evaluation_test_cases`,
         operationId: "genaiListEvaluationTestCases",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListEvaluationTestCasesOutput",
             ) as ApiListEvaluationTestCasesOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -152,14 +97,10 @@ export type GenaiCreateEvaluationTestCaseParams = ApiCreateEvaluationTestCaseInp
  *
  * To create an evaluation test-case send a POST request to `/v2/gen-ai/evaluation_test_cases`.
  *
- * @param agentWorkspaceName - Optional `string` value serialized in the
- *   `agent_workspace_name` wire field.
  * @param datasetUuid - Dataset against which the test‑case is executed.
  * @param description - Description of the test case.
  * @param metrics - Full metric list to use for evaluation test case.
  * @param name - Name of the test case.
- * @param starMetric - Optional object value serialized in the `star_metric` wire
- *   field.
  * @param workspaceUuid - The workspace uuid.
  */
 export function genaiCreateEvaluationTestCase(
@@ -182,13 +123,7 @@ export function genaiCreateEvaluationTestCase(
         method: "POST",
         path: `/v2/gen-ai/evaluation_test_cases`,
         operationId: "genaiCreateEvaluationTestCase",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -203,17 +138,17 @@ export function genaiCreateEvaluationTestCase(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateEvaluationTestCaseOutput",
             ) as ApiCreateEvaluationTestCaseOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -242,13 +177,7 @@ export function genaiListEvaluationRunsByTestCase(
         method: "GET",
         path: `/v2/gen-ai/evaluation_test_cases/${encodePathSegment(evaluationTestCaseUuid, "evaluation_test_case_uuid")}/evaluation_runs`,
         operationId: "genaiListEvaluationRunsByTestCase",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -261,17 +190,17 @@ export function genaiListEvaluationRunsByTestCase(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListEvaluationRunsByTestCaseOutput",
             ) as ApiListEvaluationRunsByTestCaseOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -300,13 +229,7 @@ export function genaiGetEvaluationTestCase(
         method: "GET",
         path: `/v2/gen-ai/evaluation_test_cases/${encodePathSegment(testCaseUuid, "test_case_uuid")}`,
         operationId: "genaiGetEvaluationTestCase",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -319,17 +242,17 @@ export function genaiGetEvaluationTestCase(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiGetEvaluationTestCaseOutput",
             ) as ApiGetEvaluationTestCaseOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -350,10 +273,7 @@ export type GenaiUpdateEvaluationTestCaseParams = ApiUpdateEvaluationTestCaseInp
  * @param testCaseUuid - Test-case UUID to update
  * @param datasetUuid - Dataset against which the test‑case is executed.
  * @param description - Description of the test case.
- * @param metrics - Optional object value serialized in the `metrics` wire field.
  * @param name - Name of the test case.
- * @param starMetric - Optional object value serialized in the `star_metric` wire
- *   field.
  * @param testCaseUuid_2 - Test-case UUID to update
  */
 export function genaiUpdateEvaluationTestCase(
@@ -376,13 +296,7 @@ export function genaiUpdateEvaluationTestCase(
         method: "PUT",
         path: `/v2/gen-ai/evaluation_test_cases/${encodePathSegment(testCaseUuid, "test_case_uuid")}`,
         operationId: "genaiUpdateEvaluationTestCase",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -396,17 +310,17 @@ export function genaiUpdateEvaluationTestCase(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiUpdateEvaluationTestCaseOutput",
             ) as ApiUpdateEvaluationTestCaseOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -435,13 +349,7 @@ export function genaiListIndexingJobs(
         method: "GET",
         path: `/v2/gen-ai/indexing_jobs`,
         operationId: "genaiListIndexingJobs",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -450,17 +358,17 @@ export function genaiListIndexingJobs(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListKnowledgeBaseIndexingJobsOutput",
             ) as ApiListKnowledgeBaseIndexingJobsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -487,13 +395,7 @@ export function genaiCreateIndexingJob(
         method: "POST",
         path: `/v2/gen-ai/indexing_jobs`,
         operationId: "genaiCreateIndexingJob",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -503,17 +405,17 @@ export function genaiCreateIndexingJob(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiStartKnowledgeBaseIndexingJobOutput",
             ) as ApiStartKnowledgeBaseIndexingJobOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -540,28 +442,22 @@ export function genaiListIndexingJobDataSources(
         method: "GET",
         path: `/v2/gen-ai/indexing_jobs/${encodePathSegment(indexingJobUuid, "indexing_job_uuid")}/data_sources`,
         operationId: "genaiListIndexingJobDataSources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListIndexingJobDataSourcesOutput",
             ) as ApiListIndexingJobDataSourcesOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -588,28 +484,22 @@ export function genaiGetIndexingJobDetailsSignedUrl(
         method: "GET",
         path: `/v2/gen-ai/indexing_jobs/${encodePathSegment(indexingJobUuid, "indexing_job_uuid")}/details_signed_url`,
         operationId: "genaiGetIndexingJobDetailsSignedUrl",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiGetIndexingJobDetailsSignedURLOutput",
             ) as ApiGetIndexingJobDetailsSignedURLOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -636,28 +526,22 @@ export function genaiGetIndexingJob(
         method: "GET",
         path: `/v2/gen-ai/indexing_jobs/${encodePathSegment(uuid, "uuid")}`,
         operationId: "genaiGetIndexingJob",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiGetKnowledgeBaseIndexingJobOutput",
             ) as ApiGetKnowledgeBaseIndexingJobOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -685,13 +569,7 @@ export function genaiCancelIndexingJob(
         method: "PUT",
         path: `/v2/gen-ai/indexing_jobs/${encodePathSegment(uuid, "uuid")}/cancel`,
         operationId: "genaiCancelIndexingJob",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -700,17 +578,17 @@ export function genaiCancelIndexingJob(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCancelKnowledgeBaseIndexingJobOutput",
             ) as ApiCancelKnowledgeBaseIndexingJobOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -739,13 +617,7 @@ export function genaiListKnowledgeBases(
         method: "GET",
         path: `/v2/gen-ai/knowledge_bases`,
         operationId: "genaiListKnowledgeBases",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -754,13 +626,14 @@ export function genaiListKnowledgeBases(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiListKnowledgeBasesOutput") as ApiListKnowledgeBasesOutput,
+          response,
+          () =>
+            fromWire(response.data, "ApiListKnowledgeBasesOutput") as ApiListKnowledgeBasesOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -783,18 +656,16 @@ export type GenaiCreateKnowledgeBaseParams = ApiCreateKnowledgeBaseInputPublic;
  *   an empty list to create the knowledge base without sources, then add sources
  *   (with chunking strategy and sizes) using Add a Data Source to a Knowledge
  *   Base. When provided, see [Organize Data
- *   Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage
- *   -agent-knowledge-bases/#add-data-sources) for best practices.
+ *   Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/#add-data-sources)
+ *   for best practices.
  * @param embeddingModelUuid - Identifier for the [embedding
- *   model](https://docs.digitalocean.com/products/genai-platform/details/models/#e
- *   mbedding-models).
+ *   model](https://docs.digitalocean.com/products/genai-platform/details/models/#embedding-models).
  * @param name - Name of the knowledge base.
  * @param projectId - Identifier of the DigitalOcean project this knowledge base
  *   will belong to.
  * @param region - The datacenter region to deploy the knowledge base in.
  * @param rerankingConfig - Configuration for cross-encoder reranking during
  *   retrieval.
- * @param size - Optional enumerated value serialized in the `size` wire field.
  * @param tags - Tags to organize your knowledge base.
  * @param vpcUuid - The VPC to deploy the knowledge base database in
  */
@@ -821,13 +692,7 @@ export function genaiCreateKnowledgeBase(
         method: "POST",
         path: `/v2/gen-ai/knowledge_bases`,
         operationId: "genaiCreateKnowledgeBase",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -845,14 +710,14 @@ export function genaiCreateKnowledgeBase(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(_resp.data, "ApiCreateKnowledgeBaseOutput") as ApiCreateKnowledgeBaseOutput,
+            fromWire(response.data, "ApiCreateKnowledgeBaseOutput") as ApiCreateKnowledgeBaseOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -878,13 +743,7 @@ export function genaiCreateDataSourceFileUploadPresignedUrls(
         method: "POST",
         path: `/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls`,
         operationId: "genaiCreateDataSourceFileUploadPresignedUrls",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -893,17 +752,17 @@ export function genaiCreateDataSourceFileUploadPresignedUrls(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateDataSourceFileUploadPresignedUrlsOutput",
             ) as ApiCreateDataSourceFileUploadPresignedUrlsOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -934,13 +793,7 @@ export function genaiListKnowledgeBaseDataSources(
         method: "GET",
         path: `/v2/gen-ai/knowledge_bases/${encodePathSegment(knowledgeBaseUuid, "knowledge_base_uuid")}/data_sources`,
         operationId: "genaiListKnowledgeBaseDataSources",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -949,17 +802,17 @@ export function genaiListKnowledgeBaseDataSources(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiListKnowledgeBaseDataSourcesOutput",
             ) as ApiListKnowledgeBaseDataSourcesOutput,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -981,10 +834,6 @@ export type GenaiCreateKnowledgeBaseDataSourceParams =
  *
  * @param knowledgeBaseUuid - Knowledge base id
  * @param awsDataSource - AWS S3 Data Source
- * @param chunkingAlgorithm - Optional enumerated value serialized in the
- *   `chunking_algorithm` wire field.
- * @param chunkingOptions - Optional object value serialized in the
- *   `chunking_options` wire field.
  * @param knowledgeBaseUuid_2 - Knowledge base id
  * @param spacesDataSource - Spaces Bucket Data Source
  * @param webCrawlerDataSource - WebCrawlerDataSource
@@ -1009,13 +858,7 @@ export function genaiCreateKnowledgeBaseDataSource(
         method: "POST",
         path: `/v2/gen-ai/knowledge_bases/${encodePathSegment(knowledgeBaseUuid, "knowledge_base_uuid")}/data_sources`,
         operationId: "genaiCreateKnowledgeBaseDataSource",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -1029,17 +872,83 @@ export function genaiCreateKnowledgeBaseDataSource(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ApiCreateKnowledgeBaseDataSourceOutput",
             ) as ApiCreateKnowledgeBaseDataSourceOutput,
         ),
-        _resp.data,
+        response.data,
+      ),
+  );
+}
+
+export type GenaiUpdateKnowledgeBaseDataSourceError = ApiError;
+
+export type GenaiUpdateKnowledgeBaseDataSourceParams =
+  ApiUpdateKnowledgeBaseDataSourceInputPublic & {
+    knowledgeBaseUuid: string;
+    dataSourceUuid: string;
+  };
+
+/**
+ * Replaces the chunking configuration for a data source in a knowledge base. Supply
+ * `chunking_algorithm` and `chunking_options` to configure how the source is divided for indexing.
+ * Use the path identifiers to select the knowledge base and data source to update.
+ *
+ * To update a data source (e.g. chunking options), send a PUT request to `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
+ *
+ * @param knowledgeBaseUuid - Knowledge Base ID (Path Parameter)
+ * @param dataSourceUuid - Data Source ID (Path Parameter)
+ * @param dataSourceUuid_2 - Data Source ID (Path Parameter)
+ * @param knowledgeBaseUuid_2 - Knowledge Base ID (Path Parameter)
+ */
+export function genaiUpdateKnowledgeBaseDataSource(
+  config: ClientConfig,
+  {
+    knowledgeBaseUuid,
+    dataSourceUuid,
+    chunkingAlgorithm,
+    chunkingOptions,
+    dataSourceUuid: dataSourceUuid_2,
+    knowledgeBaseUuid: knowledgeBaseUuid_2,
+    ..._bodyExtras
+  }: GenaiUpdateKnowledgeBaseDataSourceParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<ApiUpdateKnowledgeBaseDataSourceOutput>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<ApiUpdateKnowledgeBaseDataSourceOutput>({
+        method: "PUT",
+        path: `/v2/gen-ai/knowledge_bases/${encodePathSegment(knowledgeBaseUuid, "knowledge_base_uuid")}/data_sources/${encodePathSegment(dataSourceUuid, "data_source_uuid")}`,
+        operationId: "genaiUpdateKnowledgeBaseDataSource",
+        errors: "ApiError",
+        responseDecoder: "json",
+        ...requestOptions,
+        body: {
+          ..._bodyExtras,
+          chunking_algorithm: chunkingAlgorithm,
+          chunking_options: toWire(chunkingOptions, "ApiChunkingOptions"),
+          data_source_uuid: dataSourceUuid_2,
+          knowledge_base_uuid: knowledgeBaseUuid_2,
+        },
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () =>
+            fromWire(
+              response.data,
+              "ApiUpdateKnowledgeBaseDataSourceOutput",
+            ) as ApiUpdateKnowledgeBaseDataSourceOutput,
+        ),
+        response.data,
       ),
   );
 }

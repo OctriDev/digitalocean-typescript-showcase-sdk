@@ -50,29 +50,23 @@ export function reservedIPv6ActionsPost(
         method: "POST",
         path: `/v2/reserved_ipv6/${encodePathSegment(reservedIpv6, "reserved_ipv6")}/actions`,
         operationId: "reservedIPv6ActionsPost",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "ReservedIpv6ActionAssign"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkReservedIpv6Action),
+              checkResponse(response.data, checkReservedIpv6Action),
               "ReservedIpv6Action",
             ) as ReservedIpv6Action,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

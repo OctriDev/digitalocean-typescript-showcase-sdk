@@ -39,11 +39,11 @@ export function actionsList(
 ): SdkPromise<SdkResource<Actions>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -51,7 +51,7 @@ export function actionsList(
         method: "GET",
         path: `/v2/actions`,
         operationId: "actionsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -61,13 +61,13 @@ export function actionsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkActions), "Actions") as Actions,
+          response,
+          () => fromWire(checkResponse(response.data, checkActions), "Actions") as Actions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -97,29 +97,23 @@ export function actionsGet(
         method: "GET",
         path: `/v2/actions/${encodePathSegment(actionId, "action_id")}`,
         operationId: "actionsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionResponse),
+              checkResponse(response.data, checkActionResponse),
               "ActionResponse",
             ) as ActionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -38,7 +38,7 @@ export function oneClicksList(
         method: "GET",
         path: `/v2/1-clicks`,
         operationId: "oneClicksList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -46,10 +46,10 @@ export function oneClicksList(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkOneClicksAll)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkOneClicksAll)),
+        response.data,
       ),
   );
 }
@@ -80,7 +80,7 @@ export function oneClicksInstallKubernetes(
         method: "POST",
         path: `/v2/1-clicks/kubernetes`,
         operationId: "oneClicksInstallKubernetes",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -90,7 +90,7 @@ export function oneClicksInstallKubernetes(
         },
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 

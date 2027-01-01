@@ -29,13 +29,7 @@ export const checkListAlertInstancesResponse: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `ListAlertRules` API schema.
- */
 export interface ListAlertRules {
-  /**
-   * Required array value serialized in the `alert_rules` wire field.
-   */
   alertRules: AlertRule[];
   [key: string]: any;
 }
@@ -46,13 +40,7 @@ export const checkListAlertRules: ResponseCheck = (value, path) => {
   checkItems(value, path, "alert_rules", checkAlertRule);
 };
 
-/**
- * Typed representation of the `ListNotificationChannels` API schema.
- */
 export interface ListNotificationChannels {
-  /**
-   * Required array value serialized in the `notification_channels` wire field.
-   */
   notificationChannels: NotificationChannel[];
   [key: string]: any;
 }

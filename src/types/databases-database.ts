@@ -2,7 +2,6 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./databases-database-shared";
-export * from "./databases-database-user";
 export * from "./databases-database-databases-create-cluster";
 export * from "./databases-database-databases-list-backups";
 export * from "./databases-database-databases-update-cluster-size";

@@ -42,11 +42,11 @@ export function appsListEvents(
 ): SdkPromise<SdkResource<AppEvents>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
@@ -54,13 +54,7 @@ export function appsListEvents(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/events`,
         operationId: "appsListEvents",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -71,13 +65,13 @@ export function appsListEvents(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAppEvents), "AppEvents") as AppEvents,
+          response,
+          () => fromWire(checkResponse(response.data, checkAppEvents), "AppEvents") as AppEvents,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -108,24 +102,18 @@ export function appsGetEvent(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/events/${encodePathSegment(eventId, "event_id")}`,
         operationId: "appsGetEvent",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGetEvent), "GetEvent") as GetEvent,
+          response,
+          () => fromWire(checkResponse(response.data, checkGetEvent), "GetEvent") as GetEvent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -158,24 +146,19 @@ export function appsCancelEvent(
         method: "POST",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/events/${encodePathSegment(eventId, "event_id")}/cancel`,
         operationId: "appsCancelEvent",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCancelEvent), "CancelEvent") as CancelEvent,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkCancelEvent), "CancelEvent") as CancelEvent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -221,13 +204,7 @@ export function appsGetEventLogs(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/events/${encodePathSegment(eventId, "event_id")}/logs`,
         operationId: "appsGetEventLogs",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -242,10 +219,13 @@ export function appsGetEventLogs(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AppsGetLogsResponse") as AppsGetLogsResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "AppsGetLogsResponse") as AppsGetLogsResponse,
+        ),
+        response.data,
       ),
   );
 }

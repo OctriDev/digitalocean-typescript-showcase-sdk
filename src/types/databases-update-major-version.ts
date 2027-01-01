@@ -3,9 +3,6 @@
 
 export type Version = string;
 
-/**
- * Typed representation of the `Version2` API schema.
- */
 export interface Version2 {
   /**
    * A string representing the version of the database engine in use for the cluster.

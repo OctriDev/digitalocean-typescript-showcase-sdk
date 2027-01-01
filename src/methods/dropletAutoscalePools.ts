@@ -54,11 +54,11 @@ export function autoscalepoolsList(
 ): SdkPromise<SdkResource<AllAutoscalePools>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -66,7 +66,7 @@ export function autoscalepoolsList(
         method: "GET",
         path: `/v2/droplets/autoscale`,
         operationId: "autoscalepoolsList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -77,17 +77,17 @@ export function autoscalepoolsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllAutoscalePools),
+              checkResponse(response.data, checkAllAutoscalePools),
               "AllAutoscalePools",
             ) as AllAutoscalePools,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -111,8 +111,6 @@ export type AutoscalepoolsCreateParams = AutoscalePoolCreate;
  * @param config_ - The scaling configuration for an autoscale pool, which is how
  *   the pool scales up and down (either by resource utilization or static
  *   configuration).
- * @param dropletTemplate - Required object value serialized in the
- *   `droplet_template` wire field.
  */
 export function autoscalepoolsCreate(
   config: ClientConfig,
@@ -125,7 +123,7 @@ export function autoscalepoolsCreate(
         method: "POST",
         path: `/v2/droplets/autoscale`,
         operationId: "autoscalepoolsCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -136,17 +134,17 @@ export function autoscalepoolsCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAutoscalePoolCreateResponse),
+              checkResponse(response.data, checkAutoscalePoolCreateResponse),
               "AutoscalePoolCreateResponse",
             ) as AutoscalePoolCreateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -173,28 +171,22 @@ export function autoscalepoolsGet(
         method: "GET",
         path: `/v2/droplets/autoscale/${encodePathSegment(autoscalePoolId, "autoscale_pool_id")}`,
         operationId: "autoscalepoolsGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkExistingAutoscalePool),
+              checkResponse(response.data, checkExistingAutoscalePool),
               "ExistingAutoscalePool",
             ) as ExistingAutoscalePool,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -221,8 +213,6 @@ export type AutoscalepoolsUpdateParams = AutoscalePoolCreate & {
  * @param config_ - The scaling configuration for an autoscale pool, which is how
  *   the pool scales up and down (either by resource utilization or static
  *   configuration).
- * @param dropletTemplate - Required object value serialized in the
- *   `droplet_template` wire field.
  */
 export function autoscalepoolsUpdate(
   config: ClientConfig,
@@ -241,13 +231,7 @@ export function autoscalepoolsUpdate(
         method: "PUT",
         path: `/v2/droplets/autoscale/${encodePathSegment(autoscalePoolId, "autoscale_pool_id")}`,
         operationId: "autoscalepoolsUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -258,17 +242,17 @@ export function autoscalepoolsUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAutoscalePoolCreateResponse),
+              checkResponse(response.data, checkAutoscalePoolCreateResponse),
               "AutoscalePoolCreateResponse",
             ) as AutoscalePoolCreateResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -297,13 +281,7 @@ export function autoscalepoolsDelete(
         method: "DELETE",
         path: `/v2/droplets/autoscale/${encodePathSegment(autoscalePoolId, "autoscale_pool_id")}`,
         operationId: "autoscalepoolsDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -337,13 +315,7 @@ export function autoscalepoolsDeleteDangerous(
         method: "DELETE",
         path: `/v2/droplets/autoscale/${encodePathSegment(autoscalePoolId, "autoscale_pool_id")}/dangerous`,
         operationId: "autoscalepoolsDeleteDangerous",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         headers: { ...serializeHeaders({ "X-Dangerous": xDangerous }), ...requestOptions?.headers },
@@ -378,11 +350,11 @@ export function autoscalepoolsListMembers(
 ): SdkPromise<SdkResource<AllMembers>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -390,13 +362,7 @@ export function autoscalepoolsListMembers(
         method: "GET",
         path: `/v2/droplets/autoscale/${encodePathSegment(autoscalePoolId, "autoscale_pool_id")}/members`,
         operationId: "autoscalepoolsListMembers",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -406,13 +372,13 @@ export function autoscalepoolsListMembers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAllMembers), "AllMembers") as AllMembers,
+          response,
+          () => fromWire(checkResponse(response.data, checkAllMembers), "AllMembers") as AllMembers,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -442,11 +408,11 @@ export function autoscalepoolsListHistory(
 ): SdkPromise<SdkResource<HistoryEvents>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -454,13 +420,7 @@ export function autoscalepoolsListHistory(
         method: "GET",
         path: `/v2/droplets/autoscale/${encodePathSegment(autoscalePoolId, "autoscale_pool_id")}/history`,
         operationId: "autoscalepoolsListHistory",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -470,17 +430,17 @@ export function autoscalepoolsListHistory(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkHistoryEvents),
+              checkResponse(response.data, checkHistoryEvents),
               "HistoryEvents",
             ) as HistoryEvents,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

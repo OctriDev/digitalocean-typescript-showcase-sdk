@@ -68,29 +68,23 @@ export function nfsCreateAction(
         method: "POST",
         path: `/v2/nfs/${encodePathSegment(nfsId, "nfs_id")}/actions`,
         operationId: "nfsCreateAction",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "nfs_create_action body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNfsActionsResponse),
+              checkResponse(response.data, checkNfsActionsResponse),
               "NfsActionsResponse",
             ) as NfsActionsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

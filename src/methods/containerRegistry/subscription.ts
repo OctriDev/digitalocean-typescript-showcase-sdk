@@ -26,18 +26,18 @@ export function registryGetSubscription(
         method: "GET",
         path: `/v2/registry/subscription`,
         operationId: "registryGetSubscription",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SubscriptionResponse") as SubscriptionResponse,
+          response,
+          () => fromWire(response.data, "SubscriptionResponse") as SubscriptionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -69,13 +69,7 @@ export function registryUpdateSubscription(
         method: "POST",
         path: `/v2/registry/subscription`,
         operationId: "registryUpdateSubscription",
-        errors: {
-          "401": "ApiError",
-          "412": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -84,13 +78,13 @@ export function registryUpdateSubscription(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SubscriptionResponse") as SubscriptionResponse,
+          response,
+          () => fromWire(response.data, "SubscriptionResponse") as SubscriptionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

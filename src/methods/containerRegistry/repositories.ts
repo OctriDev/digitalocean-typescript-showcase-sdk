@@ -49,11 +49,11 @@ export function registryListRepositories(
 ): SdkPromise<SdkResource<AllRepositories>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -61,13 +61,7 @@ export function registryListRepositories(
         method: "GET",
         path: `/v2/registry/${encodePathSegment(registryName, "registry_name")}/repositories`,
         operationId: "registryListRepositories",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -77,17 +71,17 @@ export function registryListRepositories(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAllRepositories),
+              checkResponse(response.data, checkAllRepositories),
               "AllRepositories",
             ) as AllRepositories,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -124,11 +118,11 @@ export function registryListRepositoryTags(
 ): SdkPromise<SdkResource<RepositoryTags>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -136,13 +130,7 @@ export function registryListRepositoryTags(
         method: "GET",
         path: `/v2/registry/${encodePathSegment(registryName, "registry_name")}/repositories/${encodePathSegment(repositoryName, "repository_name")}/tags`,
         operationId: "registryListRepositoryTags",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -152,17 +140,17 @@ export function registryListRepositoryTags(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryTags),
+              checkResponse(response.data, checkRepositoryTags),
               "RepositoryTags",
             ) as RepositoryTags,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -205,13 +193,7 @@ export function registryDeleteRepositoryTag(
           `/repositories/${encodePathSegment(repositoryName, "repository_name")}` +
           `/tags/${encodePathSegment(repositoryTag, "repository_tag")}`,
         operationId: "registryDeleteRepositoryTag",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -252,11 +234,11 @@ export function registryListRepositoryManifests(
 ): SdkPromise<SdkResource<RepositoryManifests>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -264,13 +246,7 @@ export function registryListRepositoryManifests(
         method: "GET",
         path: `/v2/registry/${encodePathSegment(registryName, "registry_name")}/repositories/${encodePathSegment(repositoryName, "repository_name")}/digests`,
         operationId: "registryListRepositoryManifests",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -280,17 +256,17 @@ export function registryListRepositoryManifests(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryManifests),
+              checkResponse(response.data, checkRepositoryManifests),
               "RepositoryManifests",
             ) as RepositoryManifests,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -335,13 +311,7 @@ export function registryDeleteRepositoryManifest(
           `/repositories/${encodePathSegment(repositoryName, "repository_name")}` +
           `/digests/${encodePathSegment(manifestDigest, "manifest_digest")}`,
         operationId: "registryDeleteRepositoryManifest",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

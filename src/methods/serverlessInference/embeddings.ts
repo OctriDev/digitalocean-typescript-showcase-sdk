@@ -39,7 +39,7 @@ export function inferenceCreateEmbedding(
         method: "POST",
         path: `/v1/embeddings`,
         operationId: "inferenceCreateEmbedding",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -50,17 +50,17 @@ export function inferenceCreateEmbedding(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkEmbeddingsResponse),
+              checkResponse(response.data, checkEmbeddingsResponse),
               "EmbeddingsResponse",
             ) as EmbeddingsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

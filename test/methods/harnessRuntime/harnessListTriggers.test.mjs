@@ -19,23 +19,20 @@ import {
 import { configureClient } from "../../../dist/client.js";
 import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
 import {
-  genaiCreateOauth2DropboxTokens,
-  genaiGetOauth2Url,
-  genaiListOpenaiApiKeys,
-  genaiCreateOpenaiApiKey,
-  genaiGetOpenaiApiKey,
-  genaiUpdateOpenaiApiKey,
-  genaiDeleteOpenaiApiKey,
-  genaiListAgentsByOpenaiKey,
-  genaiListDatacenterRegions,
-  genaiListScenarioLibrary,
-  genaiCreateScenarioSetFromLibrary,
-  genaiListScenarioLibraryScenarios,
-  genaiListScenarioSets,
-  genaiCreateScenarioSet,
-  genaiCreateScenarioSetUploadPresignedUrls,
-  genaiCreateGeneratedScenarioSet,
-} from "../../../dist/methods/agentPlatformApi/genaiCreateOauth2DropboxTokens.js";
+  harnessListTriggers,
+  harnessCreateTrigger,
+  harnessGetTriggerBySession,
+  harnessListReusableSessions,
+  harnessGetTrigger,
+  harnessUpdateTrigger,
+  harnessDeleteTrigger,
+  harnessListTriggerExecutions,
+  harnessGetTriggerExecution,
+  harnessCancelTriggerExecution,
+  harnessPostTriggerRotateSecret,
+  harnessPostTriggerWebhook,
+  harnessListWebhookProviders,
+} from "../../../dist/methods/harnessRuntime/harnessListTriggers.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -47,189 +44,144 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
-  genaiCreateOauth2DropboxTokens: {
-    route: "genai_create_oauth2_dropbox_tokens",
-    endpoint: "POST /v2/gen-ai/oauth2/dropbox/tokens",
-    mediaType: "application/json",
-    renamedKeys: ["refresh_token"],
+  harnessListTriggers: {
+    route: "harness_list_triggers",
+    endpoint: "GET /v2/agents/triggers",
+    mediaType: null,
+    renamedKeys: ["next_page_token"],
     invoke: (bag) =>
-      genaiCreateOauth2DropboxTokens(config, {
-        code: bag.__body?.["code"],
-        redirectUrl: bag.__body?.["redirect_url"],
+      harnessListTriggers(config, {
+        pageSize: bag["page_size"],
+        pageToken: bag["page_token"],
+        kind: bag["kind"],
+        status: bag["status"],
       }),
   },
-  genaiGetOauth2Url: {
-    route: "genai_get_oauth2_url",
-    endpoint: "GET /v2/gen-ai/oauth2/url",
-    mediaType: null,
-    invoke: (bag) =>
-      genaiGetOauth2Url(config, { ["type"]: bag["type"], redirectUrl: bag["redirect_url"] }),
-  },
-  genaiListOpenaiApiKeys: {
-    route: "genai_list_openai_api_keys",
-    endpoint: "GET /v2/gen-ai/openai/keys",
-    mediaType: null,
-    renamedKeys: ["api_key_infos"],
-    invoke: (bag) =>
-      genaiListOpenaiApiKeys(config, { page: bag["page"], perPage: bag["per_page"] }),
-  },
-  genaiCreateOpenaiApiKey: {
-    route: "genai_create_openai_api_key",
-    endpoint: "POST /v2/gen-ai/openai/keys",
+  harnessCreateTrigger: {
+    route: "harness_create_trigger",
+    endpoint: "POST /v2/agents/triggers",
     mediaType: "application/json",
-    renamedKeys: ["api_key_info"],
+    renamedKeys: ["webhook_secret"],
     invoke: (bag) =>
-      genaiCreateOpenaiApiKey(config, {
-        apiKey: bag.__body?.["api_key"],
+      harnessCreateTrigger(config, {
+        kind: bag.__body?.["kind"],
         name: bag.__body?.["name"],
+        sessionMode: bag.__body?.["session_mode"],
+        promptTemplate: bag.__body?.["prompt_template"],
+        output: bag.__body?.["output"],
+        sessionTemplate: bag.__body?.["session_template"],
+        boundSessionId: bag.__body?.["bound_session_id"],
+        webhook: bag.__body?.["webhook"],
+        cron: bag.__body?.["cron"],
       }),
   },
-  genaiGetOpenaiApiKey: {
-    route: "genai_get_openai_api_key",
-    endpoint: "GET /v2/gen-ai/openai/keys/{api_key_uuid}",
+  harnessGetTriggerBySession: {
+    route: "harness_get_trigger_by_session",
+    endpoint: "GET /v2/agents/triggers/by-session/{session_id}",
     mediaType: null,
-    renamedKeys: ["api_key_info"],
-    invoke: (bag) => genaiGetOpenaiApiKey(config, { apiKeyUuid: bag["api_key_uuid"] }),
+    invoke: (bag) => harnessGetTriggerBySession(config, { sessionId: bag["session_id"] }),
   },
-  genaiUpdateOpenaiApiKey: {
-    route: "genai_update_openai_api_key",
-    endpoint: "PUT /v2/gen-ai/openai/keys/{api_key_uuid}",
-    mediaType: "application/json",
-    renamedKeys: ["api_key_info"],
+  harnessListReusableSessions: {
+    route: "harness_list_reusable_sessions",
+    endpoint: "GET /v2/agents/triggers/reusable-sessions",
+    mediaType: null,
+    renamedKeys: ["next_page_token"],
     invoke: (bag) =>
-      genaiUpdateOpenaiApiKey(config, {
-        apiKey: bag.__body?.["api_key"],
+      harnessListReusableSessions(config, {
+        pageSize: bag["page_size"],
+        pageToken: bag["page_token"],
+      }),
+  },
+  harnessGetTrigger: {
+    route: "harness_get_trigger",
+    endpoint: "GET /v2/agents/triggers/{trigger_id}",
+    mediaType: null,
+    invoke: (bag) => harnessGetTrigger(config, { triggerId: bag["trigger_id"] }),
+  },
+  harnessUpdateTrigger: {
+    route: "harness_update_trigger",
+    endpoint: "PATCH /v2/agents/triggers/{trigger_id}",
+    mediaType: "application/json",
+    invoke: (bag) =>
+      harnessUpdateTrigger(config, {
         name: bag.__body?.["name"],
-        apiKeyUuid: bag["api_key_uuid"],
+        status: bag.__body?.["status"],
+        promptTemplate: bag.__body?.["prompt_template"],
+        output: bag.__body?.["output"],
+        sessionTemplate: bag.__body?.["session_template"],
+        boundSessionId: bag.__body?.["bound_session_id"],
+        cron: bag.__body?.["cron"],
+        triggerId: bag["trigger_id"],
       }),
   },
-  genaiDeleteOpenaiApiKey: {
-    route: "genai_delete_openai_api_key",
-    endpoint: "DELETE /v2/gen-ai/openai/keys/{api_key_uuid}",
+  harnessDeleteTrigger: {
+    route: "harness_delete_trigger",
+    endpoint: "DELETE /v2/agents/triggers/{trigger_id}",
     mediaType: null,
-    renamedKeys: ["api_key_info"],
-    invoke: (bag) => genaiDeleteOpenaiApiKey(config, { apiKeyUuid: bag["api_key_uuid"] }),
+    invoke: (bag) => harnessDeleteTrigger(config, { triggerId: bag["trigger_id"] }),
   },
-  genaiListAgentsByOpenaiKey: {
-    route: "genai_list_agents_by_openai_key",
-    endpoint: "GET /v2/gen-ai/openai/keys/{uuid}/agents",
+  harnessListTriggerExecutions: {
+    route: "harness_list_trigger_executions",
+    endpoint: "GET /v2/agents/triggers/{trigger_id}/executions",
+    mediaType: null,
+    renamedKeys: ["next_page_token"],
+    invoke: (bag) =>
+      harnessListTriggerExecutions(config, {
+        triggerId: bag["trigger_id"],
+        pageSize: bag["page_size"],
+        pageToken: bag["page_token"],
+        status: bag["status"],
+      }),
+  },
+  harnessGetTriggerExecution: {
+    route: "harness_get_trigger_execution",
+    endpoint: "GET /v2/agents/triggers/{trigger_id}/executions/{execution_id}",
     mediaType: null,
     invoke: (bag) =>
-      genaiListAgentsByOpenaiKey(config, {
-        uuid: bag["uuid"],
-        page: bag["page"],
-        perPage: bag["per_page"],
+      harnessGetTriggerExecution(config, {
+        triggerId: bag["trigger_id"],
+        executionId: bag["execution_id"],
       }),
   },
-  genaiListDatacenterRegions: {
-    route: "genai_list_datacenter_regions",
-    endpoint: "GET /v2/gen-ai/regions",
+  harnessCancelTriggerExecution: {
+    route: "harness_cancel_trigger_execution",
+    endpoint: "POST /v2/agents/triggers/{trigger_id}/executions/{execution_id}/cancel",
     mediaType: null,
     invoke: (bag) =>
-      genaiListDatacenterRegions(config, {
-        servesInference: bag["serves_inference"],
-        servesBatch: bag["serves_batch"],
+      harnessCancelTriggerExecution(config, {
+        triggerId: bag["trigger_id"],
+        executionId: bag["execution_id"],
+        force: bag["force"],
       }),
   },
-  genaiListScenarioLibrary: {
-    route: "genai_list_scenario_library",
-    endpoint: "GET /v2/gen-ai/scenario_library",
+  harnessPostTriggerRotateSecret: {
+    route: "harness_post_trigger_rotate_secret",
+    endpoint: "POST /v2/agents/triggers/{trigger_id}/rotate-secret",
     mediaType: null,
-    renamedKeys: ["available_categories", "available_sort_by", "available_sort_directions"],
+    renamedKeys: ["webhook_secret", "previous_secret_expires_at", "previous_secret_revoked"],
     invoke: (bag) =>
-      genaiListScenarioLibrary(config, {
-        page: bag["page"],
-        perPage: bag["per_page"],
-        category: bag["category"],
-        search: bag["search"],
-        sortBy: bag["sort_by"],
-        sortDirection: bag["sort_direction"],
+      harnessPostTriggerRotateSecret(config, {
+        triggerId: bag["trigger_id"],
+        gracePeriodSeconds: bag["grace_period_seconds"],
       }),
   },
-  genaiCreateScenarioSetFromLibrary: {
-    route: "genai_create_scenario_set_from_library",
-    endpoint: "POST /v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set",
-    mediaType: "application/json",
-    renamedKeys: ["scenario_set"],
+  harnessPostTriggerWebhook: {
+    route: "harness_post_trigger_webhook",
+    endpoint: "POST /v2/agents/triggers/{trigger_id}/webhook",
+    mediaType: "application/octet-stream",
+    renamedKeys: ["execution_id"],
     invoke: (bag) =>
-      genaiCreateScenarioSetFromLibrary(config, {
-        name: bag.__body?.["name"],
-        libraryScenarioUuid: bag["library_scenario_uuid"],
-      }),
+      harnessPostTriggerWebhook(config, { body: bag.__body, triggerId: bag["trigger_id"] }),
   },
-  genaiListScenarioLibraryScenarios: {
-    route: "genai_list_scenario_library_scenarios",
-    endpoint: "GET /v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios",
+  harnessListWebhookProviders: {
+    route: "harness_list_webhook_providers",
+    endpoint: "GET /v2/agents/webhook-providers",
     mediaType: null,
-    renamedKeys: ["available_sort_by", "available_sort_directions"],
-    invoke: (bag) =>
-      genaiListScenarioLibraryScenarios(config, {
-        libraryScenarioUuid: bag["library_scenario_uuid"],
-        page: bag["page"],
-        perPage: bag["per_page"],
-        search: bag["search"],
-        sortBy: bag["sort_by"],
-        sortDirection: bag["sort_direction"],
-      }),
-  },
-  genaiListScenarioSets: {
-    route: "genai_list_scenario_sets",
-    endpoint: "GET /v2/gen-ai/scenario_sets",
-    mediaType: null,
-    renamedKeys: [
-      "available_sort_by",
-      "available_sort_directions",
-      "available_source_kinds",
-      "available_statuses",
-      "scenario_sets",
-    ],
-    invoke: (bag) =>
-      genaiListScenarioSets(config, {
-        page: bag["page"],
-        perPage: bag["per_page"],
-        statuses: bag["statuses"],
-        sourceKinds: bag["source_kinds"],
-        search: bag["search"],
-        sortBy: bag["sort_by"],
-        sortDirection: bag["sort_direction"],
-      }),
-  },
-  genaiCreateScenarioSet: {
-    route: "genai_create_scenario_set",
-    endpoint: "POST /v2/gen-ai/scenario_sets",
-    mediaType: "application/json",
-    renamedKeys: ["scenario_set"],
-    invoke: (bag) =>
-      genaiCreateScenarioSet(config, {
-        fileUploadScenarioSet: bag.__body?.["file_upload_scenario_set"],
-        name: bag.__body?.["name"],
-        scenarios: bag.__body?.["scenarios"],
-      }),
-  },
-  genaiCreateScenarioSetUploadPresignedUrls: {
-    route: "genai_create_scenario_set_upload_presigned_urls",
-    endpoint: "POST /v2/gen-ai/scenario_sets/file_upload_presigned_urls",
-    mediaType: "application/json",
-    renamedKeys: ["request_id"],
-    invoke: (bag) =>
-      genaiCreateScenarioSetUploadPresignedUrls(config, { files: bag.__body?.["files"] }),
-  },
-  genaiCreateGeneratedScenarioSet: {
-    route: "genai_create_generated_scenario_set",
-    endpoint: "POST /v2/gen-ai/scenario_sets/generate",
-    mediaType: "application/json",
-    renamedKeys: ["scenario_set"],
-    invoke: (bag) =>
-      genaiCreateGeneratedScenarioSet(config, {
-        generatorModelUuid: bag.__body?.["generator_model_uuid"],
-        goalDescription: bag.__body?.["goal_description"],
-        name: bag.__body?.["name"],
-        numScenarios: bag.__body?.["num_scenarios"],
-      }),
+    invoke: () => harnessListWebhookProviders(config, {}),
   },
 };
 
-test("agentPlatformApi/genaiCreateOauth2DropboxTokens methods reach the mock server and decode its responses", async (t) => {
+test("harnessRuntime/harnessListTriggers methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

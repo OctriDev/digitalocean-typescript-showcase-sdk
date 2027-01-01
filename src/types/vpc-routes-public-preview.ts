@@ -33,9 +33,6 @@ export const checkAllVpcSubnetRoutes: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `Route` API schema.
- */
 export interface Route {
   /**
    * The unique identifier of the route.
@@ -84,9 +81,6 @@ export const checkRoute: ResponseCheck = (value, path) => {
   requireFields(value, path, ["id", "type", "destination_cidr", "target_urns"]);
 };
 
-/**
- * Typed representation of the `RouteCreate` API schema.
- */
 export interface RouteCreate {
   /**
    * A valid IPv4 CIDR accepted by the VPC routing product.
@@ -105,9 +99,6 @@ export interface RouteCreate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `RouteUpdate` API schema.
- */
 export interface RouteUpdate {
   /**
    * The URNs of supported next-hop resources. Droplet targets must use a
@@ -120,13 +111,7 @@ export interface RouteUpdate {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SingleRoute` API schema.
- */
 export interface SingleRoute {
-  /**
-   * Optional object value serialized in the `route` wire field.
-   */
   route?: Route;
   [key: string]: any;
 }

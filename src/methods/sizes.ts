@@ -30,11 +30,11 @@ export function sizesList(
 ): SdkPromise<SdkResource<AllSizes>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -42,7 +42,7 @@ export function sizesList(
         method: "GET",
         path: `/v2/sizes`,
         operationId: "sizesList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -52,13 +52,13 @@ export function sizesList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAllSizes), "AllSizes") as AllSizes,
+          response,
+          () => fromWire(checkResponse(response.data, checkAllSizes), "AllSizes") as AllSizes,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -56,13 +56,7 @@ export function databasesListClusters(
         method: "GET",
         path: `/v2/databases`,
         operationId: "databasesListClusters",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -70,17 +64,17 @@ export function databasesListClusters(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseClusters),
+              checkResponse(response.data, checkDatabaseClusters),
               "DatabaseClusters",
             ) as DatabaseClusters,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -129,29 +123,23 @@ export function databasesCreateCluster(
         method: "POST",
         path: `/v2/databases`,
         operationId: "databasesCreateCluster",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: toWire(body, "databases_create_cluster body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseClusterResponse),
+              checkResponse(response.data, checkDatabaseClusterResponse),
               "DatabaseClusterResponse",
             ) as DatabaseClusterResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -187,29 +175,23 @@ export function databasesGetCluster(
         method: "GET",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}`,
         operationId: "databasesGetCluster",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDatabaseClusterResponse),
+              checkResponse(response.data, checkDatabaseClusterResponse),
               "DatabaseClusterResponse",
             ) as DatabaseClusterResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -240,13 +222,7 @@ export function databasesDestroyCluster(
         method: "DELETE",
         path: `/v2/databases/${encodePathSegment(databaseClusterUuid, "database_cluster_uuid")}`,
         operationId: "databasesDestroyCluster",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

@@ -7,13 +7,7 @@ import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkDroplet } from "./shared-droplet";
 
-/**
- * Typed representation of the `ExistingDroplet` API schema.
- */
 export interface ExistingDroplet {
-  /**
-   * Optional object value serialized in the `droplet` wire field.
-   */
   droplet?: Droplet;
   [key: string]: any;
 }

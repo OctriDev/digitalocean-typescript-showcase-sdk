@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `KafkaAdvancedConfig` API schema.
- */
 export interface KafkaAdvancedConfig {
   /**
    * Specify the final compression type for a given topic. This configuration accepts the standard
@@ -276,9 +273,6 @@ export interface KafkaAdvancedConfig {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KafkaSchemaVersion` API schema.
- */
 export interface KafkaSchemaVersion {
   /**
    * The id for schema.
@@ -319,9 +313,6 @@ export const checkKafkaSchemaVersion: ResponseCheck = (value, path) => {
   requireFields(value, path, ["schema_id", "subject_name", "schema_type", "schema", "version"]);
 };
 
-/**
- * Typed representation of the `KafkaTopicConfig` API schema.
- */
 export interface KafkaTopicConfig {
   /**
    * The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old
@@ -506,9 +497,6 @@ export interface KafkaTopicConfig {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KafkaTopicPartition` API schema.
- */
 export interface KafkaTopicPartition {
   /**
    * Size of the topic partition in bytes.
@@ -532,9 +520,6 @@ export interface KafkaTopicPartition {
    * The earliest consumer offset amongst consumer groups.
    */
   earliestOffset?: number;
-  /**
-   * Optional array value serialized in the `consumer_groups` wire field.
-   */
   consumerGroups?:
     | {
         /**
@@ -553,20 +538,11 @@ export interface KafkaTopicPartition {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KafkaTopicResponse` API schema.
- */
 export interface KafkaTopicResponse {
-  /**
-   * Optional object value serialized in the `topic` wire field.
-   */
   topic?: KafkaTopicVerbose;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `KafkaTopicVerbose` API schema.
- */
 export interface KafkaTopicVerbose {
   /**
    * The name of the Kafka topic.
@@ -586,13 +562,7 @@ export interface KafkaTopicVerbose {
    * @example 2
    */
   replicationFactor?: number;
-  /**
-   * Optional array value serialized in the `partitions` wire field.
-   */
   partitions?: KafkaTopicPartition[];
-  /**
-   * Optional object value serialized in the `config` wire field.
-   */
   config?: KafkaTopicConfig;
   [key: string]: any;
 }

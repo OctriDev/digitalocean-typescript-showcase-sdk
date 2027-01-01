@@ -9,24 +9,21 @@ import { type ResponseCheck, requireFields } from "../response-checks";
 
 import { checkAppComponentBase } from "./apps-app-component";
 
-/**
- * Typed representation of the `AppJobInvocation` API schema.
- */
 export interface AppJobInvocation {
   /**
-   * Optional `string` value serialized in the `id` wire field.
+   * The ID of the job invocation
    *
    * @example "ba32b134-569c-4c0c-ba02-8ffdb0492ece"
    */
   id?: string;
   /**
-   * Optional `string` value serialized in the `job_name` wire field.
+   * The name of the job this invocation belongs to.
    *
    * @example "good-job"
    */
   jobName?: string;
   /**
-   * Optional `string` value serialized in the `deployment_id` wire field.
+   * The deployment ID this job invocation belongs to.
    *
    * @example "c020763f-ddb7-4112-a0df-7f01c69fc00b"
    */
@@ -46,7 +43,7 @@ export interface AppJobInvocation {
     | "SKIPPED"
     | (string & {});
   /**
-   * Optional object value serialized in the `trigger` wire field.
+   * The JobInvocation Trigger
    */
   trigger?: {
     /**
@@ -61,9 +58,6 @@ export interface AppJobInvocation {
      * @example {"schedule":{"cron":"0 0 * * *","time_zone":"America/New_York"}}
      */
     scheduled?: {
-      /**
-       * Optional object value serialized in the `schedule` wire field.
-       */
       schedule?: {
         /**
          * The cron expression defining the schedule
@@ -98,19 +92,19 @@ export interface AppJobInvocation {
        */
       user?: {
         /**
-         * Optional `string` value serialized in the `uuid` wire field.
+         * The ID of the user who triggered the job
          *
          * @example "550e8400-e29b-41d4-a716-446655440000"
          */
         uuid?: string;
         /**
-         * Optional `email`-formatted value serialized in the `email` wire field.
+         * The email of the user who triggered the job
          *
          * @example "user@example.com"
          */
         email?: string;
         /**
-         * Optional `string` value serialized in the `full_name` wire field.
+         * The name of the user who triggered the job
          *
          * @example "John Doe"
          */
@@ -122,19 +116,19 @@ export interface AppJobInvocation {
     [key: string]: any;
   };
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
+   * The time when the job invocation was created
    *
    * @example "2023-10-01T12:00:00Z"
    */
   createdAt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `started_at` wire field.
+   * The time when the job invocation started
    *
    * @example "2023-10-01T12:05:00Z"
    */
   startedAt?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `completed_at` wire field.
+   * The time when the job invocation completed
    *
    * @example "2023-10-01T12:10:00Z"
    */
@@ -161,9 +155,6 @@ export type AppJobSpec = AppComponentBase &
      * @example "PRE_DEPLOY"
      */
     kind?: "UNSPECIFIED" | "PRE_DEPLOY" | "POST_DEPLOY" | "FAILED_DEPLOY" | (string & {});
-    /**
-     * Optional object value serialized in the `termination` wire field.
-     */
     termination?: AppJobSpecTermination;
     [key: string]: any;
   };
@@ -174,9 +165,6 @@ export const checkAppJobSpec: ResponseCheck = (value, path) => {
   requireFields(value, path, ["name"]);
 };
 
-/**
- * Typed representation of the `AppJobSpecTermination` API schema.
- */
 export interface AppJobSpecTermination {
   /**
    * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)

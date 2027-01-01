@@ -66,13 +66,7 @@ export function appsGetLogsActiveDeployment(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/components/${encodePathSegment(componentName, "component_name")}/logs`,
         operationId: "appsGetLogsActiveDeployment",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -87,10 +81,13 @@ export function appsGetLogsActiveDeployment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "AppsGetLogsResponse") as AppsGetLogsResponse),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(response.data, "AppsGetLogsResponse") as AppsGetLogsResponse,
+        ),
+        response.data,
       ),
   );
 }
@@ -123,13 +120,7 @@ export function appsGetExecActiveDeployment(
         method: "GET",
         path: `/v2/apps/${encodePathSegment(appId, "app_id")}/components/${encodePathSegment(componentName, "component_name")}/exec`,
         operationId: "appsGetExecActiveDeployment",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -137,6 +128,6 @@ export function appsGetExecActiveDeployment(
         },
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }

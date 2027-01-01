@@ -32,13 +32,8 @@ export interface ApiRunEvaluationTestCaseInputPublic {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ApiRunEvaluationTestCaseOutput` API schema.
- */
 export interface ApiRunEvaluationTestCaseOutput {
   /**
-   * Optional array value serialized in the `evaluation_run_uuids` wire field.
-   *
    * @example ["example string"]
    */
   evaluationRunUuids?: string[];

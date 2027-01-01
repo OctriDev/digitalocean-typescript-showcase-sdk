@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField, requireFields } from "../response-check
 
 import { checkConsentRecord } from "./signals-shared";
 
-/**
- * Typed representation of the `UpdateConsentResponse` API schema.
- */
 export interface UpdateConsentResponse {
   /**
    * A consent record indicating whether signals collection is enabled for a source. Records with

@@ -11,14 +11,10 @@ import type { IngressUrlState } from "./harness-runtime";
  */
 export interface SessionIngressUrl {
   /**
-   * Optional `string` value serialized in the `ingress_url_id` wire field.
-   *
    * @example "3f2a1b0c-9d8e-7f6a-5b4c-3d2e1f0a9b8c"
    */
   ingressUrlId?: string;
   /**
-   * Optional `string` value serialized in the `session_id` wire field.
-   *
    * @example "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
    */
   sessionId?: string;
@@ -41,8 +37,6 @@ export interface SessionIngressUrl {
    */
   state?: IngressUrlState;
   /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2026-07-27T12:00:00Z"
    */
   createdAt?: string;

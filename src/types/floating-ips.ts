@@ -17,9 +17,6 @@ import { checkMeta } from "./shared-meta";
 
 import { checkRegion } from "./shared-region";
 
-/**
- * Typed representation of the `FloatingIp` API schema.
- */
 export interface FloatingIp {
   /**
    * The public IP address of the floating IP. It also serves as its identifier.
@@ -27,9 +24,6 @@ export interface FloatingIp {
    * @example "45.55.96.47"
    */
   ip?: string;
-  /**
-   * Optional API value serialized in the `region` wire field.
-   */
   region?: Region & { [key: string]: unknown };
   /**
    * The Droplet that the floating IP has been assigned to. When you query a floating IP, if it is
@@ -83,25 +77,10 @@ export type FloatingIpCreate =
       [key: string]: any;
     };
 
-/**
- * Typed representation of the `FloatingIpCreated` API schema.
- */
 export interface FloatingIpCreated {
-  /**
-   * Optional object value serialized in the `floating_ip` wire field.
-   */
   floatingIp?: FloatingIp;
-  /**
-   * Optional object value serialized in the `links` wire field.
-   */
   links?: {
-    /**
-     * Optional array value serialized in the `droplets` wire field.
-     */
     droplets?: ActionLink[];
-    /**
-     * Optional array value serialized in the `actions` wire field.
-     */
     actions?: ActionLink[];
     [key: string]: any;
   };
@@ -127,13 +106,7 @@ export const checkFloatingIpList: ResponseCheck = (value, path) => {
   checkMeta(value, path);
 };
 
-/**
- * Typed representation of the `FloatingIpResponse` API schema.
- */
 export interface FloatingIpResponse {
-  /**
-   * Optional object value serialized in the `floating_ip` wire field.
-   */
   floatingIp?: FloatingIp;
   [key: string]: any;
 }

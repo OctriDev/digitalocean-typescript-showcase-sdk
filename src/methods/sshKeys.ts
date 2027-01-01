@@ -49,11 +49,11 @@ export function sshKeysList(
 ): SdkPromise<SdkResource<SshKeysAll>> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 200 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
@@ -61,7 +61,7 @@ export function sshKeysList(
         method: "GET",
         path: `/v2/account/keys`,
         operationId: "sshKeysList",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -71,13 +71,13 @@ export function sshKeysList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkSshKeysAll), "SshKeysAll") as SshKeysAll,
+          response,
+          () => fromWire(checkResponse(response.data, checkSshKeysAll), "SshKeysAll") as SshKeysAll,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -108,7 +108,7 @@ export function sshKeysCreate(
         method: "POST",
         path: `/v2/account/keys`,
         operationId: "sshKeysCreate",
-        errors: { "401": "ApiError", "429": "ApiError", "500": "ApiError", default: "ApiError" },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -118,13 +118,13 @@ export function sshKeysCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkSshKeysNew), "SshKeysNew") as SshKeysNew,
+          response,
+          () => fromWire(checkResponse(response.data, checkSshKeysNew), "SshKeysNew") as SshKeysNew,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -154,28 +154,22 @@ export function sshKeysGet(
         method: "GET",
         path: `/v2/account/keys/${encodePathSegment(sshKeyIdentifier, "ssh_key_identifier")}`,
         operationId: "sshKeysGet",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSshKeysExisting),
+              checkResponse(response.data, checkSshKeysExisting),
               "SshKeysExisting",
             ) as SshKeysExisting,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -209,13 +203,7 @@ export function sshKeysUpdate(
         method: "PUT",
         path: `/v2/account/keys/${encodePathSegment(sshKeyIdentifier, "ssh_key_identifier")}`,
         operationId: "sshKeysUpdate",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -224,17 +212,17 @@ export function sshKeysUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSshKeysExisting),
+              checkResponse(response.data, checkSshKeysExisting),
               "SshKeysExisting",
             ) as SshKeysExisting,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -264,13 +252,7 @@ export function sshKeysDelete(
         method: "DELETE",
         path: `/v2/account/keys/${encodePathSegment(sshKeyIdentifier, "ssh_key_identifier")}`,
         operationId: "sshKeysDelete",
-        errors: {
-          "401": "ApiError",
-          "404": "ApiError",
-          "429": "ApiError",
-          "500": "ApiError",
-          default: "ApiError",
-        },
+        errors: "ApiError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
